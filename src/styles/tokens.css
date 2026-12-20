@@ -9,7 +9,10 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-base: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem); /* 15 → 18 px; rem-based so user zoom/size settings work */
   --fs-small: 0.875em;
-  --fs-display: clamp(2rem, 1.2rem + 3.2vw, 4rem);
+  --fs-display: clamp(2.75rem, 0.8rem + 7vw, 8.5rem); /* session title: fills the stage */
+  --fs-readout: clamp(1.5rem, 0.7rem + 2.6vw, 3.5rem); /* live L / R / beat numbers */
+  --fs-rail: 1.2em; /* session index rows */
+  --fs-begin: clamp(1.5rem, 0.8rem + 2.2vw, 3rem); /* the begin control */
   --fw-light: 300;
   --fw-regular: 400;
   --fw-medium: 500;

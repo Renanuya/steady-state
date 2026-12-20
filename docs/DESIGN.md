@@ -71,6 +71,17 @@ MOBILE < 64rem                         sticky transport (once playing)
 └────────────────────────┘
 ```
 
+### 4b. Composition v2 (supersedes the empty look of the first shell)
+The first shell was too sparse and read as unfinished. Rules:
+- **Desktop (≥ `--bp-rail`) is an app shell:** `height: 100dvh`, the *page* never scrolls; rail and stage scroll independently inside themselves. The stage content is composed to **fill the viewport** at 1280×720 and 1440×900 (no big empty bottom half).
+- **Scale is the design.** Session title at `--fs-display` (up to ~8.5rem, weight 300). Live numbers at `--fs-readout`. The Begin control at `--fs-begin`, as bracketed text (`[ ▶ begin ]`) that looks **live**, not disabled (inverted accent block on hover/focus). Rail rows at `--fs-rail` with 2lh row height.
+- **Inverted-block emphasis** (our version of the reference's signature, built independently): selected/hover rail row = accent background + `--c-bg` text, **plus** the `▸` glyph (never colour alone).
+- **Stage order, top to bottom:** eyebrow (`001 · ALPHA · BINAURAL · EVIDENCE C`) → display title → one-line hedged summary → Begin → readout in three labelled columns (`LEFT / RIGHT / BEAT`, accent-coloured numbers, tabular) → **BeatMeter band** (full stage width, 5–7 text lines of block characters; a plot of the beat waveform over a labelled 1-second window — truthful, static or ≤30 px/s scroll, never flashing) → control grid (volume / tones / noise / timer) → notices. Thick 3px accent rule under the title is allowed (a rule, not a gradient).
+- **Header:** wordmark `steady-state` followed by a `▮` cursor that blinks at 1 Hz with `steps()` (disabled under reduced motion); right side `[ theme ] [ ? ]`.
+- **Texture without decoration:** dotted text leaders between rail title and mode (`Alpha 10 Hz ····· binaural`), 1px `--c-faint` rules, generous but deliberate whitespace. No images, gradients or shadows still apply.
+- **Mobile:** same hierarchy, title scaled by the clamp, controls stacked, sticky bottom bar placeholder; no horizontal scroll at 320 px.
+- Dark first; the light theme must look equally intentional.
+
 ## 5. Components (all in `src/lib/ui/`)
 | Component | Spec |
 |---|---|
