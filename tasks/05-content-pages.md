@@ -2,6 +2,12 @@
 
 **Goal:** real, honest content. This is where the project can lose trust, so follow `docs/CONTENT.md` to the letter.
 
+## Content integrity rules for this task
+- Long-form text may restate **only** what `docs/PROTOCOLS.md` says. Do not add effects, numbers or claims from memory.
+- **Report null and negative findings up front**, not buried: `beta-14` (the source found no significant gain at 14 Hz), the White-noise group-specific caveat (benefit in some groups, worse performance in others; B applies to those groups only), brown noise (a control condition; attention effect uncertain), and the fact that alpha and theta evidence is about **EEG and mood, not demonstrated focus**.
+- Surface the **deviations** (our carrier/duration/volume vs. the study's) on each session page in plain words, plus the two dropped candidates (alpha speakers, gamma 40 Hz) and why, on `/science`.
+- The `/science` page must include the "What this site cannot claim" list from PROTOCOLS.md.
+
 ## Deliverables
 1. **References already exist** (task 03, `docs/PROTOCOLS.md`). Add only what the pages themselves need (e.g. sources for the myths), under the same rule: fetch the DOI/landing page this session, match title/authors/year, otherwise omit the claim. `npm run verify:refs` exists from task 03; run it.
 2. Final session catalog copy in `en.ts` (title, one-line summary, "what this is", "what the research says" 2–4 sentences with hedges matching the grade, "how to use"), with `evidence.grade` obeying the caps (CONTENT §1) and `refs` linking real ids. Each session's stage shows the evidence line `EVIDENCE C · mixed results · sources →`.

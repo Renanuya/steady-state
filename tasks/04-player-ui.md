@@ -2,6 +2,12 @@
 
 **Goal:** the real listening experience on top of the engine: persistent player, session switching, timer, shortcuts, safety notices, Media Session, iOS bridge, persistence. Follows `docs/DESIGN.md` §4–§8 and `docs/ARCHITECTURE.md` §4–§6.
 
+## Starting point (already on main — wire it, do not rebuild it)
+- **UI v2** (task 03b): app-shell layout, `Readout`, `BeatMeter` (static plot via `renderWave`), `Begin` control with an `onbegin` prop (currently a no-op), control grid marked `data-wired="false"`, mobile sticky-bar placeholder with a `playing` prop, `/dev/ui` story route. Remove the `data-wired="false"` markers as you wire each control. Keep the look; change behaviour.
+- **Engine** (task 02): `createEngine(ctx)` per `docs/AUDIO.md`; `/dev/engine` harness shows usage.
+- **Catalog** (task 03): the **5 shipped sessions** in `src/content/sessions.ts` (alpha-10, theta-6, beta-14, brown-noise, white-noise). Gamma and the alpha-speakers session were dropped for lack of a reproducible protocol — do not recreate them. The UI must not assume 6 sessions; shortcuts `j/k` wrap around whatever the catalog holds.
+- BeatMeter live behaviour: becomes a slow scrolling plot (≤ 30 px/s) driven by `engine.now.beatHz`; static under `prefers-reduced-motion`. Noise-only sessions show a flat labelled state (no beat), never a fake wave.
+
 ## Deliverables
 1. **Consume, do not redefine:** `src/content/` already holds the schema, the provenance-backed session catalog and the references (task 03). If you need a field, extend the schema and `validate:content` together, and never add or alter a session's numbers (they come from `docs/PROTOCOLS.md`).
 2. `src/lib/player/`: `SessionController` singleton (Svelte 5 runes) with states `idle | starting | playing | fading-out`, methods `begin()`, `pause()`, `toggle()`, `select(slug)`, `setVolume()`, `setLayerLevel()`, `setTimer(min|null)`, `next()/prev()`. Lazy-loads the engine via dynamic `import('$lib/audio')` on first `begin()`; creates the `AudioContext` **inside the gesture handler**. Persists to `localStorage` with `ss:` prefix (volume, theme, layer levels, last slug, timer, headphonesAcknowledged). Safe when localStorage is unavailable.
