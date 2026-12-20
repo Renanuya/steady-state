@@ -1,5 +1,6 @@
 import { expect } from '@playwright/test';
 import { t } from '../../src/lib/i18n';
+import { sessions } from '../../src/content/sessions';
 import { checkAccessibility, test } from './fixtures';
 
 test('the skip link receives the first Tab and takes focus to the stage', async ({ page }) => {
@@ -109,18 +110,51 @@ test('the placeholder stays silent and the session index navigates', async ({ pa
   for (const key of ['readout.left', 'readout.right', 'readout.beat'] as const) {
     await expect(page.getByText(t(key), { exact: true })).toBeVisible();
   }
+  await expect(page.getByText(t('notice.volume'))).toBeVisible();
   await expect(page.locator('figcaption')).toHaveText('1 s window · 10.00 Hz');
   await expect(page.locator('input[type=range][data-wired=false]')).toHaveCount(3);
   await expect(
     page.getByRole('group', { name: t('control.timer') }).locator('[data-wired=false]')
   ).toHaveCount(4);
-  const row = page.getByRole('link', { name: /003/ });
-  await row.click();
-  await expect(page).toHaveURL('/s/theta-6/');
-  await expect(page.locator('h1')).toHaveText(t('title.theta6'));
-  await expect(page.locator('figcaption')).toHaveText('1 s window · 6.00 Hz');
-  await expect(page.getByText(t('preview.left'), { exact: true })).toHaveCount(0);
-  await expect(row).toHaveAttribute('aria-current', 'page');
+  const index = page.getByRole('navigation', { name: t('nav.sessions') });
+  for (const session of sessions) {
+    const row = index.getByRole('link').nth(session.number - 1);
+    await row.click();
+    await expect(page).toHaveURL(`/s/${session.slug}/`);
+    await expect(page.locator('h1')).toHaveText(t(session.titleKey));
+    await expect(row).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByText(t(session.evidence.summaryKey), { exact: false })).toBeVisible();
+    if (session.provenance.adaptedFrom) {
+      await expect(
+        page.getByText(t(session.provenance.adaptedFrom), { exact: false })
+      ).toBeVisible();
+    }
+    await expect(
+      page.getByText(t('session.evidence').replace('{grade}', session.evidence.grade))
+    ).toBeVisible();
+    await expect(page.getByText(t('notice.headphones'))).toHaveCount(
+      session.needs.headphones ? 1 : 0
+    );
+    if (session.tone) {
+      const { carrierHz, timeline, mode } = session.tone;
+      const beat = timeline[0].beatHz;
+      await expect(page.locator('figcaption')).toHaveText(
+        `${t('meter.window')}${t('separator')}${beat.toFixed(2)} Hz`
+      );
+      const readout = page
+        .locator('[aria-live="polite"]')
+        .filter({ hasText: t('readout.preview') });
+      await expect(readout).toContainText(`${t('readout.left')} ${carrierHz.toFixed(2)} Hz`);
+      if (mode === 'binaural') {
+        await expect(readout).toContainText(
+          `${t('readout.right')} ${(carrierHz + beat).toFixed(2)} Hz`
+        );
+      }
+    } else {
+      await expect(page.getByText(t('meter.noBeat'))).toBeVisible();
+      await expect(page.locator('figure')).toHaveCount(0);
+    }
+  }
   await page.getByRole('link', { name: t('site.name') }).click();
   await expect(page.locator('h1')).toHaveText(t('title.alpha10'));
 });
@@ -135,16 +169,4 @@ test('only the cursor moves, and reduced motion stops it', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(cursor).toHaveCSS('animation-name', 'none');
   expect(await page.evaluate(() => document.getAnimations().length)).toBe(0);
-});
-
-test('the preview only shows the headphone notice for binaural sessions', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.getByText(t('notice.volume'))).toBeVisible();
-  await expect(page.getByText(t('notice.headphones'))).toBeVisible();
-  await page.getByRole('link', { name: /002/ }).click();
-  await expect(page.getByText(t('notice.headphones'))).toHaveCount(0);
-  await expect(page.locator('figcaption')).toHaveText('1 s window · 10.00 Hz');
-  await page.getByRole('link', { name: /006/ }).click();
-  await expect(page.getByText(t('meter.noBeat'))).toBeVisible();
-  await expect(page.locator('figure')).toHaveCount(0);
 });

@@ -20,16 +20,12 @@
 
   let title = $derived(t(session.titleKey));
   let number = $derived(String(session.number).padStart(3, '0'));
-  let binaural = $derived(session.modeKey === 'mode.binaural');
-  let noiseOnly = $derived(session.band === 'noise');
-  let summary = $derived(
-    t(noiseOnly ? 'summary.noise' : binaural ? 'summary.binaural' : 'summary.pulses')
+  let noiseOnly = $derived(!session.tone);
+  let beatHz = $derived(session.tone?.timeline[0].beatHz);
+  let carrierHz = $derived(session.tone?.carrierHz);
+  let rightHz = $derived(
+    session.tone?.mode === 'binaural' && beatHz ? session.tone.carrierHz + beatHz : carrierHz
   );
-
-  // Until the player supplies real values, preview only what's already printed
-  // in the shell. Only the first session has a pair of channel labels.
-  let beatHz = $derived(Number(title.match(/([\d.]+) Hz$/)?.[1]));
-  let hasPair = $derived(session.slug === 'alpha-10');
 
   function begin() {
     // Intentionally a no-op until the player supplies onbegin in task 04.
@@ -46,11 +42,16 @@
     <p class="eyebrow">
       <span>{number}{t('separator')}{t(`band.${session.band}`)}</span>{t('separator')}{t(
         session.modeKey
-      )}{t('separator')}{t('session.evidence')}
+      )}{t('separator')}{t('session.evidence').replace('{grade}', session.evidence.grade)}
       {#if session.band === 'gamma'}{t('separator')}{t('session.experimental')}{/if}
     </p>
     <h1 id="session-title">{title}</h1>
-    <p class="summary">{summary}</p>
+    <p class="summary">
+      {t(session.evidence.summaryKey)}
+      {#if session.provenance.adaptedFrom}
+        {t(session.provenance.adaptedFrom)}
+      {/if}
+    </p>
   </div>
 
   <div class="begin">
@@ -61,11 +62,7 @@
   </div>
 
   {#if beatHz}
-    <Readout
-      left={hasPair ? t('preview.left') : undefined}
-      right={hasPair ? t('preview.right') : undefined}
-      {beatHz}
-    />
+    <Readout left={carrierHz?.toFixed(2)} right={rightHz?.toFixed(2)} {beatHz} />
     <BeatMeter {beatHz} />
   {:else}
     <p class="no-beat">{t('meter.noBeat')}</p>
@@ -75,7 +72,7 @@
 
   <div class="notices">
     <Notice>{t('notice.volume')}</Notice>
-    {#if binaural}
+    {#if session.needs.headphones}
       <Notice>{t('notice.headphones')}</Notice>
     {/if}
   </div>

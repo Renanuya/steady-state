@@ -2,6 +2,7 @@
   "extends": "./.svelte-kit/tsconfig.json",
   "compilerOptions": {
     "allowJs": true,
+    "allowImportingTsExtensions": true,
     "checkJs": true,
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
@@ -12,5 +13,10 @@
     "strict": true,
     "verbatimModuleSyntax": true
   },
-  "files": ["eslint.config.test.ts", "playwright.config.ts"]
+  "files": [
+    "eslint.config.test.ts",
+    "playwright.config.ts",
+    "scripts/validate-content.ts",
+    "scripts/verify-refs.ts"
+  ]
 }

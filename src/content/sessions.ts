@@ -1,42 +1,93 @@
-import type { MessageKey } from '$lib/i18n';
+import { NOISE_DEFAULT } from '../lib/audio/levels.ts';
+import type { Session } from './schema';
 
-export interface Session {
-  number: number;
-  slug: string;
-  band: 'alpha' | 'theta' | 'beta' | 'gamma' | 'noise';
-  titleKey: Extract<MessageKey, `title.${string}`>;
-  modeKey: Extract<MessageKey, `mode.${string}`>;
-}
+export type { Session } from './schema';
 
-export const sessions = [
+// See docs/PROTOCOLS.md for the methods and deviations behind each entry.
+export const sessions: readonly Session[] = [
   {
     number: 1,
     slug: 'alpha-10',
     band: 'alpha',
     titleKey: 'title.alpha10',
-    modeKey: 'mode.binaural'
+    modeKey: 'mode.binaural',
+    tone: { mode: 'binaural', carrierHz: 250, timeline: [{ atSec: 0, beatHz: 10 }] },
+    durationSec: null,
+    verdict: 'ship-adapted',
+    provenance: { refs: ['kim-2023'], adaptedFrom: 'adaptation.alpha10' },
+    evidence: {
+      grade: 'C',
+      summaryKey: 'summary.alpha10',
+      refs: ['kim-2023', 'garcia-argibay-2019', 'ingendoh-2023']
+    },
+    needs: { headphones: true }
   },
   {
     number: 2,
-    slug: 'alpha-10-speakers',
-    band: 'alpha',
-    titleKey: 'title.alpha10',
-    modeKey: 'mode.speakers'
+    slug: 'theta-6',
+    band: 'theta',
+    titleKey: 'title.theta6',
+    modeKey: 'mode.binaural',
+    tone: { mode: 'binaural', carrierHz: 250, timeline: [{ atSec: 0, beatHz: 6 }] },
+    durationSec: null,
+    verdict: 'ship-adapted',
+    provenance: { refs: ['jirakittayakorn-2017'], adaptedFrom: 'adaptation.theta6' },
+    evidence: {
+      grade: 'C',
+      summaryKey: 'summary.theta6',
+      refs: ['jirakittayakorn-2017', 'garcia-argibay-2019', 'ingendoh-2023']
+    },
+    needs: { headphones: true }
   },
-  { number: 3, slug: 'theta-6', band: 'theta', titleKey: 'title.theta6', modeKey: 'mode.binaural' },
-  { number: 4, slug: 'beta-14', band: 'beta', titleKey: 'title.beta14', modeKey: 'mode.binaural' },
   {
-    number: 5,
-    slug: 'gamma-40',
-    band: 'gamma',
-    titleKey: 'title.gamma40',
-    modeKey: 'mode.isochronic'
+    number: 3,
+    slug: 'beta-14',
+    band: 'beta',
+    titleKey: 'title.beta14',
+    modeKey: 'mode.binaural',
+    tone: { mode: 'binaural', carrierHz: 400, timeline: [{ atSec: 0, beatHz: 14 }] },
+    durationSec: null,
+    verdict: 'ship-adapted',
+    provenance: { refs: ['mujib-2021'], adaptedFrom: 'adaptation.beta14' },
+    evidence: {
+      grade: 'C',
+      summaryKey: 'summary.beta14',
+      refs: ['mujib-2021', 'garcia-argibay-2019', 'ingendoh-2023']
+    },
+    needs: { headphones: true }
   },
   {
-    number: 6,
+    number: 4,
     slug: 'brown-noise',
     band: 'noise',
     titleKey: 'title.brownNoise',
-    modeKey: 'mode.masking'
+    modeKey: 'mode.masking',
+    noise: { type: 'brown', levelDb: NOISE_DEFAULT },
+    durationSec: null,
+    verdict: 'ship-adapted',
+    provenance: { refs: ['de-francesco-2025'], adaptedFrom: 'adaptation.brownNoise' },
+    evidence: {
+      grade: 'C',
+      summaryKey: 'summary.brownNoise',
+      refs: ['de-francesco-2025', 'nigg-2024']
+    },
+    needs: { headphones: false }
+  },
+  {
+    number: 5,
+    slug: 'white-noise',
+    band: 'noise',
+    titleKey: 'title.whiteNoise',
+    modeKey: 'mode.masking',
+    noise: { type: 'white', levelDb: NOISE_DEFAULT },
+    durationSec: null,
+    verdict: 'ship-adapted',
+    provenance: { refs: ['egeland-2023', 'helps-2014'], adaptedFrom: 'adaptation.whiteNoise' },
+    evidence: {
+      grade: 'B',
+      summaryKey: 'summary.whiteNoise',
+      refs: ['egeland-2023', 'helps-2014', 'nigg-2024']
+    },
+    needs: { headphones: false }
   }
-] as const satisfies readonly Session[];
+];

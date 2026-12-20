@@ -24,3 +24,5 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-20 · task-02 · The player refills the two-second look-ahead with update({}) · keeps timers out of the engine and uses the same API at offline suspension points.
 2026-12-20 · task-02 · Use the AUDIO §6 T1 test signal and §3 levels in /dev/engine only · these are diagnostic inputs, not a session or new protocol.
 2026-12-20 · task-02 · For monaural mode the two frequency fields report the two partials on both channels · the harness labels them as frequencies rather than separate ears.
+2026-12-21 · task-03 · Mark open-ended versions of finite stimuli as ship-adapted and store adaptedFrom as an English message key · CONTENT §5 leaves the timer to listeners and §8 requires localized deviation text.
+2026-12-21 · task-03 · Use the existing AUDIO §3 NOISE_DEFAULT for mixer gain only · the studies identify noise types, but sound pressure and software gain cannot be equated.

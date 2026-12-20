@@ -32,9 +32,9 @@ for (const colorScheme of ['dark', 'light'] as const) {
         await expect(page.locator('h1')).toHaveCount(1);
         await expect(page.getByRole('main').locator('h1')).toHaveText(t(title));
         const index = page.getByRole('navigation', { name: t('nav.sessions') });
-        await expect(index.getByRole('link')).toHaveCount(6);
+        await expect(index.getByRole('link')).toHaveCount(sessions.length);
         if (path === '/' || (path.startsWith('/s/') && status === 200)) {
-          const href = path === '/' ? '/s/alpha-10/' : path;
+          const href = path === '/' ? `/s/${sessions[0].slug}/` : path;
           await expect(index.locator('[aria-current="page"]')).toHaveAttribute('href', href);
         }
         await checkAccessibility(page);
