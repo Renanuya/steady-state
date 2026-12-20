@@ -22,7 +22,7 @@
 </script>
 
 <Button aria-label={t('shortcuts.title')} aria-haspopup="dialog" onclick={open}>
-  {t('key.help')}<span class="label">{t('shortcuts.label')}</span>
+  {t('key.help')}
 </Button>
 
 <dialog bind:this={dialog} aria-labelledby="shortcuts-title">
@@ -38,16 +38,6 @@
 </dialog>
 
 <style>
-  .label {
-    display: none;
-  }
-
-  @media (min-width: 64rem) {
-    .label {
-      display: inline;
-    }
-  }
-
   dialog {
     font-size: var(--fs-base);
     padding: var(--s-2) var(--x-2);

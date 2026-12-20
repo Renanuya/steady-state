@@ -12,50 +12,75 @@
   data-band={session.band}
   aria-current={current ? 'page' : undefined}
 >
-  <span class="marker" aria-hidden="true">{current ? t('index.current') : ''}</span>
-  <span>{String(session.number).padStart(3, '0')}</span>
-  <span class="details">
-    <span class="title">{t(session.titleKey)}</span>
-    <span class="mode">{t(session.modeKey)}</span>
-  </span>
+  <span class="marker" aria-hidden="true">{t('index.current')}</span>
+  <span class="number">{String(session.number).padStart(3, '0')}</span>
+  <span class="title">{t(session.titleKey)}</span>
+  <span class="leader" aria-hidden="true">{t('index.leader').repeat(80)}</span>
+  <span class="mode">{t(session.modeKey)}</span>
 </a>
 
 <style>
-  a,
-  .details {
-    display: flex;
-    flex-wrap: wrap;
+  a {
+    display: grid;
+    grid-template-columns: var(--x-1) auto auto minmax(0, 1fr) auto;
     align-items: center;
     column-gap: var(--x-1);
-  }
-
-  a {
-    min-block-size: var(--target-size);
+    min-block-size: max(var(--target-size), var(--s-3));
+    padding-inline: var(--x-1);
     text-decoration: none;
+    font-size: var(--fs-rail);
+    transition: none;
   }
 
   .marker {
-    inline-size: var(--x-1);
+    visibility: hidden;
   }
 
-  .details {
-    flex: auto;
-    justify-content: space-between;
-    padding-inline-start: var(--x-1);
-  }
-
-  a:not([aria-current]) .mode {
+  .number,
+  .leader,
+  .mode {
     color: var(--c-dim);
+    font-size: var(--fs-small);
   }
 
-  a[aria-current] {
-    color: var(--c-accent);
+  .leader {
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  a:is([aria-current], :hover, :focus-visible, :active) {
+    color: var(--c-bg);
+    background: var(--c-accent);
     font-weight: var(--fw-medium);
   }
 
-  a:hover .title,
-  a:focus-visible .title,
-  a:active .title {
+  a:is([aria-current], :hover, :focus-visible, :active) span {
+    color: inherit;
+    visibility: visible;
+  }
+
+  a:is(:hover, :focus-visible, :active) .title {
     text-decoration: underline;
+  }
+
+  @container (width < 36ch) {
+    a {
+      grid-template-columns: var(--x-1) auto minmax(0, 1fr);
+    }
+
+    .leader {
+      display: none;
+    }
+
+    .mode {
+      grid-column: 3;
+    }
+  }
+
+  @container (width < 24ch) {
+    .title,
+    .mode {
+      grid-column: 2 / -1;
+    }
   }
 </style>

@@ -1,3 +1,13 @@
 :root {
   --target-size: 44px;
+  --cursor-period: 1s;
+  --title-rule: 3px;
+  --lh-tight: 1.1;
+  --lh-display: 1.3;
+  --lh-note: 1.4;
+  --lh-solid: 1;
+  --fs-note: min(var(--fs-base), 1rem);
+  --control-column: 7ch;
+  --thumb-size: 1em;
+  --transport-height: max(var(--target-size), var(--s-3));
 }

@@ -15,7 +15,9 @@
 
   let { children }: LayoutProps = $props();
   let selected = $derived(
-    page.route.id === '/' ? sessions[0] : sessions.find(({ slug }) => slug === page.params.slug)
+    page.route.id === '/' || page.route.id === '/dev/ui'
+      ? sessions[0]
+      : sessions.find(({ slug }) => slug === page.params.slug)
   );
 
   const navigation = [
@@ -33,7 +35,9 @@
 <a tabindex="0" class="skip-link" href="#main">{t('nav.skip')}</a>
 <div class="shell" data-band={selected?.band}>
   <header>
-    <a tabindex="0" class="brand" href={resolve('/')}>{t('site.name')}</a>
+    <a tabindex="0" class="brand" href={resolve('/')}>
+      {t('site.name')}<span aria-hidden="true">{t('site.cursor')}</span>
+    </a>
     <div class="controls">
       <ThemeToggle />
       <Shortcuts />
@@ -104,8 +108,20 @@
   }
 
   .brand {
+    font-size: var(--fs-rail);
     font-weight: var(--fw-medium);
     text-decoration: none;
+  }
+
+  .brand span {
+    color: var(--c-accent);
+    animation: cursor var(--cursor-period) steps(1, end) infinite;
+  }
+
+  @keyframes cursor {
+    50% {
+      opacity: 0;
+    }
   }
 
   .brand:hover,
@@ -125,16 +141,20 @@
   h2 {
     color: var(--c-dim);
     text-transform: uppercase;
+    margin-block-end: var(--s-1);
   }
 
   ol {
     padding: 0;
     list-style: none;
+    container-type: inline-size;
   }
 
   footer {
     color: var(--c-dim);
     margin-block-start: var(--s-2);
+    padding-block-start: var(--s-1);
+    border-block-start: var(--hairline) solid var(--c-faint);
   }
 
   footer a[aria-current] {
@@ -143,13 +163,29 @@
   }
 
   @media (width < 64rem) {
-    .controls {
-      font-size: var(--fs-small);
+    .shell:has(:global([data-transport])) {
+      padding-block-end: calc(var(--transport-height) + var(--s-2) + env(safe-area-inset-bottom));
+    }
+  }
+
+  @media (64rem <= width < 70rem) {
+    .workspace main {
+      padding-inline-start: var(--x-2);
+    }
+  }
+
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    header {
+      padding-block: 0;
+      min-block-size: var(--s-3);
     }
   }
 
   @media (min-width: 64rem) {
     .shell {
+      display: grid;
+      grid-template-rows: auto auto minmax(0, 1fr);
+      block-size: 100dvh;
       padding-inline: var(--x-2);
     }
 
@@ -161,20 +197,24 @@
       display: grid;
       grid-template-columns: min(var(--rail), 50%) minmax(0, 1fr);
       grid-template-areas: 'rail stage';
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    main,
+    .rail {
+      overflow-y: auto;
+      padding-block: var(--s-1);
+      scroll-padding-block: var(--s-1);
     }
 
     main {
       grid-area: stage;
-      padding-inline-start: var(--x-3);
-      align-self: start;
-      position: sticky;
-      inset-block-start: 0;
+      margin-inline-end: calc(-1 * var(--x-1));
+      padding-inline: var(--x-3) var(--x-1);
     }
 
     .rail {
       grid-area: rail;
-      max-block-size: 100dvh;
-      overflow-y: auto;
       margin-inline-start: calc(-1 * var(--x-1));
       padding-inline: var(--x-1) var(--x-2);
       border-block-start: 0;

@@ -5,16 +5,22 @@
 
   let {
     children,
+    prominent = false,
     disabled = false,
     loading = false,
     ...attributes
-  }: HTMLButtonAttributes & { children: Snippet; loading?: boolean } = $props();
+  }: HTMLButtonAttributes & {
+    children: Snippet;
+    loading?: boolean;
+    prominent?: boolean;
+  } = $props();
 </script>
 
 <button
   type="button"
   tabindex="0"
   {...attributes}
+  class:prominent
   disabled={disabled || loading}
   aria-disabled={disabled || loading}
   aria-busy={loading}
@@ -50,5 +56,19 @@
   button:disabled {
     color: var(--c-dim);
     cursor: default;
+  }
+
+  .prominent:enabled {
+    font-size: var(--fs-begin);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-display);
+    color: var(--c-accent);
+    transition: none;
+  }
+
+  .prominent:enabled:is(:hover, :focus-visible, :active) {
+    color: var(--c-bg);
+    background: var(--c-accent);
+    text-decoration-thickness: var(--hairline);
   }
 </style>
