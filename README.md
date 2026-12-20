@@ -6,6 +6,14 @@ Free, open-source focus sessions. Sound is **generated live in your browser** �
 
 Status: pre-alpha, under construction. Design reference: the spirit of musicforprogramming.net — text-first, monospace, a player that never leaves — implemented independently.
 
+## Support
+<a href="https://buymeatokens.com/renanuya?ref=wall">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://buymeatokens.com/api/wall/renanuya?theme=dark">
+    <img alt="Supporters on buymeatokens" src="https://buymeatokens.com/api/wall/renanuya">
+  </picture>
+</a>
+
 ## Develop
 ```bash
 npm ci
