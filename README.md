@@ -1,6 +1,6 @@
 # Steady State
 
-Free, open-source focus sessions. Sound is **generated live in your browser** — binaural, isochronic and monaural tones, noise, and (soon) a generative ambient bed. No accounts, no tracking, no audio files, works offline.
+Free, open-source focus sessions. Sound is **generated live in your browser** — binaural, isochronic and monaural tones and noise — using parameters taken from published studies. No accounts, no tracking, no audio files, works offline.
 
 > **Honest by design.** Research on rhythmic sound and focus is *mixed*. Every session shows its evidence grade and sources. We make no medical claims. See [`docs/CONTENT.md`](docs/CONTENT.md).
 

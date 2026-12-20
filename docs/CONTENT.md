@@ -22,6 +22,15 @@
   - A source on **40 Hz auditory/visual stimulation** that is honest about it being research on other outcomes (e.g. MIT work on gamma sensory stimulation) — and say so.
 - Prefer review articles over single studies; link, don't quote at length.
 
+## 2b. Protocol provenance (no free-form sound)
+- Every number a listener hears — mode, carrier, beat frequency (and any ramp), noise type, typical session length — must come from a **published protocol**. Each session carries `provenance: { refs, adaptedFrom? }`.
+- `docs/PROTOCOLS.md` records, per session: the source(s); what the study actually did (mode, carrier, beat, duration, noise/music background, sample, outcome measure, result); and every difference between the study and our session, stated plainly.
+- We do not invent frequencies, ramps or combinations. "Adapted from" is allowed only for small, stated deviations, and the grade is lowered if the deviation matters.
+- Mixing a tone with noise or music that the study did not use is a deviation and is labelled on the session page.
+- **No generative or AI-composed music.** Music, when it arrives (Phase 2), is recorded, license-verified and labelled *not part of the cited protocol*.
+- Test: a reader can go from any number on screen to the sentence in the paper it came from. If they cannot, the session does not ship.
+- We never say "proven". The honest claim is *traceable*: here is what was done in the study, here is what it found, here is how our session differs.
+
 ## 3. Copy rules
 **Say:** what the sound physically is; what research found, with hedges that match the grade; what we don't know.
 **Banned phrases (CI greps for these in `src/lib/i18n/**` and `src/content/**`):** `proven`, `clinically`, `scientifically proven`, `cure`, `heal`, `treat`, `therapy`, `therapeutic`, `diagnos`, `detox`, `supercharge`, `unlock`, `biohack`, `hack your brain`, `boost IQ`, `brainwave synchron` *(use "may influence")*, `guaranteed`, `ADHD treatment`, `anxiety treatment`, `432`/`528` *(allowed only inside `/science/myths`)*.
@@ -44,7 +53,7 @@
 | 005 | `gamma-40` | gamma | isochronic | 250 | 40 | — | no | C · experimental |
 | 006 | `brown-noise` | noise | none | — | — | brown | no | B only if verified, else C |
 
-Task 04 adds an optional generative `bed` to 001–004 (and 006 stays noise-only).
+**These six are *candidates*.** A session ships only if task 03 can trace its parameters to a verified source (§2b). The others are dropped and the reason is recorded in `docs/PROTOCOLS.md`.
 `durationSec: null` (endless) for all; the timer handles length.
 
 ## 6. Myths page (`/science/myths`)

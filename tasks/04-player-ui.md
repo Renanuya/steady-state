@@ -1,9 +1,9 @@
-# Task 03 — Player UI
+# Task 04 — Player UI
 
 **Goal:** the real listening experience on top of the engine: persistent player, session switching, timer, shortcuts, safety notices, Media Session, iOS bridge, persistence. Follows `docs/DESIGN.md` §4–§8 and `docs/ARCHITECTURE.md` §4–§6.
 
 ## Deliverables
-1. `src/content/schema.ts` (types per ARCHITECTURE §5) + `src/content/sessions.ts` with the 6 sessions of `docs/CONTENT.md` §5 (no `bed` yet). `validate:content` now really validates with zod (ids unique, numbers contiguous, carrier/beat within AUDIO limits, `evidence.grade` ≤ cap for its mode) and fails the build on error.
+1. **Consume, do not redefine:** `src/content/` already holds the schema, the provenance-backed session catalog and the references (task 03). If you need a field, extend the schema and `validate:content` together, and never add or alter a session's numbers (they come from `docs/PROTOCOLS.md`).
 2. `src/lib/player/`: `SessionController` singleton (Svelte 5 runes) with states `idle | starting | playing | fading-out`, methods `begin()`, `pause()`, `toggle()`, `select(slug)`, `setVolume()`, `setLayerLevel()`, `setTimer(min|null)`, `next()/prev()`. Lazy-loads the engine via dynamic `import('$lib/audio')` on first `begin()`; creates the `AudioContext` **inside the gesture handler**. Persists to `localStorage` with `ss:` prefix (volume, theme, layer levels, last slug, timer, headphonesAcknowledged). Safe when localStorage is unavailable.
 3. **iOS/WebKit bridge** (`player/bridge.ts`): on WebKit, `createMediaStreamDestination()` → hidden `<audio playsinline>` with `srcObject`, started in the gesture; elsewhere connect to `ctx.destination`. **Media Session**: metadata (title, "Steady State"), actions `play/pause/previoustrack/nexttrack`. Optional Wake Lock toggle (default off, hidden if unsupported).
 4. **Timer:** 25/50/90/∞ (default ∞); at expiry `stop({fadeOutSec: 20})`; display remaining time; survives route changes; correct after tab backgrounding (use timestamps, not tick counting).
@@ -18,6 +18,6 @@
 DoD in `AGENTS.md`; all e2e above green; in the final message list measured: time to first sound after Begin, fade-in observed (RMS over first 100 ms), and **explicitly state iOS bridge is not verified on a real device**.
 
 ## Out of scope
-Generative bed, real copy pages (science etc.), TR strings, PWA.
+Music layer, long-form copy pages (science etc.), TR strings, PWA.
 
 **Commit:** `feat(player): persistent player, timer, shortcuts, notices, media session, ios bridge`

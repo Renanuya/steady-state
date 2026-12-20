@@ -13,3 +13,8 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-20 · task-01 · Added --target-size in tokens.local.css · the shared palette has no 44px touch target token.
 2026-12-20 · task-01 · Use 64rem for the rail media query · CSS custom properties cannot be used in media conditions.
 2026-12-20 · task-01 · Link “source” to /contribute/ for now · the local repository has no published source URL.
+2026-12-20 · lead · Name stays "Steady State" (owner decision) · steadystate.com/.org/.app/.io/.dev are taken; steady-state.app/.dev are free; production starts on the Vercel default domain.
+2026-12-20 · lead · Generative music dropped (task 04 cancelled) · owner wants every sound traceable to published evidence; our own composition would deviate from it. v1 ships tones and noise only.
+2026-12-20 · lead · Protocol provenance rule, CONTENT §2b · no session without a verified source; the research task (03) now precedes the player (04).
+2026-12-20 · lead · Hosting is Vercel (owner decision), supersedes the Cloudflare recommendation · owner account, CLI deploy of static `build/`; commits carry the owner noreply identity (Vercel Hobby author check).
+2026-12-20 · lead · Public GitHub repo Renanuya/steady-state · open source; owner asked for the repo to be opened.

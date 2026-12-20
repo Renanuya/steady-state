@@ -4,12 +4,12 @@ Working name: **Steady State** (from *auditory steady-state response*, the real 
 
 ## 1. What this is
 
-A free, open-source website where anyone can play focus sessions: **sound that is generated live in the browser** at specific, visible frequencies (binaural / isochronic / monaural tones, noise, and later a generative ambient bed). Text-first, keyboard-first, terminal-flavoured interface in the spirit of musicforprogramming.net, but an independent design, code and brand.
+A free, open-source website where anyone can play focus sessions: **sound that is generated live in the browser** at specific, visible frequencies (binaural / isochronic / monaural tones, and noise; licensed recorded music may follow in a later phase). Text-first, keyboard-first, terminal-flavoured interface in the spirit of musicforprogramming.net, but an independent design, code and brand.
 
 **Honesty principle.** Evidence that rhythmic sound improves focus is *mixed and modest*. The site never says "proven". Every session shows its evidence grade and sources (see `CONTENT.md`). This is a product feature, not a disclaimer.
 
 ### Non-goals (v1)
-Accounts, social features, playlists of third-party songs, streaming of copyrighted music, medical/therapy positioning, native apps, a backend of any kind, analytics.
+Accounts, social features, playlists of third-party songs, streaming of copyrighted music, **generative or AI-composed music** (every sound must trace to published research, not to our taste), medical/therapy positioning, native apps, a backend of any kind, analytics.
 
 ## 2. The central decision: audio is *computed*, not *hosted*
 
@@ -44,7 +44,7 @@ Consequences: the entire site is static files; sessions work **offline** (PWA); 
 │  ┌─────────────────────┐        ┌─────────────────────────┐      ┌───────────────────┐ │
 │  │ +layout.svelte      │ mounts │ SessionController       │ calls│ createEngine(ctx) │ │
 │  │  └ <Player/> (once) ├───────▶│  state: idle/loading/   ├─────▶│  layers: tones,   │ │
-│  │ /          home     │        │         playing/fading  │      │   noise, bed      │ │
+│  │ /          home     │        │         playing/fading  │      │   noise           │ │
 │  │ /s/[slug]  session  │        │  settings → localStorage│      │  safety chain     │ │
 │  │ /science /safety …  │        │  MediaSession, WakeLock │      │  protocol f(t)    │ │
 │  └─────────────────────┘        │  iOS media-stream bridge│      └─────────┬─────────┘ │
@@ -80,7 +80,7 @@ interface Session {
   title: Record<Locale,string>;   // i18n keys, not raw text
   tone?: { mode: Mode; carrierHz: number; timeline: Array<{ atSec: number; beatHz: number }> };
   noise?: { type: 'white'|'pink'|'brown'; levelDb: number };
-  bed?:   { id: string; version: number; seed: number; params?: Record<string, number> }; // task 04
+  provenance: { refs: string[]; adaptedFrom?: string }; // REQUIRED: the published source(s) these numbers come from (CONTENT §2b)
   durationSec: number | null;     // null = endless
   evidence: { grade: EvidenceGrade; summaryKey: string; refs: string[] };
   needs: { headphones: boolean };
@@ -105,7 +105,7 @@ interface Session {
 
 ## 9. Known risks
 1. **iOS Safari**: Web Audio obeys the silent switch and is suspended when backgrounded/locked. Mitigation: route the engine output through `MediaStreamAudioDestinationNode` into a hidden `<audio>` element on iOS (media playback category), plus Media Session. **Must be verified on a real iPhone — agents cannot do this; report as "unverified".**
-2. **Generative bed quality** is a taste problem tests can't catch → task 04 ends with a human listening review before it ships.
+2. **Parameter provenance.** A session whose numbers cannot be traced to a verified published source must not ship (`CONTENT.md` §2b). `validate:content` enforces the field exists; the lead reviews the sources themselves.
 3. **Evidence overreach** in copy → copy rules + banned phrases in `CONTENT.md`; reviewed by the lead.
 4. **Binaural beats need stereo headphones**; on speakers the effect is absent. UI gates this for binaural sessions only.
 

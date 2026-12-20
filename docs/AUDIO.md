@@ -8,7 +8,6 @@ Module: `src/lib/audio/` — framework-free, DOM-free. Written against `BaseAudi
 export interface EngineParams {
   tone?:  { mode: 'binaural'|'isochronic'|'monaural'; carrierHz: number; timeline: Array<{atSec:number; beatHz:number}>; levelDb: number };
   noise?: { type: 'white'|'pink'|'brown'; levelDb: number };
-  bed?:   { id: string; version: number; seed: number; params?: Record<string,number>; levelDb: number }; // task 04
 }
 export interface Engine {
   readonly output: AudioNode;             // connect to destination (or the iOS bridge)
@@ -29,7 +28,7 @@ export function dbToGain(db: number): number;                                   
 ```
  tone layer ─┐                                  (each layer ends in its own GainNode = layer fader + crossfade)
  noise layer ┼─▶ mix bus ─▶ masterGain ─▶ safety limiter ─▶ output
- bed layer  ─┘
+ (Phase 2: recorded-music layer, not in v1) ─┘
 ```
 
 **Tone layers**
@@ -41,7 +40,7 @@ export function dbToGain(db: number): number;                                   
 
 **Noise layer** — seeded, generated into a looping `AudioBuffer` (≥ 20 s, loop point crossfaded, so no audible seam). White = flat; pink = −3 dB/oct (e.g. Voss–McCartney or filtered); brown = −6 dB/oct (integrated white, leaky, normalised). RMS-normalised so switching type does not change loudness by more than ±1 dB.
 
-**Bed layer (task 04)** — generative ambient. Interface `{ id, version, schedule(ctx, out, seed, fromSec, toSec) }`; events are a **pure function** `events(seed, fromSec, toSec)` (hash of `(seed, barIndex)` — no sequential RNG state) so seeking and offline rendering reproduce exactly. Sonic brief in task 04.
+**Music layer (Phase 2 — not in v1).** Recorded, license-verified audio (`CONTENT.md` §7) through a `MediaElementAudioSourceNode` into the mix bus, always labelled as *not part of the cited protocol*. Generative music was considered and rejected (`DECISIONS.md`, 2026-12-20).
 
 ## 3. Safety (hard limits — do not raise)
 
@@ -85,7 +84,7 @@ All tests render with `OfflineAudioContext` (44.1 kHz stereo) through `createEng
 | T7 | Ceiling | With every layer at its maximum for 10 s: peak |sample| ≤ 0.5 (−6 dBFS); limiter never reports > 0 dBFS |
 | T8 | Noise spectra | Slopes (log-log, 100 Hz–8 kHz): white 0 ± 1, pink −3 ± 1, brown −6 ± 1 dB/oct; RMS of the three within ±1 dB |
 | T9 | Loop seam (noise) | Spectral flux at loop boundary within 3σ of mid-loop |
-| T10 | Determinism (bed) | Same seed + params → bit-identical render; render [0,60] equals render [30,60] after offset 30 |
+| T10 | *(removed — generative bed dropped; number kept so T11 stays stable)* | — |
 | T11 | Clamping | Out-of-range carrier/beat/level are clamped and surfaced via a returned warning, never throw in the audio thread |
 
-Manual (human) checks, recorded in the task report: listen for clicks on start/stop/switch; headphone L/R test; carrier-vs-bed roughness (task 04); iOS device.
+Manual (human) checks, recorded in the task report: listen for clicks on start/stop/switch; headphone L/R test; iOS device.

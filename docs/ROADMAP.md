@@ -4,23 +4,23 @@ Each milestone = one `tasks/NN-*.md` work order = one reviewable commit. The lea
 
 | # | Task | Ships | Gate (lead verifies) |
 |---|---|---|---|
-| 01 | Scaffold & shell | Repo tooling, CI, tokens wired, layout shell, theme, i18n skeleton, fonts | all gates green; screenshots match `DESIGN.md` wireframes |
-| 02 | Audio engine | `src/lib/audio` + tests T1–T11 + hidden `/dev/engine` harness | tests green; **lead listens**: no clicks, correct L/R |
-| 03 | Player UI | Persistent player, session switching, timer, shortcuts, notices, Media Session, iOS bridge, persistence | e2e: Begin → `AudioContext.state === 'running'`; nav keeps playing |
-| 04 | Generative bed | Seeded ambient bed engine + presets, determinism tests | **human listening review** (taste gate) |
-| 05 | Content & pages | Session catalog, references (verified DOIs), `/s/[slug]`, `/science`, `/myths`, `/safety`, `/about`, `/contribute` | banned-phrase check; lead reads all copy |
-| 06 | Polish | TR translation, PWA/offline, size + Lighthouse budgets, 404, a11y pass, OG/meta | budgets in CI; offline e2e |
+| 01 ✅ | Scaffold & shell | Tooling, CI, tokens wired, layout shell, theme, i18n skeleton, fonts | gates green; screenshots match `DESIGN.md` |
+| 02 | Audio engine | `src/lib/audio` + tests T1–T9, T11 + hidden `/dev/engine` harness | tests green; **lead listens**: no clicks, correct L/R |
+| 03 | Protocol research & provenance | `docs/PROTOCOLS.md`, verified `references.ts`, schema, **evidence-backed session catalog**, `validate:content`, `verify:refs` | **lead reads every source mapping**; sessions without a verified source are dropped |
+| 04 | Player UI | Persistent player, session switching, timer, shortcuts, notices, Media Session, iOS bridge, persistence | e2e: Begin → `AudioContext.state === 'running'`; navigation keeps playing |
+| 05 | Content & pages | Long-form session text, `/science`, `/myths`, `/safety`, `/about`, `/contribute`, SEO meta, copy lint | banned-phrase lint; lead reads all copy |
+| 06 | Polish → v1.0 | TR translation, PWA/offline, Vercel config + CSP, size & Lighthouse budgets, 404, a11y pass | budgets in CI; offline e2e |
 
-**v0.1 = tasks 01–05** (shippable, public). 06 → v1.0.
+Dropped: ~~04 Generative bed~~ — the owner wants every sound traceable to published research; our own composition would deviate from it (`DECISIONS.md`, 2026-12-20).
+
+**v1.0 = tasks 01–06**: tones and noise only, no music. Then deploy to Vercel (lead, with owner approval already given).
 
 ## After v1.0 (not scheduled)
-- `/lab`: custom builder (pick band, carrier, noise, timer) + shareable URL state.
-- **Recorded beds (Phase 2):** manifest + license CI (`CONTENT.md` §7), Cloudflare R2 hosting, curator submissions by PR, `kind: 'recorded'` sessions with the tone layer mixed live *over* the recording (so any CC track can be paired with any protocol).
-- **Baked renders + RSS:** offline-render sessions with the same engine to opus for podcast apps (Node `node-web-audio-api` or headless Chromium `OfflineAudioContext`).
-- Headphone L/R check wizard; session history (local only); more locales.
+- **Recorded music layer (Phase 2):** manifest + license CI (`CONTENT.md` §7), curator submissions by PR, files hosted outside git (object storage/CDN), always labelled *not part of the cited protocol*; the tone layer is mixed live *over* the recording so any CC track can pair with any protocol.
+- `/lab`: custom builder (pick band, carrier, noise, timer) with shareable URL state — labelled "not a studied protocol".
+- Baked renders + RSS for podcast apps (same engine, offline render to opus).
+- Headphone L/R check wizard; local-only session history; more locales.
+- Custom domain (`steadystate.*` is mostly taken; `steady-state.app` / `.dev` were free on 2026-12-20).
 
-## Open questions for the owner (defaults in bold)
-1. Name: **Steady State** (placeholder). Domain/trademark not checked.
-2. Public GitHub repo + hosting: **not created until the owner approves.**
-3. Languages at v1.0: **EN + TR.**
-4. Analytics: **none.**
+## Owner decisions on record
+Name: **Steady State** · Repo: **public, `Renanuya/steady-state`** · Hosting: **Vercel** · Languages at v1.0: **EN + TR** · Analytics: **none** · Music: **none in v1; recorded only, later**.

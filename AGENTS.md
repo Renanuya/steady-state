@@ -20,6 +20,8 @@ Read, in this order: `docs/ARCHITECTURE.md` → `docs/DESIGN.md` → `docs/AUDIO
 9. **All user-facing strings live in `src/lib/i18n/en.ts`** and are read through `t()`. No hardcoded UI text in components.
 10. **Design tokens only.** Colors, spacing, type sizes come from `src/styles/tokens.css`. No hex values or magic pixel numbers in components. `src/styles/tokens.css` is owned by the lead: do not edit it; if you need a token that does not exist, add it to `src/styles/tokens.local.css` and note it in `docs/DECISIONS.md`.
 
+11. **Never invent protocol parameters.** Carrier, beat, timeline, noise type and durations come from `docs/PROTOCOLS.md` (task 03) and nowhere else. If a number is not in a verified source, it does not go in a session.
+
 ## Code conventions
 
 - TypeScript `strict`, no `any` without a `// why:` comment. Svelte 5 runes (`$state`, `$derived`, `$props`). No stores API unless required.
