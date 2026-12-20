@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="%theme-dark%" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="%theme-light%" />
+    <script>
+      try {
+        const theme = localStorage.getItem('ss:theme');
+        if (theme === 'dark' || theme === 'light') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // Storage can be blocked. The stylesheet follows the OS by default.
+      }
+    </script>
+    %sveltekit.head%
+  </head>
+  <body>
+    <div style="display: contents">%sveltekit.body%</div>
+  </body>
+</html>

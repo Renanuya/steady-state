@@ -10,3 +10,6 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-20 · lead · No analytics, accounts, backend · privacy, cost, scope.
 2026-12-20 · lead · Hosting recommendation Cloudflare Pages; build stays host-agnostic · unmetered static bandwidth; nothing is deployed without owner approval.
 2026-12-20 · lead · Working name "Steady State" · from auditory steady-state response; placeholder, single point of change `src/lib/config.ts`.
+2026-12-20 · task-01 · Added --target-size in tokens.local.css · the shared palette has no 44px touch target token.
+2026-12-20 · task-01 · Use 64rem for the rail media query · CSS custom properties cannot be used in media conditions.
+2026-12-20 · task-01 · Link “source” to /contribute/ for now · the local repository has no published source URL.

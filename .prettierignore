@@ -1,0 +1,22 @@
+# Generated files
+package-lock.json
+.svelte-kit/
+build/
+dist/
+coverage/
+playwright-report/
+test-results/
+.artifacts/
+
+# Lead-owned files and the append-only decision log
+src/styles/tokens.css
+AGENTS.md
+CONTRIBUTING.md
+README.md
+tasks/
+docs/ARCHITECTURE.md
+docs/AUDIO.md
+docs/CONTENT.md
+docs/DECISIONS.md
+docs/DESIGN.md
+docs/ROADMAP.md
