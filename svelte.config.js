@@ -5,7 +5,9 @@ import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 const config = {
   preprocess: vitePreprocess(),
   kit: {
-    adapter: adapter(),
+    // Explicit options opt out of adapter-static's Vercel zero-config mode, so output stays in ./build
+    // and routing/headers are controlled by vercel.json (see docs/DECISIONS.md).
+    adapter: adapter({ pages: 'build', assets: 'build' }),
     alias: { $content: './src/content' },
     paths: { relative: false }
   }
