@@ -20,3 +20,7 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-20 · lead · Public GitHub repo Renanuya/steady-state · open source; owner asked for the repo to be opened.
 2026-12-20 · lead · adapter-static gets explicit `pages/assets: 'build'` · on Vercel it otherwise switches to zero-config Build Output mode (`.vercel/output`), which breaks `scripts/static-files.js` and bypasses `vercel.json` headers/CSP.
 2026-12-20 · lead · `.vercelignore` excludes `.artifacts`, tests, build caches · CLI deploy had uploaded 1.2 GB (agent browser cache).
+2026-12-20 · task-02 · Return parameter paths in start/update warnings and treat an explicitly undefined layer as removal · T11 needs observable clamps and a partial update must distinguish removing a layer from leaving it alone.
+2026-12-20 · task-02 · The player refills the two-second look-ahead with update({}) · keeps timers out of the engine and uses the same API at offline suspension points.
+2026-12-20 · task-02 · Use the AUDIO §6 T1 test signal and §3 levels in /dev/engine only · these are diagnostic inputs, not a session or new protocol.
+2026-12-20 · task-02 · For monaural mode the two frequency fields report the two partials on both channels · the harness labels them as frequencies rather than separate ears.

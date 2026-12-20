@@ -1,5 +1,5 @@
 {
-  "name": "site",
+  "name": "steady-state",
   "version": "0.0.0",
   "private": true,
   "type": "module",
@@ -13,7 +13,7 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "lint": "eslint . && prettier --check .",
     "format": "prettier --write .",
-    "test": "vitest run",
+    "test": "vitest run --reporter=verbose",
     "test:e2e": "playwright test",
     "validate:content": "node -e \"process.exit(0)\""
   },
