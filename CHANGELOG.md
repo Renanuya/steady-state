@@ -41,6 +41,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 ### Fixed
 
 - Begin pressed while the sound is still fading out resumes it instead of being refused.
+- Begin no longer hangs in WebKit builds whose audio element waits for sound before it starts.
 
 ### Removed
 

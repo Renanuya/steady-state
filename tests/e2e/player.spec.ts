@@ -3,7 +3,7 @@ import { sessions } from '../../src/content/sessions';
 import { t } from '../../src/lib/i18n';
 import { checkAccessibility, test } from './fixtures';
 
-type Probe = Window & { contexts: AudioContext[]; peaks: AnalyserNode[] };
+type Probe = Window & { contexts: AudioContext[]; peaks: AnalyserNode[]; outputs: string[] };
 
 // Record every real context and tap the last node before the speakers or the
 // WebKit media stream. The page itself exposes nothing for tests.
@@ -11,6 +11,7 @@ function probe() {
   const target = window as unknown as Probe;
   target.contexts = [];
   target.peaks = [];
+  target.outputs = [];
   if (typeof AudioContext === 'undefined') return;
   window.AudioContext = new Proxy(AudioContext, {
     construct(Native, args) {
@@ -26,6 +27,7 @@ function probe() {
       const analyser = this.context.createAnalyser();
       analyser.fftSize = 8192;
       target.peaks.push(analyser);
+      target.outputs.push(node.constructor.name);
       Reflect.apply(connect, this, [analyser]);
     }
     return Reflect.apply(connect, this, args);
@@ -128,7 +130,8 @@ test('the timer survives navigation and ends with a long fade', async ({ page })
   await page.keyboard.press('1');
   await expect(page.getByText('25:00 left')).toBeVisible();
   await begin(page).click();
-  await expect(pause(page)).toBeVisible();
+  // Pause already shows while the engine loads. The countdown starts with the sound.
+  await expect(page.locator('[aria-live="polite"]').first()).toContainText('Playing');
   await page.clock.fastForward('10:00');
   await page.getByRole('link', { name: t('nav.about'), exact: true }).click();
   await expect(page.locator('[data-transport]')).toContainText(/14:5\d left/);
@@ -221,6 +224,56 @@ test('an external suspension shows paused and can be resumed', async ({ page }) 
   await begin(page).click();
   await expect.poll(() => state(page)).toBe('running');
   await expect(pause(page)).toBeVisible();
+});
+
+test.describe('the Safari media element', () => {
+  // Chromium takes this path when it looks like Safari. WebKit takes it undisguised.
+  test.skip(({ browserName }) => browserName === 'webkit', 'Needs a play() we control');
+  test.use({
+    userAgent:
+      'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.5 Safari/605.1.15'
+  });
+
+  for (const [name, refuses] of [
+    ['never starts', false],
+    ['refuses the stream', true]
+  ] as const) {
+    test(`sound reaches the speakers if it ${name}`, async ({ page }) => {
+      await page.addInitScript((reject) => {
+        HTMLMediaElement.prototype.play = () =>
+          reject
+            ? Promise.reject(new DOMException('No stream sources', 'NotSupportedError'))
+            : new Promise(() => {});
+      }, refuses);
+      await page.goto('/');
+      await begin(page).click();
+      await expect(page.locator('[aria-live="polite"]').first()).toContainText('Playing');
+      await expect
+        .poll(() => page.evaluate(() => (window as unknown as Probe).outputs.at(-1)))
+        .toBe('AudioDestinationNode');
+      await expect.poll(() => level(page)).toBeGreaterThan(0.0005);
+      await pause(page).click();
+      await expect.poll(() => state(page)).toBe('suspended');
+      await begin(page).click();
+      await expect.poll(() => state(page)).toBe('running');
+      await expect.poll(() => level(page)).toBeGreaterThan(0.0005);
+    });
+  }
+
+  test('a quick pause does not give up on the element', async ({ page }) => {
+    await page.goto('/');
+    await begin(page).click();
+    await pause(page).click();
+    await expect(begin(page)).toBeVisible();
+    await begin(page).click();
+    await expect(page.locator('[aria-live="polite"]').first()).toContainText('Playing');
+    await page.waitForTimeout(2000);
+    expect(await page.evaluate(() => (window as unknown as Probe).outputs.at(-1))).toBe(
+      'MediaStreamAudioDestinationNode'
+    );
+    await expect(pause(page)).toBeVisible();
+    expect(await level(page)).toBeGreaterThan(0.0005);
+  });
 });
 
 test('a failed engine download explains itself and retry works', async ({ page, context }) => {

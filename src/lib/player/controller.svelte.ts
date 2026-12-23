@@ -84,7 +84,8 @@ class SessionController {
     let stage: PlayerError = 'blocked';
     try {
       const ctx = (this.#ctx ??= this.#createContext());
-      const opened = Promise.all([ctx.resume(), this.#bridge!.open()]);
+      const opened = ctx.resume();
+      this.#bridge!.open();
       const loaded = this.#engine ? undefined : import('$lib/audio');
       loaded?.catch(() => {});
       await within(opened, RESUME_TIMEOUT);
