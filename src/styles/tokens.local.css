@@ -7,7 +7,7 @@
   --lh-note: 1.4;
   --lh-solid: 1;
   --fs-note: min(var(--fs-base), 1rem);
-  --control-column: 7ch;
+  --control-column: calc(7 * (1ch + var(--tracking)));
   --thumb-size: 1em;
   --transport-height: max(var(--target-size), var(--s-3));
 }

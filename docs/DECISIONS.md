@@ -37,3 +37,4 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-23 · task-06 · Lighthouse measures a local copy of the live host: HTTP/2, TLS, Brotli quality 3, `vercel.json` headers · uncompressed files alone added 300 ms to LCP.
 2026-12-23 · task-06 · Lighthouse numbers are the median of 5 runs · with a busy CPU one run in ten lost 23 performance points on an unchanged build.
 2026-12-23 · task-06 · The JavaScript budget is 60,000 bytes, each script gzipped on its own, and counts the error page · SvelteKit fetches that page's scripts at every start, though no tag in the HTML mentions them.
+2026-12-24 · turkish · `--control-column` is `calc(7 * (1ch + var(--tracking)))` · plain 7ch ignores letter spacing, so a seven-letter label such as “gürültü” broke onto a second line
