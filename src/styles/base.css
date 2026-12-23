@@ -32,6 +32,11 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Set in app.html for returning Turkish readers, removed by locale.svelte.ts. */
+[data-locale-pending] body {
+  visibility: hidden;
+}
+
 button,
 kbd {
   color: inherit;
