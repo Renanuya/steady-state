@@ -2,7 +2,10 @@ import { RAMP } from '../levels';
 import type { Noise } from '../types';
 
 export const LOOP_SEC = 20;
-const TARGET_RMS = 1 / 8;
+// Loud enough to hear at the default levels. T7 measures the peak with every layer at its ceiling.
+export const TARGET_RMS = 1 / 2;
+// Brown noise is flat below this. Power under 20 Hz is inaudible and only uses up headroom.
+const BROWN_CORNER_HZ = 20;
 
 /**
  * One flat loop, because this runs on the main thread when a session starts. State captured by a
@@ -10,7 +13,7 @@ const TARGET_RMS = 1 / 8;
  */
 function synthesise(type: Noise['type'], sampleRate: number, length: number) {
   const samples = new Float32Array(length);
-  const leak = Math.exp((-2 * Math.PI * 5) / sampleRate);
+  const leak = Math.exp((-2 * Math.PI * BROWN_CORNER_HZ) / sampleRate);
   const rows = new Float64Array(16);
   let seed = 0x9e3779b9 | 0;
   let sum = 0;

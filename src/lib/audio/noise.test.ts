@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { server } from 'vitest/browser';
-import { noiseSamples } from './layers/noise';
+import { noiseSamples, TARGET_RMS } from './layers/noise';
 import { slope, seamDeviation } from './testing/noise';
 import { RATE, db, render, rms, slice } from './testing/render';
 import type { Noise } from './types';
@@ -74,7 +74,7 @@ test('loops have whole lengths and one level at every sample rate', () => {
     for (const type of types) {
       const samples = noiseSamples(type, rate);
       expect(samples).toHaveLength(Math.floor(20 * rate));
-      expect(rms(samples)).toBeCloseTo(1 / 8, 4);
+      expect(rms(samples)).toBeCloseTo(TARGET_RMS, 4);
     }
   }
 });

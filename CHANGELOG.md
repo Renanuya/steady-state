@@ -34,6 +34,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Changed
 
+- Noise is 12 dB louder at the same setting, and brown noise spends less of its level on inaudible
+  bass.
 - CI runs static checks, unit and audio tests, each browser and the budgets as parallel jobs.
 
 ### Fixed
