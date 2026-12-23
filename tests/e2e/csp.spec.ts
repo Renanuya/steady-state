@@ -13,10 +13,6 @@ const POLICY =
   "img-src 'self' data:; manifest-src 'self'; media-src 'self' blob:; script-src 'self'; " +
   "style-src 'self'; base-uri 'none'; form-action 'none'";
 
-// The hidden harness prerenders its volume fill as a style attribute, which the policy blocks.
-// This fails as soon as that is fixed: empty the list then.
-const KNOWN = ['/dev/engine/ style-src-attr inline'];
-
 const PERMISSIONS = [
   'autoplay=(self)',
   'screen-wake-lock=(self)',
@@ -95,8 +91,8 @@ test('every page carries the policy and hydrates within it', async ({ page, viol
     });
   }
   const { events, console } = await violations();
-  expect(events).toEqual(KNOWN);
-  expect(console).toHaveLength(KNOWN.length);
+  expect(events).toEqual([]);
+  expect(console).toEqual([]);
 });
 
 test('navigation, themes and languages stay within the policy', async ({ page, violations }) => {

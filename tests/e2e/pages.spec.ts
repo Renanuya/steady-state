@@ -59,7 +59,8 @@ test('links on their own line are touch targets, and 320px does not scroll sidew
 }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   for (const [path] of pages) {
-    await page.goto(path);
+    // Leaving mid-load cancels SvelteKit's background imports, which WebKit reports as errors.
+    await page.goto(path, { waitUntil: 'networkidle' });
     await page.evaluate(() => document.fonts.ready);
     const heights = await page
       .getByRole('main')

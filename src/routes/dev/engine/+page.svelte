@@ -128,7 +128,12 @@
       {t('engine.volume')}
       <span class="volume">
         <span class="slider">
-          <span class="fill" style:inline-size={`${volume}%`}></span>
+          <span
+            class="fill"
+            {@attach (node) => {
+              node.style.setProperty('inline-size', `${volume}%`);
+            }}
+          ></span>
           <input
             type="range"
             min="0"
