@@ -6,6 +6,7 @@ const baseURL = `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  fullyParallel: true,
   forbidOnly: !!process.env.CI,
   use: { baseURL },
   projects: [
@@ -15,6 +16,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run preview -- --port ${port} --strictPort`,
     url: baseURL,
+    // Several local runs may share one preview server. CI always builds its own.
+    reuseExistingServer: !process.env.CI,
     timeout: 120_000
   }
 });
