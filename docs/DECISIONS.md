@@ -33,3 +33,9 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-23 · task-04 · Shortcuts can be switched off in their dialog · WCAG 2.1.4 requires it for single-key shortcuts.
 2026-12-23 · task-04 · The noise slider on tone sessions adds brown noise, off by default and labelled as not part of the study · CONTENT §2b treats added noise as a stated deviation.
 2026-12-23 · task-04 · The keep-screen-on control is not persisted and shows below 64rem only · it costs battery and solves a phone problem.
+2026-12-23 · task-06 · Added `lighthouse` as a devDependency · the budget needs its simulated mobile profile; only `scripts/lighthouse.ts` imports it, so none of it reaches the build.
+2026-12-23 · task-06 · Lighthouse measures a local copy of the live host: HTTP/2, TLS, Brotli quality 3, `vercel.json` headers · uncompressed files alone added 300 ms to LCP.
+2026-12-23 · task-06 · Lighthouse numbers are the median of 5 runs · with a busy CPU one run in ten lost 23 performance points on an unchanged build.
+2026-12-23 · task-06 · The JavaScript budget is 60,000 bytes, each script gzipped on its own, and counts the error page · SvelteKit fetches that page's scripts at every start, though no tag in the HTML mentions them.
+2026-12-23 · task-06 · Open defect: the sliders are invisible in forced-colors mode · their line and thumb are backgrounds, which that mode replaces; `a11y.spec.ts` expects this failure until `Slider.svelte` uses system colours there.
+2026-12-23 · task-06 · Open defect: the license table on /about widens the page at 320 px with double text size · its first column never shrinks; `a11y.spec.ts` expects this failure until the pairs stack.
