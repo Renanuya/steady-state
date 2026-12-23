@@ -12,7 +12,7 @@ export default defineConfig({
         extends: true,
         test: {
           name: 'unit',
-          include: ['*.test.ts', 'src/**/*.test.ts'],
+          include: ['*.test.ts', 'scripts/*.test.ts', 'src/**/*.test.ts'],
           exclude: [audio]
         }
       },
