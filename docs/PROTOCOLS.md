@@ -111,3 +111,53 @@ These reviews inform the C grades for [alpha](#alpha-10-hz--binaural--alpha-10),
 - All noise colors have the same evidence, or adding noise to tones improves their effect.
 - An open-ended, user-controlled session reproduces a laboratory schedule or sound pressure.
 - Longer or louder listening is better, or any session provides a medical benefit.
+
+## Myths sources
+
+These sources support `/science/myths`, where every claim has grade **D** and none is a session. `klichowski-2023` also appears in the summary on `/science`. We read the full text unless an entry says otherwise. The PubMed searches ran on 2026-12-23. An empty result means only that PubMed lists nothing under those words.
+
+### 432 Hz tuning restores the body
+
+- `hohneck-2025` · Hohneck A, Rodríguez ÁM, Weingärtner S, Merx K, Sarodnick F, von Gagern F, Mavratzas A, Burkholder I, Schumacher G, Hofmann WK, Hofheinz RD (2025). [Differential effects of sound interventions tuned to 432 Hz or 443 Hz on cardiovascular parameters in cancer patients: a randomized cross-over trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC11755923/). _BMC Complementary Medicine and Therapies_ 25, 18. [DOI 10.1186/s12906-025-04758-5](https://doi.org/10.1186/s12906-025-04758-5).
+  Forty-three people with cancer were analyzed. A body monochord, an instrument with 29 strings, was placed on the chest and played live for 15 minutes, tuned to 432 Hz at one visit and 443 Hz at the other. Median heart rate fell by 3 and 1 beats per minute (p = 0.04). Pulse wave velocity, a measure of arterial stiffness, fell with 432 Hz and differed from 443 Hz (p < 0.001). Heart rate variability and two vascular indices changed significantly only at 432 Hz, without a significant difference between the tunings. Mood ratings improved with both. The authors cannot say with certainty whether the specific tuning is responsible. No outcome measures recovery.
+- `bozok-2026` · Bozok ÜG, Özcan GB, Bayraktar B, Özen D (2026). [Acute Music-Frequency Exposure Modulates Salivary Stress and Neurotrophic Markers in Young Adults: A Randomized Controlled Trial](https://pmc.ncbi.nlm.nih.gov/articles/PMC13118393/). _Brain and Behavior_ 16(5), e71452. [DOI 10.1002/brb3.71452](https://doi.org/10.1002/brb3.71452).
+  On an exam day, 162 students (54 per group) had 20 minutes of 528 Hz music, 432 Hz music or no music, then gave saliva and took a Stroop attention test. GRP78, a marker of cell stress, was higher after 432 Hz than without music. Stroop scores did not differ between groups.
+- The pitch difference is arithmetic: 1200 × log₂(440 ÷ 432) ≈ 32 cents, about a third of a semitone.
+- Left out: Aravena et al. 2020 ([10.1590/1678-7757-2019-0601](https://doi.org/10.1590/1678-7757-2019-0601)), because the cortisol comparison in its abstract does not match its Table 2, and Calamassi and Pomponi 2019 ([10.1016/j.explore.2019.04.001](https://doi.org/10.1016/j.explore.2019.04.001)), because we could not read its corrigendum.
+
+### 528 Hz repairs DNA
+
+- `chatterjee-2017` · Chatterjee N, Walker GC (2017). [Mechanisms of DNA damage, repair, and mutagenesis](https://pmc.ncbi.nlm.nih.gov/articles/PMC5474181/). _Environmental and Molecular Mutagenesis_ 58(5), 235–263. [DOI 10.1002/em.22087](https://doi.org/10.1002/em.22087).
+  A review. The introduction names at least five major DNA repair pathways, and later sections describe the proteins that carry them out.
+- `bozok-2026`, [above](#432-hz-tuning-restores-the-body), measured the proteins BDNF, GRP78 and CREB in saliva. It did not measure DNA. CREB was higher and GRP78 lower after 528 Hz than without music. The abstract also reports higher BDNF, but the results section calls the two groups comparable, so the page says only that some levels differed.
+- PubMed: `"528 Hz" AND DNA` returned 0 records, `solfeggio AND DNA` 0, and `"528 Hz"` 10. We read those ten abstracts. None tests DNA repair.
+
+### Binaural beats work through speakers
+
+- `chaieb-2015` · Chaieb L, Wilpert EC, Reber TP, Fell J (2015). [Auditory Beat Stimulation and its Effects on Cognition and Mood States](https://pmc.ncbi.nlm.nih.gov/articles/PMC4428073/). _Frontiers in Psychiatry_ 6, 70. [DOI 10.3389/fpsyt.2015.00070](https://doi.org/10.3389/fpsyt.2015.00070).
+  A review. Binaural beats are perceived only when each ear receives its own tone. Monaural beats are physical: both tones are summed and presented to each ear at the same time.
+- `ingendoh-2023`, [above](#evidence-across-the-binaural-sessions), notes that studies typically use headphones so that each tone reaches one ear only.
+- Neither paper tests loudspeakers. That speakers send both tones to both ears is our own step.
+
+### More volume means a stronger effect
+
+- `helps-2014`, [above](#white-noise--extra--white-noise). Moving to the highest noise levels had little effect in any group of children.
+- `awada-2022` · Awada M, Becerik-Gerber B, Lucas G, Roll S (2022). [Cognitive performance, creativity and stress levels of neurotypical young adults under different white noise levels](https://pmc.ncbi.nlm.nih.gov/articles/PMC9418159/). _Scientific Reports_ 12, 14566. [DOI 10.1038/s41598-022-18862-w](https://doi.org/10.1038/s41598-022-18862-w).
+  Forty adults worked in an office with ambient sound, white noise at 45 dB and white noise at 65 dB. Sustained attention was better at 45 dB than with ambient sound (95.23% against 93.12%). At 65 dB (93.29%) it did not differ from either. Working memory was better at 65 dB than with ambient sound. At 65 dB people made more typing errors (10.77) than at 45 dB (7.38) or with ambient sound (7.33), and skin conductance, a sign of stress, was higher than at 45 dB.
+- `dillard-2022` · Dillard LK, Arunda MO, Lopez-Perez L, Martinez RX, Jiménez L, Chadha S (2022). [Prevalence and global estimates of unsafe listening practices in adolescents and young adults: a systematic review and meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC9723884/). _BMJ Global Health_ 7(11), e010501. [DOI 10.1136/bmjgh-2022-010501](https://doi.org/10.1136/bmjgh-2022-010501).
+  The discussion states that the risk of hearing loss depends on the loudness, duration and frequency of noise exposure.
+- These studies used noise. We found no basis for a statement about the loudness of beats.
+
+### You can train your IQ with beats
+
+- `klichowski-2023` · Klichowski M, Wicher A, Kruszwicka A, Golebiewski R (2023). [Reverse effect of home-use binaural beats brain stimulation](https://pmc.ncbi.nlm.nih.gov/articles/PMC10329717/). _Scientific Reports_ 13, 11079. [DOI 10.1038/s41598-023-38313-4](https://doi.org/10.1038/s41598-023-38313-4).
+  Study 2 randomized 600 adults at home and analyzed 551. They took a two-part reasoning test (Raven's matrices or a similar item bank), the second part with sound or in silence. Scores are percentages of correct answers. They fell by 6.50 and 5.96 points with 5 Hz beats and by 5.09 and 7.09 with 15 Hz, one value per test. Silence, classical music and a pure tone brought no significant change. Study 1 (369 analyzed) also found lower scores with 15 Hz, whether or not people were told that the sound helps. Listening lasted one sitting, so training was not tested.
+- PubMed: `(binaural beats OR isochronic OR monaural beats OR "auditory beat") AND ("fluid intelligence" OR IQ OR "intelligence quotient" OR Raven OR "intelligence test")` returned this paper alone.
+
+### Theta or delta beats teach you while you sleep
+
+- `ataei-2023` · Ataei S, Simo E, Bergers M, Schoch SF, Axmacher N, Dresler M (2023). [Learning during sleep in humans – A historical review](https://pubmed.ncbi.nlm.nih.gov/37778137/). _Sleep Medicine Reviews_ 72, 101852. [DOI 10.1016/j.smrv.2023.101852](https://doi.org/10.1016/j.smrv.2023.101852).
+  Abstract only. Across 51 papers, several support simple forms such as habituation and conditioning. Findings for applied learning such as a language are more divergent, and behavioral evidence that new knowledge transfers to waking life remains inconclusive.
+- `schmidig-2024` · Schmidig FJ, Ruch S, Henke K (2024). [Episodic long-term memory formation during slow-wave sleep](https://pmc.ncbi.nlm.nih.gov/articles/PMC11045222/). _eLife_ 12, RP89601. [DOI 10.7554/eLife.89601](https://doi.org/10.7554/eLife.89601).
+  Thirty sleepers heard spoken pairs of a made-up word and a real one, timed to the troughs or the peaks of slow brain waves (15 people each). After 12 and 36 hours the trough group sorted the made-up words correctly 39.11% of the time, against a chance level of 33.33% (p = 0.032). The peak group stayed at chance.
+- PubMed: `(binaural beats OR isochronic tones OR "auditory beat stimulation") AND sleep AND (learning OR memory OR vocabulary)` returned 4 records. We read the abstracts. None tests learning during sleep.
