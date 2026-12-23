@@ -61,7 +61,7 @@
         tabindex="0"
         href="{SITE.repoUrl}/blob/main/{files[part]}"
         target="_blank"
-        rel="noreferrer"
+        rel="external noreferrer"
       >
         {files[part]}
       </a>
