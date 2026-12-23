@@ -1,45 +1,81 @@
 <script lang="ts">
+  import type { Session } from '$content/sessions';
+  import { NOISE_MAX, TONE_MAX } from '$lib/audio/levels';
   import { t } from '$lib/i18n';
+  import { player, TIMERS } from '$lib/player/controller.svelte';
+  import { MIX_OFF } from '$lib/player/params';
+  import { wakeLock } from '$lib/player/wake-lock.svelte';
   import Button from './Button.svelte';
   import Slider from './Slider.svelte';
 
-  let { noiseOnly }: { noiseOnly: boolean } = $props();
-  const timers = ['timer.short', 'timer.medium', 'timer.long', 'timer.endless'] as const;
+  let { session }: { session: Session } = $props();
+  let noiseOnly = $derived(!session.tone);
+
+  function level(db: number) {
+    return t('control.level', { db: String(db).replace('-', '−') });
+  }
 </script>
 
-<div class="grid" class:stacked={noiseOnly} data-wired="false">
-  <Slider label={t('control.volume')} value={35} display={t('control.defaultVolume')} />
-  {#if !noiseOnly}
+<div class="grid" class:stacked={noiseOnly}>
+  <Slider
+    label={t('control.volume')}
+    value={player.volume}
+    display={player.muted
+      ? t('control.muted')
+      : t('control.percent', { value: String(player.volume) })}
+    oninput={(value) => player.setVolume(value)}
+  />
+  {#if session.tone}
     <Slider
       label={t('control.tones')}
-      min={-48}
-      max={-12}
-      value={-24}
-      display={t('control.level')}
+      min={MIX_OFF}
+      max={TONE_MAX}
+      value={player.levels.tone}
+      display={level(player.levels.tone)}
+      oninput={(value) => player.setLayerLevel('tone', value)}
     />
   {/if}
-  <Slider
-    label={t('control.noise')}
-    min={-48}
-    max={-18}
-    value={noiseOnly ? -30 : -48}
-    display={noiseOnly ? t('control.defaultNoise') : t('control.off')}
-  />
+  {#if session.noise}
+    <Slider
+      label={t('control.noise')}
+      min={MIX_OFF}
+      max={NOISE_MAX}
+      value={player.levels.noise}
+      display={level(player.levels.noise)}
+      oninput={(value) => player.setLayerLevel('noise', value)}
+    />
+  {:else}
+    <Slider
+      label={t('control.noise')}
+      name={t('control.addNoiseLabel')}
+      min={MIX_OFF}
+      max={NOISE_MAX}
+      value={player.levels.mix}
+      display={player.levels.mix > MIX_OFF ? level(player.levels.mix) : t('control.off')}
+      oninput={(value) => player.setLayerLevel('mix', value)}
+    />
+  {/if}
 
   <div class="timer" role="group" aria-label={t('control.timer')}>
     <span>{t('control.timer')}</span>
-    {#each timers as timer (timer)}
-      {@const endless = timer === 'timer.endless'}
+    {#each TIMERS as minutes (minutes)}
       <Button
-        disabled
-        data-wired="false"
-        aria-pressed={endless}
-        aria-label={endless ? t('timer.unlimited') : [t(timer), t('timer.minutes')].join(' ')}
+        aria-pressed={player.timer === minutes}
+        aria-label={minutes ? `${minutes} ${t('timer.minutes')}` : t('timer.unlimited')}
+        onclick={() => player.setTimer(minutes)}
       >
-        {t(timer)}
+        {minutes ?? t('timer.endless')}
       </Button>
     {/each}
   </div>
+
+  {#if wakeLock.supported}
+    <div class="awake">
+      <Button aria-pressed={wakeLock.wanted} onclick={() => wakeLock.toggle()}>
+        {t('control.awake')}
+      </Button>
+    </div>
+  {/if}
 </div>
 
 <style>
@@ -57,11 +93,7 @@
     column-gap: var(--x-1);
   }
 
-  .timer :global(button:disabled) {
-    color: var(--c-fg);
-  }
-
-  .timer :global(button[aria-pressed='true']) {
+  .grid :global(button[aria-pressed='true']) {
     font-weight: var(--fw-medium);
     color: var(--c-accent);
     text-decoration: underline;
@@ -70,6 +102,11 @@
   }
 
   @media (min-width: 64rem) {
+    /* Screens that sleep mid-session are a phone and tablet problem. */
+    .awake {
+      display: none;
+    }
+
     @container (width >= 64ch) {
       .grid:not(.stacked) {
         grid-template-columns: repeat(2, minmax(0, 1fr));

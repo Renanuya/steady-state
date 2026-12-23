@@ -15,6 +15,8 @@ test('the skip link receives the first Tab and takes focus to the stage', async 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: t('session.sources') })).toBeFocused();
+  await page.keyboard.press('Tab');
   const begin = page.getByRole('button', { name: t('control.begin') });
   await expect(begin).toBeFocused();
   await expect(begin).toHaveCSS('outline-style', 'solid');
@@ -23,8 +25,6 @@ test('the skip link receives the first Tab and takes focus to the stage', async 
     'background-color',
     await active.evaluate((el) => getComputedStyle(el).backgroundColor)
   );
-  await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: /001/ })).toBeFocused();
 });
 
 test('the shortcuts dialog closes with Escape and returns focus', async ({ page }) => {
@@ -33,6 +33,8 @@ test('the shortcuts dialog closes with Escape and returns focus', async ({ page 
   for (const target of [
     page.getByRole('link', { name: t('nav.skip') }),
     page.getByRole('link', { name: t('site.name') }),
+    page.getByRole('button', { name: t('locale.enName') }),
+    page.getByRole('button', { name: t('locale.trName') }),
     page.getByRole('button', { name: t('theme.auto') }),
     open
   ]) {
@@ -44,7 +46,7 @@ test('the shortcuts dialog closes with Escape and returns focus', async ({ page 
   await expect(dialog).toBeVisible();
   await expect(dialog.locator('kbd')).toHaveCount(7);
   const close = dialog.getByRole('button', { name: t('shortcuts.close') });
-  await expect(close).toBeFocused();
+  await expect(dialog.getByRole('button', { name: t('shortcuts.on') })).toBeFocused();
   await checkAccessibility(page);
   await page.keyboard.press('Escape');
   await expect(dialog).not.toBeVisible();
@@ -100,22 +102,15 @@ test('blocked storage still permits theme changes for this visit', async ({ page
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 });
 
-test('the placeholder stays silent and the session index navigates', async ({ page }) => {
+test('an idle page stays silent and the session index navigates', async ({ page }) => {
   await page.goto('/');
-  const begin = page.getByRole('button', { name: t('control.begin') });
-  await expect(begin).toBeEnabled();
-  await begin.click();
-  await expect(begin).toBeVisible();
   await expect(page.locator('audio, [data-transport]')).toHaveCount(0);
   for (const key of ['readout.left', 'readout.right', 'readout.beat'] as const) {
     await expect(page.getByText(t(key), { exact: true })).toBeVisible();
   }
   await expect(page.getByText(t('notice.volume'))).toBeVisible();
   await expect(page.locator('figcaption')).toHaveText('1 s window · 10.00 Hz');
-  await expect(page.locator('input[type=range][data-wired=false]')).toHaveCount(3);
-  await expect(
-    page.getByRole('group', { name: t('control.timer') }).locator('[data-wired=false]')
-  ).toHaveCount(4);
+  await expect(page.getByRole('slider')).toHaveCount(3);
   const index = page.getByRole('navigation', { name: t('nav.sessions') });
   for (const session of sessions) {
     const row = index.getByRole('link').nth(session.number - 1);
@@ -156,7 +151,7 @@ test('the placeholder stays silent and the session index navigates', async ({ pa
     }
   }
   await page.getByRole('link', { name: t('site.name') }).click();
-  await expect(page.locator('h1')).toHaveText(t('title.alpha10'));
+  await expect(page.locator('h1')).toHaveText(t(sessions.at(-1)!.titleKey));
 });
 
 test('only the cursor moves, and reduced motion stops it', async ({ page }) => {

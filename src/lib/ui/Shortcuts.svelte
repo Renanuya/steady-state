@@ -1,17 +1,8 @@
 <script lang="ts">
   import { t } from '$lib/i18n';
+  import { SHORTCUTS, shortcuts } from '$lib/player/shortcuts.svelte';
   import Button from './Button.svelte';
   import Kbd from './Kbd.svelte';
-
-  const shortcuts = [
-    ['key.space', 'action.play'],
-    ['key.volume', 'action.volume'],
-    ['key.session', 'action.session'],
-    ['key.mute', 'action.mute'],
-    ['key.theme', 'action.theme'],
-    ['key.timer', 'action.timer'],
-    ['key.help', 'action.help']
-  ] as const;
 
   let dialog: HTMLDialogElement;
 
@@ -19,6 +10,10 @@
     event.currentTarget.focus();
     dialog.showModal();
   }
+
+  $effect(() => {
+    shortcuts.openHelp = () => dialog.showModal();
+  });
 </script>
 
 <Button aria-label={t('shortcuts.title')} aria-haspopup="dialog" onclick={open}>
@@ -27,13 +22,16 @@
 
 <dialog bind:this={dialog} aria-labelledby="shortcuts-title">
   <h2 id="shortcuts-title">{t('shortcuts.title')}</h2>
-  <p>{t('shortcuts.pending')}</p>
+  <p>{t('shortcuts.hint')}</p>
   <dl>
-    {#each shortcuts as [key, action] (key)}
-      <dt><Kbd>{t(key)}</Kbd></dt>
+    {#each SHORTCUTS as { label, action } (label)}
+      <dt><Kbd>{t(label)}</Kbd></dt>
       <dd>{t(action)}</dd>
     {/each}
   </dl>
+  <Button aria-pressed={shortcuts.enabled} onclick={() => shortcuts.toggle()}>
+    {shortcuts.enabled ? t('shortcuts.on') : t('shortcuts.off')}
+  </Button>
   <Button onclick={() => dialog.close()}>{t('shortcuts.close')}</Button>
 </dialog>
 

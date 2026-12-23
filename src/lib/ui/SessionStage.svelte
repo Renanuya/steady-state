@@ -1,37 +1,50 @@
 <script lang="ts">
+  import { resolve } from '$app/paths';
   import type { Session } from '$content/sessions';
   import { t } from '$lib/i18n';
+  import { player } from '$lib/player/controller.svelte';
+  import { MIX_OFF } from '$lib/player/params';
+  import { clock } from '$lib/player/time';
   import BeatMeter from './BeatMeter.svelte';
   import Button from './Button.svelte';
   import Controls from './Controls.svelte';
   import Meta from './Meta.svelte';
   import Notice from './Notice.svelte';
   import Readout from './Readout.svelte';
-  import Transport from './Transport.svelte';
 
-  let {
-    session,
-    playing = false,
-    onbegin
-  }: {
-    session: Session;
-    playing?: boolean;
-    onbegin?: () => void;
-  } = $props();
+  let { session }: { session: Session } = $props();
+
+  // Opening a session page selects it: silent when idle, a crossfade when playing.
+  $effect(() => player.select(session.slug));
 
   let title = $derived(t(session.titleKey));
   let number = $derived(String(session.number).padStart(3, '0'));
-  let noiseOnly = $derived(!session.tone);
-  let beatHz = $derived(session.tone?.timeline[0].beatHz);
-  let carrierHz = $derived(session.tone?.carrierHz);
-  let rightHz = $derived(
-    session.tone?.mode === 'binaural' && beatHz ? session.tone.carrierHz + beatHz : carrierHz
-  );
 
-  function begin() {
-    // Intentionally a no-op until the player supplies onbegin in task 04.
-    onbegin?.();
-  }
+  // The engine reports what it is really producing. Before that, show the plan.
+  let planned = $derived.by(() => {
+    if (!session.tone) return { leftHz: null, rightHz: null, beatHz: null };
+    const { mode, carrierHz, timeline } = session.tone;
+    const beatHz = timeline[0].beatHz;
+    return {
+      leftHz: carrierHz,
+      rightHz: mode === 'binaural' ? carrierHz + beatHz : carrierHz,
+      beatHz
+    };
+  });
+  let live = $derived(
+    player.session === session && player.reading?.beatHz ? player.reading : planned
+  );
+  let status = $derived.by(() => {
+    if (player.status === 'playing') return t('readout.playing', { title });
+    if (player.status === 'fading-out') return t('readout.fading');
+    if (player.status === 'starting') return t('readout.starting');
+    return t('readout.preview');
+  });
+  let time = $derived(
+    player.remaining === null
+      ? [clock(player.elapsed), t('timer.endless')].join(t('control.timeSeparator'))
+      : t('control.left', { time: clock(player.remaining) })
+  );
 </script>
 
 <Meta {title} description={t(session.evidence.summaryKey)} />
@@ -41,8 +54,12 @@
     <p class="eyebrow">
       <span>{number}{t('separator')}{t(`band.${session.band}`)}</span>{t('separator')}{t(
         session.modeKey
-      )}{t('separator')}{t('session.evidence').replace('{grade}', session.evidence.grade)}
+      )}{t('separator')}{t('session.evidence', { grade: session.evidence.grade })}
       {#if session.band === 'gamma'}{t('separator')}{t('session.experimental')}{/if}
+      {t('separator')}
+      <a tabindex="0" href="{resolve('/s/[slug]', { slug: session.slug })}/#sources">
+        {t('session.sources')}
+      </a>
     </p>
     <h1 id="session-title">{title}</h1>
     <p class="summary">
@@ -54,32 +71,55 @@
   </div>
 
   <div class="begin">
-    <Button prominent onclick={begin} data-wired={Boolean(onbegin)}>
-      {playing ? t('control.pause') : t('control.begin')}
+    <Button prominent onclick={() => player.toggle()}>
+      {player.active ? t('control.pause') : t('control.begin')}
     </Button>
-    <span>{t('control.elapsed')}{t('control.timeSeparator')}{t('timer.endless')}</span>
+    <span class="time">{time}</span>
   </div>
 
-  {#if beatHz}
-    <Readout left={carrierHz?.toFixed(2)} right={rightHz?.toFixed(2)} {beatHz} />
-    <BeatMeter {beatHz} />
-  {:else}
-    <p class="no-beat">{t('meter.noBeat')}</p>
+  {#if player.error}
+    <div class="error" role="alert">
+      <span>{t(`error.${player.error}`)}</span>
+      {#if player.error !== 'unsupported'}
+        <Button onclick={() => player.begin()}>{t('error.retry')}</Button>
+      {/if}
+    </div>
   {/if}
 
-  <Controls {noiseOnly} />
+  {#if live.beatHz}
+    <Readout
+      left={live.leftHz?.toFixed(2)}
+      right={live.rightHz?.toFixed(2)}
+      beatHz={live.beatHz}
+      {status}
+    />
+    <BeatMeter beatHz={live.beatHz} playing={player.status === 'playing'} />
+  {:else}
+    <p class="no-beat">{t('meter.noBeat')}</p>
+    <p class="sr-only" aria-live="polite">{player.status === 'idle' ? '' : status}</p>
+  {/if}
+
+  <Controls {session} />
 
   <div class="notices">
-    <Notice>{t('notice.volume')}</Notice>
-    {#if session.needs.headphones}
-      <Notice>{t('notice.headphones')}</Notice>
+    {#if !player.used}
+      <Notice>{t('notice.volume')}</Notice>
+    {/if}
+    {#if session.needs.headphones && player.headphonesAcknowledged}
+      <Notice>{t('notice.headphonesShort')}</Notice>
+    {:else if session.needs.headphones}
+      <Notice>
+        {t('notice.headphones')}
+        {#snippet action()}
+          <Button onclick={() => player.acknowledgeHeadphones()}>{t('notice.gotIt')}</Button>
+        {/snippet}
+      </Notice>
+    {/if}
+    {#if session.tone && player.levels.mix > MIX_OFF}
+      <Notice>{t('notice.addedNoise')}</Notice>
     {/if}
   </div>
 </section>
-
-{#if playing}
-  <Transport {number} {title} />
-{/if}
 
 <style>
   section {
@@ -125,6 +165,18 @@
     font-size: var(--fs-rail);
   }
 
+  .eyebrow a {
+    white-space: nowrap;
+  }
+
+  .error {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--x-1);
+    color: var(--c-danger);
+  }
+
   .no-beat {
     font-size: var(--fs-readout);
     color: var(--c-accent);
@@ -156,6 +208,10 @@
   }
 
   @media (min-width: 64rem) and (max-height: 50rem) {
+    h1 {
+      line-height: var(--lh-tight);
+    }
+
     .summary {
       margin-block-start: 0;
     }

@@ -26,3 +26,10 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-20 · task-02 · For monaural mode the two frequency fields report the two partials on both channels · the harness labels them as frequencies rather than separate ears.
 2026-12-21 · task-03 · Mark open-ended versions of finite stimuli as ship-adapted and store adaptedFrom as an English message key · CONTENT §5 leaves the timer to listeners and §8 requires localized deviation text.
 2026-12-21 · task-03 · Use the existing AUDIO §3 NOISE_DEFAULT for mixer gain only · the studies identify noise types, but sound pressure and software gain cannot be equated.
+2026-12-23 · task-04 · Tests observe the real AudioContext through an init script instead of `window.__ss` · the shipped page exposes no test hook.
+2026-12-23 · task-04 · Removed `/dev/ui` · it previewed the playing state with a prop; the real player covers it.
+2026-12-23 · task-04 · The transport bar also shows on wide screens when the page has no stage · otherwise `/about` has no pause control while sound plays.
+2026-12-23 · task-04 · ↑/↓ change volume only where a stage is shown · hijacking them on text pages would break keyboard scrolling.
+2026-12-23 · task-04 · Shortcuts can be switched off in their dialog · WCAG 2.1.4 requires it for single-key shortcuts.
+2026-12-23 · task-04 · The noise slider on tone sessions adds brown noise, off by default and labelled as not part of the study · CONTENT §2b treats added noise as a stated deviation.
+2026-12-23 · task-04 · The keep-screen-on control is not persisted and shows below 64rem only · it costs battery and solves a phone problem.

@@ -4,11 +4,14 @@
   let {
     left,
     right,
-    beatHz
+    beatHz,
+    status
   }: {
     left?: string;
     right?: string;
     beatHz: number;
+    /** Leads the spoken sentence, which changes only when one of these does. */
+    status: string;
   } = $props();
 
   let values = $derived([
@@ -28,7 +31,7 @@
   {/each}
 </div>
 <p class="sr-only" aria-live="polite" aria-atomic="true">
-  {t('readout.preview')}{t('separator')}{values
+  {status}{t('separator')}{values
     .filter(([, value]) => value)
     .map(([label, value]) => [label, value, t('readout.hz')].join(' '))
     .join(t('separator'))}

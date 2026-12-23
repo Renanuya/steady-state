@@ -86,37 +86,3 @@ test('rows and shortcuts reflow at double text size', async ({ page }) => {
   expect(await dialog.evaluate((element) => element.scrollWidth <= element.clientWidth)).toBe(true);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
 });
-
-for (const colorScheme of ['dark', 'light'] as const) {
-  test(`mobile playing preview stays reachable in ${colorScheme}`, async ({
-    page,
-    browserName
-  }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.emulateMedia({ colorScheme });
-    await page.goto('/dev/ui/');
-    await page.evaluate(() => document.fonts.ready);
-    await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', 'noindex');
-    await expect(page.locator('a[href^="/dev/ui"]')).toHaveCount(0);
-
-    const bar = page.locator('[data-transport]');
-    await expect(bar).toBeInViewport({ ratio: 1 });
-    await expect(bar).toContainText(t('title.alpha10'));
-    await expect(bar.getByRole('button', { name: t('control.pause') })).toBeVisible();
-    const initial = await bar.boundingBox();
-    expect(initial!.y + initial!.height).toBeCloseTo(844, 0);
-    await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    await expect(page.getByRole('contentinfo')).toBeInViewport({ ratio: 1 });
-    expect(await bar.boundingBox()).toEqual(initial);
-    await checkAccessibility(page);
-    if (browserName === 'chromium') {
-      await page.screenshot({
-        path: `.artifacts/screenshots/playing-390x844-${colorScheme}.png`,
-        animations: 'disabled'
-      });
-    }
-
-    await page.setViewportSize({ width: 1280, height: 720 });
-    await expect(bar).toBeHidden();
-  });
-}

@@ -1,3 +1,5 @@
+import { write } from './storage';
+
 const nextTheme = { auto: 'dark', dark: 'light', light: 'auto' } as const;
 
 export function cycleTheme() {
@@ -7,9 +9,5 @@ export function cycleTheme() {
   if (theme === 'auto') delete root.dataset.theme;
   else root.dataset.theme = theme;
 
-  try {
-    localStorage.setItem('ss:theme', theme);
-  } catch {
-    // The toggle still works for this visit when storage is unavailable.
-  }
+  write('theme', theme);
 }
