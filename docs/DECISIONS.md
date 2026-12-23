@@ -37,5 +37,3 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-23 · task-06 · Lighthouse measures a local copy of the live host: HTTP/2, TLS, Brotli quality 3, `vercel.json` headers · uncompressed files alone added 300 ms to LCP.
 2026-12-23 · task-06 · Lighthouse numbers are the median of 5 runs · with a busy CPU one run in ten lost 23 performance points on an unchanged build.
 2026-12-23 · task-06 · The JavaScript budget is 60,000 bytes, each script gzipped on its own, and counts the error page · SvelteKit fetches that page's scripts at every start, though no tag in the HTML mentions them.
-2026-12-23 · task-06 · Open defect: the sliders are invisible in forced-colors mode · their line and thumb are backgrounds, which that mode replaces; `a11y.spec.ts` expects this failure until `Slider.svelte` uses system colours there.
-2026-12-23 · task-06 · Open defect: the license table on /about widens the page at 320 px with double text size · its first column never shrinks; `a11y.spec.ts` expects this failure until the pairs stack.

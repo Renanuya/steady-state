@@ -118,4 +118,27 @@
       grid-area: 2 / 1 / auto / -1;
     }
   }
+
+  /* Forced colours replace backgrounds, so the line and thumb name system colours. */
+  @media (forced-colors: active) {
+    .track::before,
+    .track::after,
+    input::-webkit-slider-thumb {
+      forced-color-adjust: none;
+    }
+
+    .track::before {
+      background: CanvasText;
+    }
+
+    .track::after,
+    input::-webkit-slider-thumb {
+      background: Highlight;
+    }
+
+    input::-moz-range-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
+    }
+  }
 </style>

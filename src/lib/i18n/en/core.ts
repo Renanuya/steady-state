@@ -161,5 +161,17 @@ export const core = {
   'action.mute': 'Mute or unmute',
   'action.theme': 'Cycle theme',
   'action.timer': 'Timer 25, 50, 90 min or ∞',
-  'action.help': 'Show shortcuts'
+  'action.help': 'Show shortcuts',
+
+  // The error pages. SvelteKit loads them on every page, so pages.ts would come along.
+  'meta.notFound': 'This page does not exist.',
+  'meta.error': 'This page could not be shown.',
+  'notFound.text':
+    'There is nothing at this address. The link may be old, or the address may have a typo.',
+  'notFound.tone': '404 Hz, on the other hand, is a perfectly good tone.',
+  'notFound.home': 'Go to the sessions',
+  'notFound.report': 'Report a broken link',
+  'loadError.text':
+    'This page did not load. The connection may have dropped, or the site may have changed since you opened it.',
+  'loadError.reload': 'reload'
 } as const;

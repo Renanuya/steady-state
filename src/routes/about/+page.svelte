@@ -63,7 +63,7 @@
 <style>
   dl {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(45%) minmax(0, 1fr);
     align-items: center;
     column-gap: var(--x-3);
   }

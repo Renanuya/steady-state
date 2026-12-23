@@ -42,7 +42,6 @@ function clipped() {
 for (const path of routes) {
   for (const locale of LOCALES) {
     test(`${path} reflows at 320px and at double text size in ${locale}`, async ({ page }) => {
-      test.fail(path === '/about/', 'The license table is too wide, see DECISIONS.md');
       await visit(page, path, locale);
       for (const [width, height, text] of [
         [320, 844, '100%'],
@@ -190,7 +189,6 @@ test.describe('forced colours', () => {
   }
 
   test('sliders stay visible', async ({ page }) => {
-    test.fail(true, 'Slider.svelte draws its line and thumb with backgrounds, see DECISIONS.md');
     await page.goto('/');
     const slider = page.getByRole('slider', { name: t('control.volume') });
     await page.emulateMedia({ forcedColors: 'active' });

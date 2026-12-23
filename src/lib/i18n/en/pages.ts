@@ -1,4 +1,4 @@
-// /safety, /about, /contribute and the error pages.
+// /safety, /about and /contribute.
 // Names in braces become file links and commands on /contribute. Translations keep them as they are.
 export const pages = {
   'meta.safety':
@@ -6,8 +6,6 @@ export const pages = {
   'meta.about':
     'Free, open-source focus sessions generated in your browser. No accounts, no tracking.',
   'meta.contribute': 'How to add a session, a reference or a translation to Steady State.',
-  'meta.notFound': 'This page does not exist.',
-  'meta.error': 'This page could not be shown.',
   'meta.engine': 'Hidden listening harness for the audio engine.',
 
   'safety.lead':
@@ -89,15 +87,5 @@ export const pages = {
   'contribute.mistakeTitle': 'Report a mistake',
   'contribute.mistakeText':
     'A wrong number, a study we misread, a page that broke: open an issue. No code needed.',
-  'contribute.mistakeLink': 'Open an issue on GitHub',
-
-  'notFound.text':
-    'There is nothing at this address. The link may be old, or the address may have a typo.',
-  'notFound.tone': '404 Hz, on the other hand, is a perfectly good tone.',
-  'notFound.home': 'Go to the sessions',
-  'notFound.report': 'Report a broken link',
-
-  'loadError.text':
-    'This page did not load. The connection may have dropped, or the site may have changed since you opened it.',
-  'loadError.reload': 'reload'
+  'contribute.mistakeLink': 'Open an issue on GitHub'
 } as const;

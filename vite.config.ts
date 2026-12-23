@@ -6,6 +6,17 @@ const audio = 'src/lib/audio/**/*.test.ts';
 
 export default defineConfig({
   plugins: [sveltekit()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Every page needs Svelte and SvelteKit, and one file compresses better than many.
+        manualChunks: (id) =>
+          /\/node_modules\/(?:svelte|@sveltejs|esm-env|clsx|devalue)\//.test(id)
+            ? 'framework'
+            : undefined
+      }
+    }
+  },
   test: {
     projects: [
       {

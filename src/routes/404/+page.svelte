@@ -1,10 +1,3 @@
-<script module lang="ts">
-  import { addMessages } from '$lib/i18n';
-  import { pages } from '$lib/i18n/en/pages';
-
-  addMessages(pages);
-</script>
-
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { SITE } from '$lib/config';
