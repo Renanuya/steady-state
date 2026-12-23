@@ -101,7 +101,10 @@ for (const path of routes) {
         if (previous?.region !== region) continue;
         const { last } = previous;
         const after =
-          first.top >= last.bottom - 1 || (first.bottom > last.top && first.left >= last.left);
+          first.top >= last.bottom - 1 ||
+          (first.bottom > last.top && first.left >= last.left) ||
+          // The next card in a row of columns can start above the end of the last one.
+          first.left >= last.right;
         expect(after, `"${name}" follows "${previous.name}" on screen`).toBe(true);
       }
 

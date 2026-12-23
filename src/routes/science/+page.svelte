@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+  import { references } from '$content/references';
   import { resolve } from '$app/paths';
   import { sessions, type Session } from '$content/sessions';
   import { t } from '$lib/i18n';
@@ -167,7 +168,7 @@
   <section class="references">
     <h2>{t('science.references.title')}</h2>
     <p>{t('science.references.intro')}</p>
-    <RefList ids={cited} />
+    <RefList ids={cited} from={references} />
   </section>
 </Prose>
 

@@ -6,6 +6,7 @@
 </script>
 
 <script lang="ts">
+  import { sessionReferences } from '$content/references/sessions';
   import type { Session } from '$content/sessions';
   import { t } from '$lib/i18n';
   import { hasText } from '$lib/i18n/en/sessions';
@@ -49,7 +50,7 @@
 
   <!-- The stage links here. -->
   <h2 id="sources"><span aria-hidden="true">{t('text.marker')}</span> {t('text.sources')}</h2>
-  <RefList ids={session.evidence.refs} />
+  <RefList ids={session.evidence.refs} from={sessionReferences} />
 </div>
 
 <style>

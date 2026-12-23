@@ -17,7 +17,7 @@
     protocols: 'docs/PROTOCOLS.md',
     content: 'docs/CONTENT.md',
     sessions: 'src/content/sessions.ts',
-    references: 'src/content/references.ts',
+    references: 'src/content/references/sessions.ts',
     strings: 'src/lib/i18n'
   };
   const commands: Record<string, string> = {

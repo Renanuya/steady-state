@@ -90,14 +90,15 @@
     </div>
   {/if}
 
-  {#if live.beatHz}
+  {#if live.beatHz && planned.beatHz}
     <Readout
       left={live.leftHz?.toFixed(2)}
       right={live.rightHz?.toFixed(2)}
       beatHz={live.beatHz}
       {status}
     />
-    <BeatMeter beatHz={live.beatHz} playing={player.status === 'playing'} />
+    <!-- The engine glides between beats for a moment. The plot shows where it settles. -->
+    <BeatMeter beatHz={planned.beatHz} playing={player.status === 'playing'} />
   {:else}
     <p class="no-beat">{t('meter.noBeat')}</p>
     <p class="sr-only" aria-live="polite">{player.status === 'idle' ? '' : status}</p>

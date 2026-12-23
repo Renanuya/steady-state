@@ -55,7 +55,7 @@ function wholeWords(pattern: string) {
 /** Finds banned phrases in the strings and numbers of a file. Comments and keys are not copy. */
 export function lintCopy(file: string, source: string): Hit[] {
   const turkish = /\/i18n\/tr\b/.test(file);
-  const quotes = file.endsWith('src/content/references.ts');
+  const quotes = /src\/content\/references(?:\.ts$|\/)/.test(file);
   const hits: Hit[] = [];
 
   function check(text: string, key: string, line: number, multiline: boolean) {

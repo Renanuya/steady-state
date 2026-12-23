@@ -1,12 +1,10 @@
 <script lang="ts">
-  import { references } from '$content/references';
+  import type { Reference } from '$content/schema';
   import { t } from '$lib/i18n';
 
-  /** Omit ids to list every reference. */
-  let { ids }: { ids?: readonly string[] } = $props();
-  let shown = $derived(
-    ids ? ids.flatMap((id) => references.filter((ref) => ref.id === id)) : references
-  );
+  /** Lists the given ids, in order. The caller chooses the source to keep pages small. */
+  let { ids, from }: { ids: readonly string[]; from: readonly Reference[] } = $props();
+  let shown = $derived(ids.flatMap((id) => from.filter((ref) => ref.id === id)));
 </script>
 
 <ul>

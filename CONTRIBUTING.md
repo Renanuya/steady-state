@@ -15,7 +15,7 @@ Every number a listener hears comes from a published study. If it is not in a st
 
 ## Add a reference
 1. Open the DOI page and check the title, the authors and the year. Never cite from memory.
-2. Add the entry to `src/content/references.ts`.
+2. Add the entry to `src/content/references/sessions.ts` (or `myths.ts` if only the science pages cite it).
 3. Run `npm run verify:refs`. It looks up every DOI and compares the titles. The authors and the year are yours to check.
 
 ## Add a translation
