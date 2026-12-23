@@ -215,7 +215,7 @@ test('settings persist and bad stored values are ignored', async ({ page }) => {
 test('an external suspension shows paused and can be resumed', async ({ page }) => {
   await page.goto('/');
   await begin(page).click();
-  await expect(pause(page)).toBeVisible();
+  await expect(page.locator('[aria-live="polite"]').first()).toContainText('Playing');
   await page.evaluate(() => (window as unknown as Probe).contexts[0].suspend());
   await expect(begin(page)).toBeVisible();
   await begin(page).click();

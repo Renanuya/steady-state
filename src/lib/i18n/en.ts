@@ -10,6 +10,9 @@ export const en = {
   'site.name': SITE.name,
   'site.title': SITE.title,
   'site.cursor': '▮',
+  'home.title': 'Focus sound with sources',
+  'home.description':
+    'Free binaural tones and noise, generated live in your browser from published studies. Every session shows its evidence. No account, no tracking.',
   'nav.skip': 'Skip to content',
   'nav.sessions': 'Sessions',
   'nav.site': 'Site',

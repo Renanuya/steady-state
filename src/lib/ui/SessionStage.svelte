@@ -12,7 +12,8 @@
   import Notice from './Notice.svelte';
   import Readout from './Readout.svelte';
 
-  let { session }: { session: Session } = $props();
+  /** `home`: the front page describes the site, not the session it happens to show. */
+  let { session, home = false }: { session: Session; home?: boolean } = $props();
 
   // Opening a session page selects it: silent when idle, a crossfade when playing.
   $effect(() => player.select(session.slug));
@@ -47,7 +48,10 @@
   );
 </script>
 
-<Meta {title} description={t(session.evidence.summaryKey)} />
+<Meta
+  title={home ? t('home.title') : title}
+  description={home ? t('home.description') : t(session.evidence.summaryKey)}
+/>
 
 <section aria-labelledby="session-title">
   <div>

@@ -16,6 +16,8 @@
   "files": [
     "eslint.config.test.ts",
     "playwright.config.ts",
+    "scripts/copy-lint.ts",
+    "scripts/copy-lint.test.ts",
     "scripts/validate-content.ts",
     "scripts/verify-refs.ts"
   ]

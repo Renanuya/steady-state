@@ -9,6 +9,7 @@ const forbiddenImports =
 export default defineConfig(
   globalIgnores([
     '.artifacts/**',
+    '.claude/**',
     '.svelte-kit/**',
     'build/**',
     'dist/**',

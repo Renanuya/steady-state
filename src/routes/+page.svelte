@@ -3,4 +3,4 @@
   import SessionStage from '$lib/ui/SessionStage.svelte';
 </script>
 
-<SessionStage session={player.session} />
+<SessionStage session={player.session} home />
