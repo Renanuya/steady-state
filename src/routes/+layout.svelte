@@ -4,6 +4,7 @@
   import '../styles/base.css';
   import regular from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
   import { resolve } from '$app/paths';
+  import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { sessions } from '$content/sessions';
   import { SITE } from '$lib/config';
@@ -28,6 +29,13 @@
   );
   // Away from the stage, the index still points at what is playing.
   let selected = $derived(shown ?? (player.used ? player.session : undefined));
+
+  let stage: HTMLElement;
+  // On wide screens the stage scrolls, not the window, so the router cannot reset it.
+  afterNavigate(({ from, to, type }) => {
+    if (type === 'enter' || to?.url.hash || from?.url.pathname === to?.url.pathname) return;
+    stage.scrollTop = 0;
+  });
 
   onMount(() => {
     // A shared session link beats the last session of an earlier visit.
@@ -78,7 +86,7 @@
   <Rule />
 
   <div class="workspace">
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" bind:this={stage}>
       {@render children()}
     </main>
 
@@ -111,7 +119,9 @@
             </span>
           {/each}
           <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-          <a tabindex="0" href={SITE.repoUrl} rel="noreferrer">{t('nav.source')}</a>
+          <a tabindex="0" href={SITE.repoUrl} target="_blank" rel="external noreferrer">
+            {t('nav.source')}
+          </a>
         </nav>
       </footer>
     </div>

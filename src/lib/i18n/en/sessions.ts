@@ -136,7 +136,6 @@ const texts = {
 } as const satisfies Record<`text.${Slug}.${Part}`, string>;
 
 export const sessionText = {
-  'refs.doi': 'DOI',
   'text.marker': '#',
   'text.what': 'What this is',
   'text.research': 'What the research says',

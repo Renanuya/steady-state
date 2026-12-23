@@ -16,6 +16,10 @@
 
   div :global(h2) {
     margin-block-start: var(--s-2);
+  }
+
+  div :global(h2)::before {
+    content: '# ' / '';
     color: var(--c-accent);
   }
 

@@ -1,3 +1,10 @@
+<script module lang="ts">
+  import { addMessages } from '$lib/i18n';
+  import { pages } from '$lib/i18n/en/pages';
+
+  addMessages(pages);
+</script>
+
 <script lang="ts">
   import { resolve } from '$app/paths';
   import { SITE } from '$lib/config';
@@ -40,12 +47,14 @@
   <dl>
     {#each licenses as [subject, license, href] (subject)}
       <dt>{t(subject)}</dt>
-      <dd><a tabindex="0" {href} rel="external noreferrer">{t(license)}</a></dd>
+      <dd><a tabindex="0" {href} target="_blank" rel="external noreferrer">{t(license)}</a></dd>
     {/each}
   </dl>
   <ul class="links">
     <li>
-      <a tabindex="0" href={SITE.repoUrl} rel="external noreferrer">{t('about.repo')}</a>
+      <a tabindex="0" href={SITE.repoUrl} target="_blank" rel="external noreferrer">
+        {t('about.repo')}
+      </a>
     </li>
     <li><a tabindex="0" href={resolve('/contribute/')}>{t('about.contribute')}</a></li>
   </ul>

@@ -1,10 +1,9 @@
 import { LOCALES, useMessages, type Locale, type Messages } from '$lib/i18n';
-import { en } from '$lib/i18n/en';
 import { read, write } from './storage';
 
 class LocaleState {
   current = $state<Locale>('en');
-  #messages = $state.raw<Messages>(en);
+  #messages = $state.raw<Messages>();
 
   constructor() {
     useMessages(() => this.#messages);
@@ -20,7 +19,7 @@ class LocaleState {
   async set(next: Locale) {
     try {
       // Turkish loads on demand so English visitors never pay for it.
-      this.#messages = next === 'tr' ? (await import('$lib/i18n/tr')).tr : en;
+      this.#messages = next === 'tr' ? (await import('$lib/i18n/tr')).tr : undefined;
     } catch {
       return;
     }

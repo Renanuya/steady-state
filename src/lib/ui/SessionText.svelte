@@ -1,3 +1,10 @@
+<script module lang="ts">
+  import { addMessages } from '$lib/i18n';
+  import { sessionText } from '$lib/i18n/en/sessions';
+
+  addMessages(sessionText);
+</script>
+
 <script lang="ts">
   import type { Session } from '$content/sessions';
   import { t } from '$lib/i18n';

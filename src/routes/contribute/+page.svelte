@@ -1,3 +1,10 @@
+<script module lang="ts">
+  import { addMessages } from '$lib/i18n';
+  import { pages } from '$lib/i18n/en/pages';
+
+  addMessages(pages);
+</script>
+
 <script lang="ts">
   import { SITE } from '$lib/config';
   import { t, type MessageKey } from '$lib/i18n';
@@ -50,7 +57,12 @@
     {#if i % 2 === 0}
       {part}
     {:else if files[part]}
-      <a tabindex="0" href="{SITE.repoUrl}/blob/main/{files[part]}" rel="external noreferrer">
+      <a
+        tabindex="0"
+        href="{SITE.repoUrl}/blob/main/{files[part]}"
+        target="_blank"
+        rel="noreferrer"
+      >
         {files[part]}
       </a>
     {:else}
@@ -76,7 +88,7 @@
   <h2>{t('contribute.mistakeTitle')}</h2>
   <p>{t('contribute.mistakeText')}</p>
   <p class="links">
-    <a tabindex="0" href="{SITE.repoUrl}/issues" rel="external noreferrer">
+    <a tabindex="0" href="{SITE.repoUrl}/issues" target="_blank" rel="external noreferrer">
       {t('contribute.mistakeLink')}
     </a>
   </p>

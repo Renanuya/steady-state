@@ -1,5 +1,10 @@
 import { AxeBuilder } from '@axe-core/playwright';
+import { addMessages } from '../../src/lib/i18n';
+import { en } from '../../src/lib/i18n/en';
 import { expect, test as base, type Page } from '@playwright/test';
+
+// Specs may ask for any page's text.
+addMessages(en);
 
 export const test = base.extend({
   page: async ({ page, baseURL }, use) => {

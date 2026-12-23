@@ -14,7 +14,9 @@
     <li>
       {authors} ({year}).
       <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
-      <a tabindex="0" href="https://doi.org/{doi}" rel="noreferrer">{title}</a>.
+      <a tabindex="0" href="https://doi.org/{doi}" target="_blank" rel="external noreferrer">
+        {title}
+      </a>.
       <em>{venue}</em>. {t('refs.doi')}
       {doi}
     </li>

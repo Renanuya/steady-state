@@ -298,3 +298,13 @@ for (const colorScheme of ['dark', 'light'] as const) {
     await checkAccessibility(page);
   });
 }
+
+test('a new session page opens at its stage, not at the old scroll position', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/s/alpha-10/#sources');
+  const stage = page.getByRole('main');
+  await expect.poll(() => stage.evaluate((el) => el.scrollTop)).toBeGreaterThan(100);
+  await row(page, 1).click();
+  await expect(page.locator('h1')).toHaveText(t('title.theta6'));
+  await expect.poll(() => stage.evaluate((el) => el.scrollTop)).toBe(0);
+});
