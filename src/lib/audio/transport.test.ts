@@ -1,9 +1,10 @@
 import { expect, test } from 'vitest';
 import { createEngine } from './index';
+import { NEVER } from './layers/fader';
 import { peak, spectrum } from './testing/fft';
 import { sweep, tone } from './testing/fixtures';
 import { live, wait } from './testing/live';
-import { db, maximum, render, rms, slice, type Samples } from './testing/render';
+import { RATE, db, maximum, render, rms, slice, type Samples } from './testing/render';
 import type { Engine, EngineParams, Result } from './types';
 
 const loud = { ...tone(), levelDb: -12 };
@@ -119,6 +120,75 @@ test('start while playing crossfades every layer and restarts the clock', async 
   expect(levels[1][1]).toBeGreaterThan(levels[0][0] - 12);
   expect(levels[2][0]).toBeLessThan(levels[2][1] - 50);
   expect(Math.max(maximum(left, true), maximum(right, true))).toBeLessThan(0.02);
+});
+
+test('a cancelled stop time stays within the range Firefox accepts', () => {
+  // Chromium takes any time, so only this catches a value that would throw in Firefox.
+  expect(NEVER).toBeLessThan(2 ** 23);
+});
+
+test('tones on one carrier switch without a dropout in either ear, whatever their phase', async ({
+  annotate
+}) => {
+  const slower: EngineParams = { tone: { ...loud, timeline: [{ atSec: 0, beatHz: 6 }] } };
+  const cases: Record<string, (at: number) => Record<number, (engine: Engine) => void>> = {
+    'another beat': (at) => ({ [at]: (engine) => void engine.start(slower) }),
+    'there and back': (at) => ({
+      [at]: (engine) => void engine.start(second),
+      [at + 0.2]: (engine) => void engine.start({ tone: loud })
+    }),
+    'pause and begin': (at) => ({
+      [at]: (engine) => void engine.stop(),
+      [at + 0.3]: (engine) => void engine.start({ tone: loud })
+    })
+  };
+  for (const [name, events] of Object.entries(cases)) {
+    let lowest = 0;
+    // One render quantum moves a 220 Hz tone by 0.64 cycles, so eight cover every phase.
+    for (let quantum = 0; quantum < 8; quantum++) {
+      const at = 2.5 + (quantum * 128) / RATE;
+      const { left, right } = await render(
+        5.5,
+        { tone: loud },
+        { masterDb: -6, events: events(at) }
+      );
+      for (const samples of [left, right]) {
+        const steady = rms(slice(samples, 2.2, 2.4));
+        for (let t = at; t < at + 2.5; t += 0.025) {
+          lowest = Math.min(lowest, db(rms(slice(samples, t, t + 0.025)) / steady));
+        }
+        expect(maximum(samples, true)).toBeLessThan(0.02);
+        expect(maximum(samples)).toBeLessThanOrEqual(0.5);
+      }
+    }
+    await annotate(`${name}: never below ${lowest.toFixed(1)} dB`);
+    // The fades themselves take up to 2 dB. Two copies out of phase took more than 10.
+    expect(lowest).toBeGreaterThan(-3);
+  }
+});
+
+test('a shared carrier glides to the new beat and the readout follows the sound', async () => {
+  const beats: number[] = [];
+  const read = (engine: Engine) => void beats.push(engine.now.beatHz!);
+  const { left, right } = await render(
+    6,
+    { tone: loud },
+    {
+      events: {
+        2.5: (engine) => {
+          engine.start({ tone: { ...loud, timeline: [{ atSec: 0, beatHz: 6 }] } });
+          expect(engine.now.tSec).toBe(0);
+        },
+        3.25: read,
+        4.1: read
+      }
+    }
+  );
+  const hz = (s: Samples, from: number) => peak(spectrum(slice(s, from, from + 0.2), RATE)).hz;
+  expect(beats[0]).toBeCloseTo(8, 1);
+  expect(beats[1]).toBe(6);
+  expect(hz(right, 3.15) - hz(left, 3.15)).toBeCloseTo(beats[0], 0);
+  expect(hz(right, 4.2) - hz(left, 4.2)).toBeCloseTo(6, 1);
 });
 
 test('muting reaches digital silence and unmuting returns to the same level', async ({

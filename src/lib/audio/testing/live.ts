@@ -9,9 +9,10 @@ export async function live() {
   // The autoplay policy wants a trusted gesture before any context may run.
   await userEvent.keyboard('{Enter}');
   const ctx = new AudioContext();
-  await Promise.race([ctx.resume(), wait(2000)]);
-  const start = ctx.currentTime;
-  await wait(100);
-  if (ctx.currentTime > start) return ctx;
-  await ctx.close();
+  void ctx.resume();
+  for (let i = 0; i < 100; i++) {
+    await wait(50);
+    if (ctx.currentTime > 0) return ctx;
+  }
+  void ctx.close();
 }

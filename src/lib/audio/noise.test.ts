@@ -1,4 +1,6 @@
 import { expect, test } from 'vitest';
+import { server } from 'vitest/browser';
+import { noiseSamples } from './layers/noise';
 import { slope, seamDeviation } from './testing/noise';
 import { RATE, db, render, rms, slice } from './testing/render';
 import type { Noise } from './types';
@@ -34,5 +36,45 @@ test('T9 · spectral flux at each 20-second loop seam stays within 3σ', async (
     expect(Math.abs(deviation)).toBeLessThanOrEqual(3);
     const repeated = slice(left, 23, 24);
     expect(repeated.every((sample, i) => Math.abs(sample - left[3 * RATE + i]) < 1e-6)).toBe(true);
+  }
+});
+
+// V8 allocates a number per sample when a closure holds the generator's state.
+test.skipIf(server.browser !== 'chromium')(
+  'loops are synthesised without a long task on the main thread',
+  async ({ annotate }) => {
+    const length = 20 * 48_000;
+    // As many random numbers in the plainest loop there is, four times over.
+    function reference() {
+      const samples = new Float32Array(length);
+      for (let i = 0, seed = 1; i < 4 * length; i++) {
+        seed ^= seed << 13;
+        seed ^= seed >>> 17;
+        seed ^= seed << 5;
+        samples[i % length] = seed;
+      }
+    }
+    function fastest(run: () => void) {
+      const times = Array.from({ length: 5 }, () => {
+        const start = performance.now();
+        run();
+        return performance.now() - start;
+      });
+      return Math.min(...times);
+    }
+    const limit = 8 * fastest(reference);
+    const time = fastest(() => types.forEach((type) => noiseSamples(type, 48_000)));
+    await annotate(`All three loops in ${time.toFixed(1)} ms, limit ${limit.toFixed(1)} ms`);
+    expect(time).toBeLessThan(limit);
+  }
+);
+
+test('loops have whole lengths and one level at every sample rate', () => {
+  for (const rate of [8000, 22_050.33, 48_000, 96_000]) {
+    for (const type of types) {
+      const samples = noiseSamples(type, rate);
+      expect(samples).toHaveLength(Math.floor(20 * rate));
+      expect(rms(samples)).toBeCloseTo(1 / 8, 4);
+    }
   }
 });

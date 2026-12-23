@@ -4,25 +4,56 @@ import { noise, noiseBuffer } from './layers/noise';
 import { toneLayer } from './layers/tone';
 import { clampParams } from './protocol';
 import { safetyChain } from './safety';
-import type { Engine, EngineParams, Noise } from './types';
+import type { Engine, EngineParams, Noise, Tone } from './types';
 
 type Layer = ReturnType<typeof connectLayer>;
+type ToneLayer = { signal: ReturnType<typeof toneLayer>; layer: Layer };
+type NoiseLayer = { type: Noise['type']; layer: Layer };
 
 export function createEngine(ctx: BaseAudioContext): Engine {
+  const live = ctx instanceof AudioContext ? ctx : undefined;
   const chain = safetyChain(ctx);
   const buffers = new Map<Noise['type'], AudioBuffer>();
-  const layers = new Set<Layer>();
-  let tone: { mode: string; signal: ReturnType<typeof toneLayer>; layer: Layer } | undefined;
-  let background: { type: string; layer: Layer } | undefined;
+  // Everything that still sounds, including layers on their way out.
+  const tones = new Set<ToneLayer>();
+  const noises = new Set<NoiseLayer>();
+  let tone: ToneLayer | undefined;
+  let background: NoiseLayer | undefined;
   let origin = 0;
   let playing = false;
   let stopping: { finished: Promise<void>; finish: () => void } | undefined;
   let disposed = false;
 
-  function track(layer: Layer) {
-    layers.add(layer);
-    layer.done.then(() => layers.delete(layer));
-    return layer;
+  function track<T extends { layer: Layer }>(sounding: Set<T>, item: T) {
+    sounding.add(item);
+    item.layer.done.then(() => sounding.delete(item));
+    return item;
+  }
+
+  // Two copies of one tone cancel each other out whenever their phases disagree. So a layer
+  // that still sounds is brought back, and only a new one gets its own nodes.
+  function bringInTone(next: Tone, at: number, fadeSec: number) {
+    for (const item of tones) {
+      if (item.signal.matches(next) && item.layer.revive(at, fadeSec)) {
+        item.signal.schedule(at, next, origin, CROSSFADE);
+        item.layer.setLevel(next.levelDb, at);
+        return item;
+      }
+    }
+    const signal = toneLayer(ctx, next, origin, at);
+    const layer = connectLayer(chain.mix, signal, next.levelDb, at, fadeSec);
+    return track(tones, { signal, layer });
+  }
+
+  function bringInNoise({ type, levelDb }: Noise, at: number, fadeSec: number) {
+    for (const item of noises) {
+      if (item.type === type && item.layer.revive(at, fadeSec)) {
+        item.layer.setLevel(levelDb, at);
+        return item;
+      }
+    }
+    const signal = noise(ctx, buffers.get(type)!);
+    return track(noises, { type, layer: connectLayer(chain.mix, signal, levelDb, at, fadeSec) });
   }
 
   function apply(input: EngineParams, start?: { fadeInSec?: number; offsetSec?: number }) {
@@ -61,33 +92,49 @@ export function createEngine(ctx: BaseAudioContext): Engine {
       playing = true;
     }
 
-    if (start || ('tone' in input && params.tone?.mode !== tone?.mode)) {
-      tone?.layer.retire(at);
-      tone = undefined;
-      if (params.tone) {
-        const signal = toneLayer(ctx, params.tone, origin, at);
-        const layer = track(connectLayer(chain.mix, signal, params.tone.levelDb, at, fadeSec));
-        tone = { mode: params.tone.mode, signal, layer };
-      }
+    if (start || ('tone' in input && params.tone?.mode !== tone?.signal.mode)) {
+      const next = params.tone && bringInTone(params.tone, at, fadeSec);
+      if (tone !== next) tone?.layer.retire(at);
+      tone = next;
     } else if (tone) {
       tone.signal.schedule(at, params.tone);
       if (params.tone) tone.layer.setLevel(params.tone.levelDb, at);
     }
 
     if (start || ('noise' in input && type !== background?.type)) {
-      background?.layer.retire(at);
-      background = undefined;
-      if (params.noise) {
-        const { type, levelDb } = params.noise;
-        const signal = noise(ctx, buffers.get(type)!);
-        const layer = track(connectLayer(chain.mix, signal, levelDb, at, fadeSec));
-        background = { type, layer };
-      }
+      const next = params.noise && bringInNoise(params.noise, at, fadeSec);
+      if (background !== next) background?.layer.retire(at);
+      background = next;
     } else if (params.noise) {
       background?.layer.setLevel(params.noise.levelDb, at);
     }
     return { warnings };
   }
+
+  function forget() {
+    playing = false;
+    tone = undefined;
+    background = undefined;
+  }
+
+  // A phone call, a lost device or a closed context freezes the audio clock without asking.
+  function clockChanged() {
+    if (!live || live.state === 'running' || !playing) return;
+    const at = live.currentTime;
+    if (!stopping) {
+      // Whenever the clock returns, sound must rise from silence again.
+      chain.fadeIn(at, FADE_IN);
+      return;
+    }
+    // Nothing is audible any more and no ended event will come, so the stop is complete.
+    for (const { layer } of [...tones, ...noises]) layer.stop(at);
+    forget();
+    // Asking for a suspension keeps the system from waking an interrupted context up later.
+    if (live.state !== 'closed') void live.suspend().catch(() => {});
+    stopping.finish();
+    stopping = undefined;
+  }
+  live?.addEventListener('statechange', clockChanged);
 
   return {
     output: chain.output,
@@ -116,26 +163,24 @@ export function createEngine(ctx: BaseAudioContext): Engine {
       const finished = new Promise<void>((resolve) => (finish = resolve));
       const current = (stopping = { finished, finish });
       // Source ended events follow the audio clock even in throttled tabs and offline renders.
-      void Promise.all(Array.from(layers, (layer) => layer.done)).then(async () => {
+      const ended = [...tones, ...noises].map(({ layer }) => layer.done);
+      void Promise.all(ended).then(async () => {
         if (stopping !== current) return;
-        playing = false;
-        tone = undefined;
-        background = undefined;
+        forget();
         // A context closed in the meantime rejects. There is nothing left to suspend then.
-        if (ctx instanceof AudioContext && ctx.state === 'running')
-          await ctx.suspend().catch(() => {});
+        if (live?.state === 'running') await live.suspend().catch(() => {});
         if (stopping === current) stopping = undefined;
         finish();
       });
+      clockChanged();
       return finished;
     },
     dispose() {
       if (disposed) return;
       disposed = true;
-      playing = false;
-      tone = undefined;
-      background = undefined;
-      for (const layer of layers) layer.stop(ctx.currentTime);
+      forget();
+      live?.removeEventListener('statechange', clockChanged);
+      for (const { layer } of [...tones, ...noises]) layer.stop(ctx.currentTime);
       buffers.clear();
       chain.disconnect();
     }
