@@ -15,7 +15,7 @@ test('the skip link receives the first Tab and takes focus to the stage', async 
   await page.keyboard.press('Enter');
   await expect(page.getByRole('main')).toBeFocused();
   await page.keyboard.press('Tab');
-  await expect(page.getByRole('link', { name: t('session.sources') })).toBeFocused();
+  await expect(page.getByRole('button', { name: t('control.previousName') })).toBeFocused();
   await page.keyboard.press('Tab');
   const begin = page.getByRole('button', { name: t('control.begin') });
   await expect(begin).toBeFocused();
@@ -109,7 +109,10 @@ test('an idle page stays silent and the session index navigates', async ({ page 
     await expect(page.getByText(t(key), { exact: true })).toBeVisible();
   }
   await expect(page.getByText(t('notice.volume'))).toBeVisible();
-  await expect(page.locator('figcaption')).toHaveText('1 s window · 10.00 Hz');
+  await expect(page.locator('figcaption')).toContainText(/Beat 10\.00 Hz.*1 s window/s);
+  await expect(page.getByText(t('air.off'))).toBeVisible();
+  await expect(page.getByRole('slider')).toHaveCount(1);
+  await page.getByText(t('control.tuning')).click();
   await expect(page.getByRole('slider')).toHaveCount(3);
   const index = page.getByRole('navigation', { name: t('nav.sessions') });
   for (const session of sessions) {
@@ -118,12 +121,8 @@ test('an idle page stays silent and the session index navigates', async ({ page 
     await expect(page).toHaveURL(`/s/${session.slug}/`);
     await expect(page.locator('h1')).toHaveText(t(session.titleKey));
     await expect(row).toHaveAttribute('aria-current', 'page');
-    await expect(page.getByText(t(session.evidence.summaryKey), { exact: false })).toBeVisible();
-    if (session.provenance.adaptedFrom) {
-      await expect(
-        page.getByText(t(session.provenance.adaptedFrom), { exact: false })
-      ).toBeVisible();
-    }
+    await expect(page.getByText(t(session.soundKey))).toBeVisible();
+    await expect(page.locator('.evidence')).toContainText(t(session.evidence.summaryKey));
     await expect(
       page.getByText(t('session.evidence').replace('{grade}', session.evidence.grade))
     ).toBeVisible();
@@ -133,9 +132,7 @@ test('an idle page stays silent and the session index navigates', async ({ page 
     if (session.tone) {
       const { carrierHz, timeline, mode } = session.tone;
       const beat = timeline[0].beatHz;
-      await expect(page.locator('figcaption')).toHaveText(
-        `${t('meter.window')}${t('separator')}${beat.toFixed(2)} Hz`
-      );
+      await expect(page.locator('figcaption')).toContainText(`${beat.toFixed(2)} Hz`);
       const readout = page
         .locator('[aria-live="polite"]')
         .filter({ hasText: t('readout.preview') });
@@ -146,8 +143,8 @@ test('an idle page stays silent and the session index navigates', async ({ page 
         );
       }
     } else {
-      await expect(page.getByText(t('meter.noBeat'))).toBeVisible();
-      await expect(page.locator('figure')).toHaveCount(0);
+      await expect(page.locator('figcaption')).toContainText(t('meter.sample'));
+      await expect(page.locator('.readout')).toHaveCount(0);
     }
   }
   await page.getByRole('link', { name: t('site.name') }).click();

@@ -9,11 +9,18 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        // Every page needs Svelte and SvelteKit, and one file compresses better than many.
-        manualChunks: (id) =>
-          /\/node_modules\/(?:svelte|@sveltejs|esm-env|clsx|devalue)\//.test(id)
-            ? 'framework'
-            : undefined
+        // Every page needs both groups, and one file compresses better than many.
+        manualChunks: (id) => {
+          if (/\/node_modules\/(?:svelte|@sveltejs|esm-env|clsx|devalue)\//.test(id)) {
+            return 'framework';
+          }
+          if (
+            /\/src\/(?:content\/sessions|lib\/i18n\/(?:index|en\/core)|lib\/ui\/Button)\./.test(id)
+          ) {
+            return 'shared';
+          }
+          return undefined;
+        }
       }
     }
   },

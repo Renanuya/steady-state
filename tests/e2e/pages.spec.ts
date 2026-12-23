@@ -80,7 +80,7 @@ test('/safety makes every point in CONTENT §4', async ({ page }) => {
   await page.goto('/safety/');
   for (const point of [
     'Nothing on this site is medical advice',
-    'No session is a remedy for any condition, or meant to manage one',
+    'No station is a remedy for any condition, or meant to manage one',
     'Talk to a doctor before using rhythmic sound',
     'epilepsy or a history of seizures',
     'a hearing condition',

@@ -16,7 +16,7 @@
   <span class="number">{String(session.number).padStart(3, '0')}</span>
   <span class="title">{t(session.titleKey)}</span>
   <span class="leader" aria-hidden="true">{t('index.leader').repeat(80)}</span>
-  <span class="mode">{t(session.modeKey)}</span>
+  <span class="mode">{t(session.needs.headphones ? 'output.headphones' : 'output.speakers')}</span>
 </a>
 
 <style>

@@ -110,7 +110,7 @@ These reviews inform the C grades for [alpha](#alpha-10-hz--binaural--alpha-10),
 - A result in one age or attention group applies to everyone. Some groups performed worse.
 - All noise colors have the same evidence, or adding noise to tones improves their effect.
 - An open-ended, user-controlled session reproduces a laboratory schedule or sound pressure.
-- Longer or louder listening is better, or any session provides a medical benefit.
+- Longer or louder listening is better, or any station provides a medical benefit.
 
 ## Myths sources
 

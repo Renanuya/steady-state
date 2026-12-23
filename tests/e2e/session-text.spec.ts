@@ -4,7 +4,7 @@ import { sessions } from '../../src/content/sessions';
 import { t } from '../../src/lib/i18n';
 import { checkAccessibility, test } from './fixtures';
 
-const parts = ['what', 'research', 'differs', 'use', 'sources'] as const;
+const parts = ['use', 'what', 'research', 'differs', 'sources'] as const;
 
 for (const { slug, tone, noise, evidence, provenance } of sessions) {
   const cited = evidence.refs.map((id) => references.find((ref) => ref.id === id)!);
@@ -14,6 +14,9 @@ for (const { slug, tone, noise, evidence, provenance } of sessions) {
     await page.goto(`/s/${slug}/`);
     const main = page.getByRole('main');
     const headings = main.getByRole('heading', { level: 2 });
+    // The studies stay closed until someone asks for them.
+    await expect(headings).toHaveCount(2);
+    await page.getByText(t('text.more')).click();
     await expect(headings).toHaveCount(parts.length);
     for (const [i, part] of parts.entries()) {
       await expect(headings.nth(i)).toHaveAccessibleName(t(`text.${part}`));
@@ -50,7 +53,7 @@ for (const { slug, tone, noise, evidence, provenance } of sessions) {
       const main = page.getByRole('main');
       await expect(main.getByRole('heading', { level: 2 }).first()).not.toBeInViewport();
       await page.getByRole('link', { name: t('session.sources') }).click();
-      await expect(main.locator('h2#sources')).toBeInViewport();
+      await expect(main.locator('details#sources[open]')).toBeInViewport();
       // The stage column scrolls, the page does not.
       const scroll = await page.evaluate(() => [document.documentElement.scrollHeight, scrollY]);
       expect(scroll).toEqual([900, 0]);

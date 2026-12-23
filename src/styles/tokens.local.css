@@ -7,6 +7,7 @@
   --lh-note: 1.4;
   --lh-solid: 1;
   --fs-note: min(var(--fs-base), 1rem);
+  --fs-meter: 1.6em; /* one row of the wave on tall screens */
   --control-column: calc(7 * (1ch + var(--tracking)));
   --thumb-size: 1em;
   --transport-height: max(var(--target-size), var(--s-3));

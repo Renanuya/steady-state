@@ -7,12 +7,12 @@ export const science = {
     'Six popular claims about sound and the brain that lack credible evidence, with sources.',
 
   'science.lead':
-    'No session on this site has strong evidence behind it. Here is what the studies measured, what they did not find, and what we left out.',
+    'No station on this site has strong evidence behind it. Here is what the studies measured, what they did not find, and what we left out.',
 
   'science.short.title': 'The short version',
   'science.short.beta.title': 'Beta 14\u00a0Hz showed no clear gain.',
   'science.short.beta.text':
-    'In the pilot study behind this session, neither recall scores nor response speed improved significantly at 14\u00a0Hz.',
+    'In the pilot study behind this station, neither recall scores nor response speed improved significantly at 14\u00a0Hz.',
   'science.short.white.title': 'White noise helped some groups and set others back.',
   'science.short.white.text':
     'Young people with attention difficulties did slightly better on lab tasks. Comparison groups did worse.',
@@ -30,7 +30,7 @@ export const science = {
     'Adults did worse on a reasoning test while binaural beats played. Silence, classical music and a plain tone made no significant difference.',
 
   'science.grades.title': 'The grades',
-  'science.grades.intro': 'Every session carries a letter. It rates the evidence, not the sound.',
+  'science.grades.intro': 'Every station carries a letter. It rates the evidence, not the sound.',
   'science.grades.letter': 'Grade',
   'science.grades.A': 'Several controlled studies or meta-analyses found the same effect.',
   'science.grades.B':
@@ -38,8 +38,8 @@ export const science = {
   'science.grades.C':
     'Mixed or preliminary: small studies, inconsistent results, or a plausible idea without good outcome data.',
   'science.grades.D': 'No credible evidence, or evidence against the claim.',
-  'science.grades.none': 'No session has this grade.',
-  'science.grades.never': 'Never offered as a session.',
+  'science.grades.none': 'No station has this grade.',
+  'science.grades.never': 'Never offered as a station.',
 
   'science.read.title': 'How to read them',
   'science.read.people':
@@ -49,9 +49,9 @@ export const science = {
   'science.read.lower': 'When sources disagree, we use the lower grade.',
   'science.read.vary': 'Individual responses vary. No grade can say how a sound will work for you.',
 
-  'science.sessions.title': 'Session by session',
+  'science.sessions.title': 'Station by station',
   'science.sessions.intro':
-    'Each pair of tones comes from one published study. Every session page says how our version differs from it.',
+    'Each pair of tones comes from one published study. Every station page says how our version differs from it.',
   'science.tested': 'Tested',
   'science.found': 'Found',
   'science.open': 'Not shown',
@@ -85,7 +85,7 @@ export const science = {
   'science.whiteNoise.open':
     'A benefit for everyone. In the study of 90 children, the most attentive did worse and the middle group did not change.',
 
-  'science.dropped.title': 'Two sessions we dropped',
+  'science.dropped.title': 'Two stations we dropped',
   'science.dropped.speakers.title': 'Alpha 10\u00a0Hz for speakers',
   'science.dropped.speakers.text':
     'The study calls its sound 10\u00a0Hz, but the rhythm moved between 8 and 38\u00a0Hz within each 20-minute session and came with white noise. The paper does not give the pitch of the tone or the exact timing. A steady version would have been our own invention.',
@@ -103,7 +103,7 @@ export const science = {
   'science.limits.lab':
     'An open-ended, user-controlled session reproduces a laboratory schedule or sound pressure.',
   'science.limits.more':
-    'Longer or louder listening is better, or any session provides a medical benefit.',
+    'Longer or louder listening is better, or any station provides a medical benefit.',
 
   'science.myths.title': 'Popular claims with no support',
   'science.myths.text':
@@ -116,7 +116,7 @@ export const science = {
   'science.and': ' & ',
 
   'myths.lead':
-    'Six popular claims about sound and the brain. Each has grade D: no credible evidence, or evidence against it. We offer none of them as a session.',
+    'Six popular claims about sound and the brain. Each has grade D: no credible evidence, or evidence against it. We offer none of them as a station.',
   'myths.grades': 'How the grades work →',
 
   'myths.tuning.claim': '“432\u00a0Hz tuning restores the body.”',

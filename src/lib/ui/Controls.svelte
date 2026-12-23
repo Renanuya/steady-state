@@ -9,14 +9,13 @@
   import Slider from './Slider.svelte';
 
   let { session }: { session: Session } = $props();
-  let noiseOnly = $derived(!session.tone);
 
   function level(db: number) {
     return t('control.level', { db: String(db).replace('-', '−') });
   }
 </script>
 
-<div class="grid" class:stacked={noiseOnly}>
+<div class="grid">
   <Slider
     label={t('control.volume')}
     value={player.volume}
@@ -25,37 +24,6 @@
       : t('control.percent', { value: String(player.volume) })}
     oninput={(value) => player.setVolume(value)}
   />
-  {#if session.tone}
-    <Slider
-      label={t('control.tones')}
-      min={MIX_OFF}
-      max={TONE_MAX}
-      value={player.levels.tone}
-      display={level(player.levels.tone)}
-      oninput={(value) => player.setLayerLevel('tone', value)}
-    />
-  {/if}
-  {#if session.noise}
-    <Slider
-      label={t('control.noise')}
-      min={MIX_OFF}
-      max={NOISE_MAX}
-      value={player.levels.noise}
-      display={level(player.levels.noise)}
-      oninput={(value) => player.setLayerLevel('noise', value)}
-    />
-  {:else}
-    <Slider
-      label={t('control.noise')}
-      name={t('control.addNoiseLabel')}
-      min={MIX_OFF}
-      max={NOISE_MAX}
-      value={player.levels.mix}
-      display={player.levels.mix > MIX_OFF ? level(player.levels.mix) : t('control.off')}
-      oninput={(value) => player.setLayerLevel('mix', value)}
-    />
-  {/if}
-
   <div class="timer" role="group" aria-label={t('control.timer')}>
     <span>{t('control.timer')}</span>
     {#each TIMERS as minutes (minutes)}
@@ -68,21 +36,57 @@
       </Button>
     {/each}
   </div>
-
-  {#if wakeLock.supported}
-    <div class="awake">
-      <Button aria-pressed={wakeLock.wanted} onclick={() => wakeLock.toggle()}>
-        {t('control.awake')}
-      </Button>
-    </div>
-  {/if}
 </div>
 
+<details>
+  <summary>{t('control.tuning')}</summary>
+  <div class="layers">
+    {#if session.tone}
+      <Slider
+        label={t('control.tones')}
+        min={MIX_OFF}
+        max={TONE_MAX}
+        value={player.levels.tone}
+        display={level(player.levels.tone)}
+        oninput={(value) => player.setLayerLevel('tone', value)}
+      />
+    {/if}
+    {#if session.noise}
+      <Slider
+        label={t('control.noise')}
+        min={MIX_OFF}
+        max={NOISE_MAX}
+        value={player.levels.noise}
+        display={level(player.levels.noise)}
+        oninput={(value) => player.setLayerLevel('noise', value)}
+      />
+    {:else}
+      <Slider
+        label={t('control.noise')}
+        name={t('control.addNoiseLabel')}
+        min={MIX_OFF}
+        max={NOISE_MAX}
+        value={player.levels.mix}
+        display={player.levels.mix > MIX_OFF ? level(player.levels.mix) : t('control.off')}
+        oninput={(value) => player.setLayerLevel('mix', value)}
+      />
+    {/if}
+
+    {#if wakeLock.supported}
+      <div class="awake">
+        <Button aria-pressed={wakeLock.wanted} onclick={() => wakeLock.toggle()}>
+          {t('control.awake')}
+        </Button>
+      </div>
+    {/if}
+  </div>
+</details>
+
 <style>
-  .grid {
+  .grid,
+  .layers {
     display: grid;
     column-gap: var(--x-3);
-    border-block: var(--hairline) solid var(--c-faint);
   }
 
   .timer {
@@ -93,7 +97,8 @@
     column-gap: var(--x-1);
   }
 
-  .grid :global(button[aria-pressed='true']) {
+  .grid :global(button[aria-pressed='true']),
+  .layers :global(button[aria-pressed='true']) {
     font-weight: var(--fw-medium);
     color: var(--c-accent);
     text-decoration: underline;
@@ -106,18 +111,12 @@
     .awake {
       display: none;
     }
-
-    @container (width >= 64ch) {
-      .grid:not(.stacked) {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
   }
 
-  @container (width >= 48ch) {
-    .stacked .timer {
-      justify-content: start;
-      column-gap: var(--x-3);
+  @container (width >= 64ch) {
+    .grid,
+    .layers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 

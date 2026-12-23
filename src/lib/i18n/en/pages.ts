@@ -4,12 +4,12 @@ export const pages = {
   'meta.safety':
     'Who should be careful with rhythmic sound, and how to listen at a moderate level.',
   'meta.about':
-    'Free, open-source focus sessions generated in your browser. No accounts, no tracking.',
-  'meta.contribute': 'How to add a session, a reference or a translation to Steady State.',
+    'Free, open-source focus radio, generated in your browser. No accounts, no tracking.',
+  'meta.contribute': 'How to add a station, a reference or a translation to Steady State.',
   'meta.engine': 'Hidden listening harness for the audio engine.',
 
   'safety.lead':
-    'Nothing on this site is medical advice. No session is a remedy for any condition, or meant to manage one.',
+    'Nothing on this site is medical advice. No station is a remedy for any condition, or meant to manage one.',
   'safety.doctorTitle': 'Ask a doctor first',
   'safety.doctorLead': 'Talk to a doctor before using rhythmic sound if you have:',
   'safety.seizures': 'epilepsy or a history of seizures',
@@ -35,11 +35,11 @@ export const pages = {
     'Steady State plays tones and noise to work to. Your browser makes the sound, using frequencies and noise types taken from published studies. It is free.',
   'about.whyTitle': 'Why it exists',
   'about.whyText':
-    'Rhythmic sound attracts large claims. The evidence is modest and mixed, so every session shows what it plays, which studies it rests on and a grade from A to D. Nothing here has earned an A.',
+    'Rhythmic sound attracts large claims. The evidence is modest and mixed, so every station shows what it plays, which studies it rests on and a grade from A to D. Nothing here has earned an A.',
   'about.whyYou':
-    'A session may help you settle into work. It may also do nothing. Individual responses vary.',
+    'A station may help you settle into work. It may also do nothing. Individual responses vary.',
   'about.howTitle': 'How it works',
-  'about.howBegin': 'Nothing plays until you press begin.',
+  'about.howBegin': 'Nothing plays until you press play.',
   'about.howSound': 'Your browser computes the sound. No music, recorded or generated.',
   'about.howBeat': '250 Hz in one ear and 260 Hz in the other make a 10 Hz beat.',
   'about.howLevel': 'Sound fades in over at least two seconds, under a fixed ceiling.',
@@ -50,12 +50,12 @@ export const pages = {
   'about.privacyHost': 'As with any website, the host can see which files are requested.',
   'about.sourceTitle': 'Open source',
   'about.sourceText':
-    'The code, the text and the session presets are public. Copy them, change them and share them under these licenses.',
+    'The code, the text and the station presets are public. Copy them, change them and share them under these licenses.',
   'about.code': 'Code',
   'about.codeLicense': 'MIT',
   'about.text': 'Text',
   'about.textLicense': 'CC BY-SA 4.0',
-  'about.presets': 'Session presets',
+  'about.presets': 'Station presets',
   'about.presetsLicense': 'CC0',
   'about.font': 'Font',
   'about.fontLicense': 'IBM Plex Mono, SIL Open Font License 1.1',
@@ -64,14 +64,14 @@ export const pages = {
 
   'contribute.lead':
     'Steady State is built in public on GitHub. Changes arrive as pull requests. {contributing} has the rules and the checks to run first.',
-  'contribute.sessionTitle': 'Add a session',
+  'contribute.sessionTitle': 'Add a station',
   'contribute.sessionFind':
-    'Find a published study that says what it played: the mode, the tones or the kind of noise, and for how long. A number that is not in a study does not go in a session.',
+    'Find a published study that says what it played: the mode, the tones or the kind of noise, and for how long. A number that is not in a study does not go in a station.',
   'contribute.sessionDescribe':
-    'Write it up in {protocols}: what was played, what was measured, what was found, and every way the session differs.',
-  'contribute.sessionAdd': 'Add the session to {sessions} and its text to {strings}.',
+    'Write it up in {protocols}: what was played, what was measured, what was found, and every way the station differs.',
+  'contribute.sessionAdd': 'Add the station to {sessions} and its text to {strings}.',
   'contribute.sessionCheck':
-    'Grade it by the scale in {content} and run {validate}. That rejects a session with no source, or with a grade above its cap.',
+    'Grade it by the scale in {content} and run {validate}. That rejects a station with no source, or with a grade above its cap.',
   'contribute.referenceTitle': 'Add a reference',
   'contribute.referenceOpen':
     'Open the DOI page and check the title, the authors and the year. Never cite from memory.',
@@ -87,5 +87,41 @@ export const pages = {
   'contribute.mistakeTitle': 'Report a mistake',
   'contribute.mistakeText':
     'A wrong number, a study we misread, a page that broke: open an issue. No code needed.',
-  'contribute.mistakeLink': 'Open an issue on GitHub'
+  'contribute.mistakeLink': 'Open an issue on GitHub',
+
+  // The hidden engine page, and catalogue notes that no page prints.
+  'control.stop': '■ stop',
+  'mode.binaural': 'binaural',
+  'mode.speakers': 'speakers',
+  'mode.isochronic': 'isochronic',
+  'mode.monaural': 'monaural',
+  'mode.masking': 'masking',
+  'adaptation.alpha10': 'Study tones lasted 5 min.',
+  'adaptation.theta6': 'Study tones lasted 30 min.',
+  'adaptation.beta14': 'It used three 5-minute blocks.',
+  'adaptation.brownNoise': 'Based on a study control.',
+  'adaptation.whiteNoise': 'The studies used timed tasks.',
+  'engine.mode': 'Mode',
+  'engine.carrier': 'Carrier (Hz)',
+  'engine.beat': 'Beat (Hz)',
+  'engine.noise': 'Noise',
+  'engine.volume': 'Volume',
+  'engine.off': 'off',
+  'engine.white': 'white',
+  'engine.pink': 'pink',
+  'engine.brown': 'brown',
+  'engine.idle': 'Stopped',
+  'engine.noiseOnly': 'Noise only',
+  'engine.left': 'L',
+  'engine.right': 'R',
+  'engine.first': 'f₁',
+  'engine.second': 'f₂',
+  'engine.difference': 'Δ',
+  'engine.modulation': 'Beat',
+  'engine.hz': ' Hz',
+  'engine.percent': '%',
+  'engine.timeSeparator': ':',
+  'engine.playing': 'Playing {mode} with a {beat} hertz beat.',
+  'engine.clamped': 'A setting was adjusted to stay within the engine limits.',
+  'engine.error': '✕ Audio could not run. Check your browser’s audio settings and try again.'
 } as const;

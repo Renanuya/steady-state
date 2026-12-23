@@ -16,7 +16,7 @@
 |---|---|---|---|
 | `--c-bg` / `--c-raised` | `#111214` / `#181a1d` | `#ece9e1` / `#e3dfd5` | page / panels |
 | `--c-fg` | `#e4e2dc` | `#1b1a18` | body text, 14:1+ |
-| `--c-dim` | `#8f8d87` | `#5f5d57` | secondary text; also **control borders** |
+| `--c-dim` | `#b3b0a8` | `#4a4842` | secondary text, 6.9:1+; also **control borders** |
 | `--c-faint` | `#4a4944` | `#b4b0a4` | **hairlines only. Never text. Never the only boundary of a control.** |
 | theta / alpha / beta / gamma / noise | violet / teal / amber / rose / neutral | darker variants | one accent per session via `data-band` |
 
@@ -25,9 +25,9 @@ All text pairs verified ≥ 4.5:1 on both surfaces. Accent as *text* is allowed;
 Theme: follows OS; the `[ theme ]` toggle cycles `auto → dark → light`, persisted. No flash on load (inline script in `app.html`).
 
 ## 3. Typography
-- **IBM Plex Mono** only. Weights 300 (display), 400 (body), 500 (emphasis/active). Italic 400 for notes/citations. Latin + latin-ext subsets (Turkish).
+- **IBM Plex Mono** only. Weights 400 (body, display), 500 (emphasis/active). Italic 400 for notes/citations. Latin + latin-ext subsets (Turkish).
 - Body `--fs-base` (15→18 px, fluid, rem-based so browser font settings are respected — unlike vw-sized text). Line height `--lh: 1.6`.
-- Display (session title): `--fs-display`, weight 300, tight tracking, `text-wrap: balance`.
+- Display (session title): `--fs-display`, weight 400, tight tracking, `text-wrap: balance`.
 - Prose max `--measure` (72ch). Never justify. Left-aligned, ragged right.
 - Numerals are always monospace and aligned: frequencies as `220.00 Hz` (2 decimals, fixed width), times as `mm:ss`.
 - Headings are the same size as body, distinguished by weight/`#` prefix or colour, except the session title. (Terminal feel; keeps hierarchy honest.)
@@ -40,56 +40,51 @@ Theme: follows OS; the `[ theme ]` toggle cycles `auto → dark → light`, pers
 
 ```
 DESKTOP ≥ 64rem
-┌──────────────────────────────────────────────────────────────────────────────────────┐
-│ steady-state                                        [ theme: auto ]  [ ? shortcuts ] │
-├──────────────────────────────────────┬───────────────────────────────────────────────┤
-│ SESSIONS                             │  001 · ALPHA · BINAURAL · EVIDENCE C          │
-│ ▸ 001  Alpha 10 Hz        binaural   │                                               │
-│   002  Alpha 10 Hz        speakers   │  Alpha 10 Hz                                  │
-│   003  Theta 6 Hz         binaural   │  Calm, steady focus.                          │
-│   004  Beta 14 Hz         binaural   │                                               │
-│   005  Gamma 40 Hz        isochronic │  [ ▶ begin ]                      00:00 / ∞   │
-│   006  Brown noise        masking    │                                               │
-│                                      │  L 220.00 Hz   R 230.00 Hz   Δ 10.00 Hz       │
-│ science · safety · about · source    │  ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄▅▆▇█▇▆▅▄▃▂▁                 │
-│                                      │                                               │
-│                                      │  volume   [━━━━●─────────]  35%               │
-│                                      │  tones    [━━━●──────────]  −24 dB            │
-│                                      │  noise    [●─────────────]  off               │
-│                                      │  timer    [ 25 ] [ 50 ] [ 90 ] [ ∞ ]          │
-│                                      │                                               │
-│                                      │  ⚠ Binaural beats need stereo headphones.     │
-│                                      │  Evidence is mixed. Read the sources →        │
-└──────────────────────────────────────┴───────────────────────────────────────────────┘
+┌──────────────────────────────────────────────────────────────────────────────┐
+│ steady-state                                      [ en | tr ] [ theme ] [ ? ]│
+├───────────────────────────────┬──────────────────────────────────────────────┤
+│ STATIONS                      │ ┌──────────────────────────────────────────┐ │
+│ ▸ 001 Alpha 10 Hz  headphones │ │ ● ON AIR                       12:41 / ∞ │ │
+│   002 Theta 6 Hz   headphones │ │    Theta   Alpha   Beta     Brown  White │ │
+│   003 Beta 14 Hz   headphones │ │  | ı | ı | ı ┃ ı | ı | ı |   ıı|ı|ıı|ı   │ │
+│   004 Brown noise    speakers │ │  4   6   8   10  12  14  16 Hz   noise   │ │
+│   005 White noise    speakers │ │ Alpha 10 Hz                              │ │
+│                               │ │ An even hum with a quick flutter.        │ │
+│ science · safety · about      │ │ ▁▂▃▄▅▆▇█▇▆▅▄▃▂▁▂▃▄▅▆▇█▇▆▅▄▃▂▁            │ │
+│                               │ │ Left 250.00  Right 260.00  Beat 10.00 Hz │ │
+│                               │ └──────────────────────────────────────────┘ │
+│                               │       [ ◂◂ ]  [ ▶ play ]  [ ▸▸ ]             │
+│                               │ volume ──■──── 35%   timer [25][50][90][∞]   │
+│                               │ [ + ] fine tuning                            │
+│                               │ ⚠ Use stereo headphones or earbuds.          │
+│                               │ Evidence C · One tone per ear. · sources →   │
+└───────────────────────────────┴──────────────────────────────────────────────┘
 
-MOBILE < 64rem                         sticky transport (once playing)
-┌────────────────────────┐             ┌────────────────────────┐
-│ steady-state   [theme] │             │ [ ❚❚ ] 001 Alpha 10 Hz │
-│ 001 · ALPHA · EVIDENCE C│             │ 12:41 · vol 35%        │
-│ Alpha 10 Hz            │             └────────────────────────┘
-│ … stage … then index … │
-└────────────────────────┘
+MOBILE < 64rem: header, display, transport, controls, notices, evidence, text, stations;
+a sticky transport bar once playing.
 ```
 
 ### 4b. Composition v2 (supersedes the empty look of the first shell)
 The first shell was too sparse and read as unfinished. Rules:
 - **Desktop (≥ `--bp-rail`) is an app shell:** `height: 100dvh`, the *page* never scrolls; rail and stage scroll independently inside themselves. The stage content is composed to **fill the viewport** at 1280×720 and 1440×900 (no big empty bottom half).
-- **Scale is the design.** Session title at `--fs-display` (up to ~8.5rem, weight 300). Live numbers at `--fs-readout`. The Begin control at `--fs-begin`, as bracketed text (`[ ▶ begin ]`) that looks **live**, not disabled (inverted accent block on hover/focus). Rail rows at `--fs-rail` with 2lh row height.
+- **Scale is the design.** Session title at `--fs-display` (up to 4.75rem, weight 400). The Play control at `--fs-begin`, as bracketed text (`[ ▶ play ]`) that looks **live**, not disabled (inverted accent block on hover/focus). Rail rows at `--fs-rail` with 2lh row height.
 - **Inverted-block emphasis** (our version of the reference's signature, built independently): selected/hover rail row = accent background + `--c-bg` text, **plus** the `▸` glyph (never colour alone).
-- **Stage order, top to bottom:** eyebrow (`001 · ALPHA · BINAURAL · EVIDENCE C`) → display title → one-line hedged summary → Begin → readout in three labelled columns (`LEFT / RIGHT / BEAT`, accent-coloured numbers, tabular) → **BeatMeter band** (full stage width, 5–7 text lines of block characters; a plot of the beat waveform over a labelled 1-second window — truthful, static or ≤30 px/s scroll, never flashing) → control grid (volume / tones / noise / timer) → notices. Thick 3px accent rule under the title is allowed (a rule, not a gradient).
+- **The stage is a radio receiver.** People come to listen, not to read a paper. A raised *display* holds the on-air lamp and clock, the dial, the title, one plain sentence about the sound, and the wave with its live numbers in the caption. Under it: previous / Play / next, then volume and timer. Layer levels wait under *fine tuning*.
+- **Evidence stays, one step back.** One quiet line closes the stage: grade, hedged summary, link to the sources. Below the stage come *How to use it* and *What this is*; the research, our deviations and the sources sit in a closed `<details id="sources">` that the link opens. Warnings are never folded away.
 - **Header:** wordmark `steady-state` followed by a `▮` cursor that blinks at 1 Hz with `steps()` (disabled under reduced motion); right side `[ theme ] [ ? ]`.
-- **Texture without decoration:** dotted text leaders between rail title and mode (`Alpha 10 Hz ····· binaural`), 1px `--c-faint` rules, generous but deliberate whitespace. No images, gradients or shadows still apply.
+- **Texture without decoration:** dotted text leaders between rail title and output (`Alpha 10 Hz ····· headphones`), 1px `--c-faint` rules, generous but deliberate whitespace. No images, gradients or shadows still apply.
 - **Mobile:** same hierarchy, title scaled by the clamp, controls stacked, sticky bottom bar placeholder; no horizontal scroll at 320 px.
 - Dark first; the light theme must look equally intentional.
 
 ## 5. Components (all in `src/lib/ui/`)
 | Component | Spec |
 |---|---|
-| **Button** | Text in brackets: `[ ▶ begin ]`. Native `<button>`. Border = none; brackets are text. Hover/focus: swap to accent-wash background + underline. Active: `translateY(0)` (no movement). Disabled: `--c-dim`, `aria-disabled`. Min height 44 px (touch) via padding. |
+| **Button** | Text in brackets: `[ ▶ play ]`. Native `<button>`. Border = none; brackets are text. Hover/focus: swap to accent-wash background + underline. Active: `translateY(0)` (no movement). Disabled: `--c-dim`, `aria-disabled`. Min height 44 px (touch) via padding. |
 | **Slider** | Native `<input type=range>` restyled: 1px `--c-dim` track drawn as `━`-like line, square thumb, accent fill. Shows value as text to the right. Arrow keys ±1 step, PageUp/Down ±10. |
-| **Readout** | `L 220.00 Hz  R 230.00 Hz  Δ 10.00 Hz`, tabular, updated at ≤ 10 Hz from the engine's real parameter values. `aria-hidden`; a visually-hidden sentence is updated **only on change** and announced politely ("Playing alpha, 10 hertz difference"). |
-| **BeatMeter** | The beat as a *static, scrolling* character waveform (`▁▂▃▄▅▆▇█`) across the stage width. It is a plot of the signal's envelope vs time — it does **not** flash. See §8. |
-| **IndexRow** | `▸ 001  Alpha 10 Hz   binaural` — the selected/playing row has the `▸` glyph + accent colour + `aria-current`. Whole row is one link. |
+| **Readout** | `Left 250.00 Hz  Right 260.00 Hz  Beat 10.00 Hz` in the wave caption, small, from the engine's real parameter values. `aria-hidden`; a visually-hidden sentence is updated **only on change** and announced politely. |
+| **BeatMeter** | The beat as a *static, scrolling* character waveform (`▁▂▃▄▅▆▇█`) across the stage width. It is a plot of the signal's envelope vs time — it does **not** flash. Noise stations show an example wave, labelled as such. See §8. |
+| **Dial** | SVG scale of the beat, 4–16 Hz, with the noise stations at its end, and an accent needle. Click or drag tunes to the nearest station. `aria-hidden`: the list, previous and next do the same for keys and screen readers. |
+| **IndexRow** | `▸ 001  Alpha 10 Hz   headphones` — the selected/playing row has the `▸` glyph + accent colour + `aria-current`. Whole row is one link. |
 | **Notice** | `⚠ text` in `--c-fg` on `--c-raised` with a 1px `--c-dim` border-left. Not a modal; never blocks. |
 | **Rule** | 1px `--c-faint` line, or a row of `─`. Decorative (`aria-hidden`). |
 | **Kbd** | `<kbd>` styled as `[ space ]`. |
@@ -100,7 +95,7 @@ States to implement for every interactive component: default, hover, `:focus-vis
 ## 6. Interaction
 **Keyboard** (global, ignored when focus is in an input/textarea/select or a modifier is held): `space` play/pause · `↑ ↓` volume ±5 · `j k` next/previous session · `m` mute · `t` cycle theme · `1 2 3 4` timer 25/50/90/∞ · `?` shortcuts dialog. Never hijack `space`/`enter` on a focused button or link.
 **Focus:** `:focus-visible` → `outline: var(--focus-width) solid var(--c-accent); outline-offset: var(--focus-offset)`. Always visible, never removed. Skip-link first in the DOM.
-**Autoplay:** never. First sound only after an explicit *Begin*. Fade-in is mandatory (`AUDIO.md`).
+**Autoplay:** never. First sound only after an explicit *Play*. Fade-in is mandatory (`AUDIO.md`).
 **Session switch while playing:** crossfade, no stop. Page navigation does not interrupt audio.
 **Errors:** inline text in `--c-danger` with a leading `✕`, plus `role="alert"` only for failures that stop audio.
 

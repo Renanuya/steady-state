@@ -100,6 +100,34 @@ a:active {
   white-space: nowrap;
 }
 
+/* A quiet section that opens on demand. */
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '[ + ]' / '';
+  margin-inline-end: var(--x-1);
+  color: var(--c-accent);
+}
+
+[open] > summary::before {
+  content: '[ − ]' / '';
+}
+
+summary:is(:hover, :focus-visible) {
+  background: var(--c-accent-wash);
+  text-decoration: underline;
+}
+
 kbd {
   color: var(--c-accent);
 }

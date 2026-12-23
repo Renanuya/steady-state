@@ -1,6 +1,7 @@
 import { goto } from '$app/navigation';
 import { resolve } from '$app/paths';
 import { page } from '$app/state';
+import type { Session } from '$content/sessions';
 import { player, TIMERS } from './controller.svelte';
 import { read, write } from './storage';
 import { cycleTheme } from './theme';
@@ -42,9 +43,12 @@ export function onStage() {
   return page.route.id === '/' || page.route.id === '/s/[slug]';
 }
 
-/** Moves the sound, and the address too when a session page is showing. */
 export function step(by: 1 | -1) {
-  const next = player.neighbour(by);
+  tune(player.neighbour(by));
+}
+
+/** Moves the sound, and the address too when a session page is showing. */
+export function tune(next: Session) {
   player.select(next.slug);
   if (page.route.id === '/s/[slug]') {
     void goto(resolve('/s/[slug]', { slug: next.slug }), {

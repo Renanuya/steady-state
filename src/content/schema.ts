@@ -53,6 +53,8 @@ const session = z
     slug: id,
     band: z.enum(['theta', 'alpha', 'beta', 'gamma', 'noise']),
     titleKey: keys('title'),
+    /** One plain sentence about how it sounds. Never about what it does for you. */
+    soundKey: keys('sound'),
     modeKey: keys('mode'),
     tone: tone.optional(),
     noise: noise.optional(),

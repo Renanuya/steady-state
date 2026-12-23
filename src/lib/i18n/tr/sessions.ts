@@ -34,6 +34,7 @@ const withOrWithoutHeadphones = prose('Kulaklık şart değil.', listening);
 export const sessionText: Record<keyof typeof english, string> = {
   'text.marker': '#',
   'text.what': 'Bu nedir',
+  'text.more': 'Araştırmalar ve kaynaklar',
   'text.research': 'Araştırmalar ne diyor',
   'text.differs': 'Bizim sürümümüzün farkı',
   'text.use': 'Nasıl kullanılır',
@@ -95,7 +96,7 @@ export const sessionText: Record<keyof typeof english, string> = {
   ),
   'text.brown-noise.research': prose(
     'Kahverengi gürültünün dikkate etkisi belirsiz.',
-    'Bu seansın dayandığı çalışmada bir kontrol koşuluydu: 26 yetişkin kahverengi gürültü, sessizlik, yavaş müzik ve hızlı müzik eşliğinde dikkat testi yaptı; makalenin özeti iyileşmeleri yavaş müziğe bağlıyor (De Francesco ve ark., 2025).',
+    'Bu istasyonun dayandığı çalışmada bir kontrol koşuluydu: 26 yetişkin kahverengi gürültü, sessizlik, yavaş müzik ve hızlı müzik eşliğinde dikkat testi yaptı; makalenin özeti iyileşmeleri yavaş müziğe bağlıyor (De Francesco ve ark., 2025).',
     'Kahverengi gürültünün sessizlikle karşılaştırmasına dair bir sonuç vermiyor.',
     'Beyaz ve pembe gürültü üzerine bir meta-analiz, kahverengi gürültüyle ilgili ölçütlere uyan bir çalışma bulamadı; bu yüzden oradaki ortalamalar burada geçerli değil (Nigg ve ark., 2024).'
   ),

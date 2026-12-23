@@ -7,12 +7,12 @@ export const science: Record<keyof typeof english, string> = {
   'meta.myths': 'Ses ve beyin hakkında güvenilir kanıtı olmayan altı yaygın iddia, kaynaklarıyla.',
 
   'science.lead':
-    'Bu sitedeki hiçbir seansın arkasında güçlü kanıt yok. Çalışmaların neyi ölçtüğünü, neyi bulmadığını ve bizim neyi dışarıda bıraktığımızı burada okuyabilirsiniz.',
+    'Bu sitedeki hiçbir istasyonun arkasında güçlü kanıt yok. Çalışmaların neyi ölçtüğünü, neyi bulmadığını ve bizim neyi dışarıda bıraktığımızı burada okuyabilirsiniz.',
 
   'science.short.title': 'Kısaca',
   'science.short.beta.title': 'Beta 14\u00a0Hz belirgin bir artış göstermedi.',
   'science.short.beta.text':
-    'Bu seansın dayandığı pilot çalışmada, 14\u00a0Hz’de ne hatırlama puanları ne de yanıt hızı anlamlı biçimde arttı.',
+    'Bu istasyonun dayandığı pilot çalışmada, 14\u00a0Hz’de ne hatırlama puanları ne de yanıt hızı anlamlı biçimde arttı.',
   'science.short.white.title': 'Beyaz gürültü bazı gruplara yaradı, bazılarını geriletti.',
   'science.short.white.text':
     'Dikkat güçlüğü olan çocuklar ve gençler laboratuvar görevlerinde biraz daha başarılı oldu. Karşılaştırma grupları daha kötü sonuç aldı.',
@@ -30,7 +30,7 @@ export const science: Record<keyof typeof english, string> = {
     'Yetişkinler, binaural vurular çalarken akıl yürütme testinde daha kötü sonuç aldı. Sessizlik, klasik müzik ve düz bir ton anlamlı bir fark yaratmadı.',
 
   'science.grades.title': 'Notlar',
-  'science.grades.intro': 'Her seansın bir harf notu var. Not, sesi değil kanıtı değerlendirir.',
+  'science.grades.intro': 'Her istasyonun bir harf notu var. Not, sesi değil kanıtı değerlendirir.',
   'science.grades.letter': 'Not',
   'science.grades.A': 'Birden çok kontrollü çalışma veya meta-analiz aynı etkiyi buldu.',
   'science.grades.B':
@@ -38,8 +38,8 @@ export const science: Record<keyof typeof english, string> = {
   'science.grades.C':
     'Karışık veya ön bulgular: küçük çalışmalar, tutarsız sonuçlar ya da iyi sonuç verisi olmayan makul bir fikir.',
   'science.grades.D': 'Güvenilir kanıt yok veya kanıtlar iddianın aleyhine.',
-  'science.grades.none': 'Bu notu alan seans yok.',
-  'science.grades.never': 'Asla seans olarak sunulmaz.',
+  'science.grades.none': 'Bu notu alan istasyon yok.',
+  'science.grades.never': 'Asla istasyon olarak sunulmaz.',
 
   'science.read.title': 'Notlar nasıl okunur',
   'science.read.people':
@@ -50,9 +50,9 @@ export const science: Record<keyof typeof english, string> = {
   'science.read.vary':
     'Etkisi kişiden kişiye değişir. Hiçbir not, bir sesin sizde nasıl sonuç vereceğini söyleyemez.',
 
-  'science.sessions.title': 'Seans seans',
+  'science.sessions.title': 'İstasyon istasyon',
   'science.sessions.intro':
-    'Her ton çifti yayımlanmış tek bir çalışmadan gelir. Bizim sürümümüzün ondan farkı, her seansın sayfasında yazar.',
+    'Her ton çifti yayımlanmış tek bir çalışmadan gelir. Bizim sürümümüzün ondan farkı, her istasyonun sayfasında yazar.',
   'science.tested': 'Test edilen',
   'science.found': 'Bulunan',
   'science.open': 'Gösterilmeyen',
@@ -86,7 +86,7 @@ export const science: Record<keyof typeof english, string> = {
   'science.whiteNoise.open':
     'Herkes için bir yarar. 90 çocukla yapılan çalışmada en dikkatli grup daha kötü sonuç aldı, ortadaki grup değişmedi.',
 
-  'science.dropped.title': 'Vazgeçtiğimiz iki seans',
+  'science.dropped.title': 'Vazgeçtiğimiz iki istasyon',
   'science.dropped.speakers.title': 'Hoparlör için Alfa 10\u00a0Hz',
   'science.dropped.speakers.text':
     'Çalışma, sesini 10\u00a0Hz olarak adlandırıyor; oysa ritim 20 dakikalık her seansta 8 ile 38\u00a0Hz arasında değişti ve beyaz gürültüyle birlikte çalındı. Makale tonun frekansını ve kesin zamanlamayı vermiyor. Sabit bir sürüm bizim uydurmamız olurdu.',
@@ -105,7 +105,7 @@ export const science: Record<keyof typeof english, string> = {
   'science.limits.lab':
     'Süresi belirsiz, kullanıcının yönettiği bir seans, laboratuvardaki programı veya ses basıncını yeniden oluşturur.',
   'science.limits.more':
-    'Daha uzun veya daha yüksek sesle dinlemek daha iyidir ya da herhangi bir seansın tıbbi yararı vardır.',
+    'Daha uzun veya daha yüksek sesle dinlemek daha iyidir ya da herhangi bir istasyonun tıbbi yararı vardır.',
 
   'science.myths.title': 'Dayanağı olmayan yaygın iddialar',
   'science.myths.text':
@@ -118,7 +118,7 @@ export const science: Record<keyof typeof english, string> = {
   'science.and': ' ve ',
 
   'myths.lead':
-    'Ses ve beyin hakkında altı yaygın iddia. Hepsinin notu D: güvenilir kanıt yok veya kanıtlar iddianın aleyhine. Hiçbirini seans olarak sunmuyoruz.',
+    'Ses ve beyin hakkında altı yaygın iddia. Hepsinin notu D: güvenilir kanıt yok veya kanıtlar iddianın aleyhine. Hiçbirini istasyon olarak sunmuyoruz.',
   'myths.grades': 'Notlar nasıl veriliyor →',
 
   'myths.tuning.claim': '“432\u00a0Hz akort bedeni yeniler.”',

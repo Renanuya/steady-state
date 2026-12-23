@@ -1,10 +1,10 @@
 # Steady State
 
-Free, open-source focus sessions. Binaural tones and noise are **generated live in your browser**, using frequencies and noise types taken from published studies. No accounts, no tracking, no audio files. Works offline after a first visit.
+Free, open-source focus radio. Binaural tones and noise are **generated live in your browser**, using frequencies and noise types taken from published studies. No accounts, no tracking, no audio files. Works offline after a first visit.
 
-> **Honest by design.** Research on rhythmic sound and focus is *mixed*. Every session shows its evidence grade and sources, and none has earned an A. We make no medical claims. See [`docs/CONTENT.md`](docs/CONTENT.md) for the rules and [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) for the studies.
+> **Honest by design.** Research on rhythmic sound and focus is *mixed*. Every station shows its evidence grade and sources, and none has earned an A. We make no medical claims. See [`docs/CONTENT.md`](docs/CONTENT.md) for the rules and [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) for the studies.
 
-Status: **v1.0.0-rc.1**, live at **<https://steady-state-topaz.vercel.app>**. Five sessions: alpha 10 Hz, theta 6 Hz, beta 14 Hz, brown noise and white noise. There is no music, recorded or generated.
+Status: **v1.0.0-rc.1**, live at **<https://steady-state-topaz.vercel.app>**. Five stations: alpha 10 Hz, theta 6 Hz, beta 14 Hz, brown noise and white noise. There is no music, recorded or generated.
 
 Design reference: the spirit of musicforprogramming.net (text-first, monospace, a player that never leaves), implemented independently.
 
@@ -43,7 +43,7 @@ npm run test:e2e   # Playwright and axe in Chromium and WebKit
 ## Read first
 [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/DESIGN.md`](docs/DESIGN.md) · [`docs/AUDIO.md`](docs/AUDIO.md) · [`docs/CONTENT.md`](docs/CONTENT.md) · [`docs/PROTOCOLS.md`](docs/PROTOCOLS.md) · [`docs/ROADMAP.md`](docs/ROADMAP.md)
 
-To add a session, a reference or a translation, start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
+To add a station, a reference or a translation, start with [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
 ## License
 Code: MIT. Original text: CC BY-SA 4.0. Session presets: CC0. Font: IBM Plex Mono, SIL OFL 1.1.

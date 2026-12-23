@@ -9,7 +9,7 @@
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --fs-base: clamp(0.9375rem, 0.85rem + 0.35vw, 1.125rem); /* 15 → 18 px; rem-based so user zoom/size settings work */
   --fs-small: 0.875em;
-  --fs-display: clamp(2.75rem, 0.8rem + 7vw, 8.5rem); /* session title: fills the stage */
+  --fs-display: clamp(2.25rem, 1.1rem + 3.6vw, 4.75rem); /* station name on the display */
   --fs-readout: clamp(1.5rem, 0.7rem + 2.6vw, 3.5rem); /* live L / R / beat numbers */
   --fs-rail: 1.2em; /* session index rows */
   --fs-begin: clamp(1.5rem, 0.8rem + 2.2vw, 3rem); /* the begin control */
@@ -50,7 +50,7 @@
   --c-bg: #111214;
   --c-raised: #181a1d;
   --c-fg: #e4e2dc; /* 14.5:1 */
-  --c-dim: #8f8d87; /*  5.7:1 secondary text, control borders (≥3:1) */
+  --c-dim: #b3b0a8; /*  8.6:1 secondary text, control borders (≥3:1) */
   --c-faint: #4a4944; /*  2.1:1 hairlines only */
   --c-danger: #ff6b6b;
 
@@ -71,7 +71,7 @@
     --c-bg: #ece9e1;
     --c-raised: #e3dfd5;
     --c-fg: #1b1a18;
-    --c-dim: #5f5d57;
+    --c-dim: #4a4842;
     --c-faint: #b4b0a4;
     --c-danger: #b3261e;
     --band-theta: #5b3fd1;
@@ -87,7 +87,7 @@
   --c-bg: #ece9e1;
   --c-raised: #e3dfd5;
   --c-fg: #1b1a18;
-  --c-dim: #5f5d57;
+  --c-dim: #4a4842;
   --c-faint: #b4b0a4;
   --c-danger: #b3261e;
   --band-theta: #5b3fd1;

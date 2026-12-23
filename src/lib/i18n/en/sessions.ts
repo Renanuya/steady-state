@@ -30,7 +30,7 @@ const playback =
   'The sound fades in and out, you choose the volume, and it plays until you stop it or the timer runs out.';
 const addedNoise = 'The noise slider can add brown noise, which was not part of the study.';
 const listening = prose(
-  'Set your device volume low, press begin, adjust it to a comfortable, moderate level, then work as usual.',
+  'Set your device volume low, press play, adjust it to a comfortable, moderate level, then work as usual.',
   'Stop whenever you like, and at once if it feels uncomfortable.',
   'Individual responses vary, and we cannot say that longer or louder listening works better.'
 );
@@ -97,7 +97,7 @@ const texts = {
   ),
   'text.brown-noise.research': prose(
     'The effect of brown noise on attention is uncertain.',
-    'In the study behind this session it was a control condition: 26 adults took an attention test with brown noise, silence, slow music and fast music, and the abstract credits improvements to slow music (De Francesco et al., 2025).',
+    'In the study behind this station it was a control condition: 26 adults took an attention test with brown noise, silence, slow music and fast music, and the abstract credits improvements to slow music (De Francesco et al., 2025).',
     'It gives no result for brown noise compared with silence.',
     'A meta-analysis of white and pink noise found no eligible study of brown noise, so its averages do not apply here (Nigg et al., 2024).'
   ),
@@ -138,6 +138,7 @@ const texts = {
 export const sessionText = {
   'text.marker': '#',
   'text.what': 'What this is',
+  'text.more': 'Research and sources',
   'text.research': 'What the research says',
   'text.differs': 'How our version differs',
   'text.use': 'How to use it',

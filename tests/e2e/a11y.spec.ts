@@ -145,7 +145,7 @@ test.describe('prefers-contrast: more', () => {
         await page.addInitScript((value) => localStorage.setItem('ss:theme', value), theme);
         await page.emulateMedia({ colorScheme, contrast: 'no-preference' });
         await page.goto('/');
-        const secondary = page.locator('main p').first();
+        const secondary = page.locator('.evidence');
         const colour = (locator: Locator) =>
           locator.evaluate((element) => getComputedStyle(element).color);
         const body = await colour(page.locator('body'));

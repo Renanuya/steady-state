@@ -39,3 +39,8 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-23 · task-06 · The JavaScript budget is 60,000 bytes, each script gzipped on its own, and counts the error page · SvelteKit fetches that page's scripts at every start, though no tag in the HTML mentions them.
 2026-12-24 · turkish · `--control-column` is `calc(7 * (1ch + var(--tracking)))` · plain 7ch ignores letter spacing, so a seven-letter label such as “gürültü” broke onto a second line
 2026-12-24 · owner · Noise loops have an RMS of 1/2 instead of 1/8 (+12 dB), and brown noise is flat below 20 Hz instead of 5 Hz · at the defaults noise was about 21 dB below the tones and close to inaudible, while the cited studies played tones at 60–65 dB and mostly played white noise at 65–85 dB. They give no level for a browser, so the amount is our choice. The AUDIO §3 levels and ceilings are unchanged.
+2026-12-24 · owner · The stage is laid out as a radio receiver and the research moved into a closed section below it (issue #2) · visitors come to listen; the evidence line and the warnings stay visible
+2026-12-24 · owner · The interface says “station” where code and docs say session · it is a radio; laboratory sessions keep their name
+2026-12-24 · owner · `--c-dim` has more contrast, `--fs-display` is smaller and the title has weight 400 · thin and grey text was hard to read
+2026-12-24 · owner · Added `--fs-meter` · the wave has four rows and must still fill the display on tall screens
+2026-12-24 · owner · The shortcut list loads on request, evidence-only references left the station bundle, and modules that every page needs share one file · keeps station pages under 60 KB with the dial

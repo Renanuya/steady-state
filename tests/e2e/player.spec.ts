@@ -111,7 +111,7 @@ test('switching and navigating never stop the sound', async ({ page }) => {
   expect(await page.evaluate(() => (window as unknown as Probe).contexts.length)).toBe(1);
   await row(page, 3).click();
   await expect(bar).toBeHidden();
-  await expect(page.getByText(t('meter.noBeat'))).toBeVisible();
+  await expect(page.locator('figcaption')).toContainText(t('meter.sample'));
   await expect(pause(page)).toBeVisible();
   await expect.poll(() => level(page)).toBeGreaterThan(0.0001);
 });
@@ -182,6 +182,32 @@ test('every shortcut works and form controls keep their keys', async ({ page }) 
   await expect(volume(page)).toHaveAttribute('aria-valuetext', '36%');
 });
 
+test('the dial, previous and next tune the radio without stopping it', async ({ page }) => {
+  await page.goto('/s/alpha-10/', { waitUntil: 'networkidle' });
+  const heading = page.locator('h1');
+  await begin(page).click();
+  await expect(page.getByText(t('air.on'), { exact: true })).toBeVisible();
+  const dial = (await page.locator('.dial').boundingBox())!;
+  const at = (percent: number) => [dial.x + (dial.width * percent) / 100, dial.y + 30] as const;
+  await page.mouse.click(...at(90));
+  await expect(heading).toHaveText(t('title.whiteNoise'));
+  await expect(page).toHaveURL('/s/white-noise/');
+  await page.mouse.move(...at(90));
+  await page.mouse.down();
+  await page.mouse.move(...at(15), { steps: 12 });
+  await page.mouse.up();
+  await expect(heading).toHaveText(t('title.theta6'));
+  await page.mouse.move(...at(90));
+  await expect(heading).toHaveText(t('title.theta6'));
+  await page.getByRole('button', { name: t('control.nextName') }).click();
+  await expect(heading).toHaveText(t('title.beta14'));
+  await page.getByRole('button', { name: t('control.previousName') }).click();
+  await expect(heading).toHaveText(t('title.theta6'));
+  await expect(page).toHaveURL('/s/theta-6/');
+  await expect(page.getByText(t('air.on'), { exact: true })).toBeVisible();
+  expect(await state(page)).toBe('running');
+});
+
 test('j moves the address on a session page', async ({ page }) => {
   await page.goto('/s/alpha-10/', { waitUntil: 'networkidle' });
   await page.keyboard.press('j');
@@ -191,6 +217,7 @@ test('j moves the address on a session page', async ({ page }) => {
 test('settings persist and bad stored values are ignored', async ({ page }) => {
   await page.goto('/');
   await volume(page).fill('50');
+  await page.getByText(t('control.tuning')).click();
   await page.getByRole('slider', { name: t('control.tones') }).fill('-20');
   await page.getByRole('slider', { name: t('control.addNoiseLabel') }).fill('-36');
   await expect(page.getByText(t('notice.addedNoise'))).toBeVisible();
@@ -198,6 +225,7 @@ test('settings persist and bad stored values are ignored', async ({ page }) => {
   await page.getByRole('button', { name: t('notice.gotIt') }).click();
   await page.keyboard.press('j');
   await page.reload();
+  await page.getByText(t('control.tuning')).click();
   await expect(page.locator('h1')).toHaveText(t('title.theta6'));
   await expect(volume(page)).toHaveValue('50');
   await expect(page.getByRole('slider', { name: t('control.tones') })).toHaveValue('-20');
@@ -210,6 +238,7 @@ test('settings persist and bad stored values are ignored', async ({ page }) => {
     localStorage.setItem('ss:session', 'gone');
   });
   await page.reload();
+  await page.getByText(t('control.tuning')).click();
   await expect(volume(page)).toHaveValue('100');
   await expect(page.getByRole('slider', { name: t('control.tones') })).toHaveValue('-24');
   await expect(page.locator('h1')).toHaveText(t('title.alpha10'));

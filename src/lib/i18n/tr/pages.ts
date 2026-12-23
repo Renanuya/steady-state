@@ -4,12 +4,12 @@ export const pages: Record<keyof typeof english, string> = {
   'meta.safety':
     'Ritmik sese karşı kimler dikkatli olmalı ve ölçülü bir ses düzeyinde nasıl dinlenir.',
   'meta.about':
-    'Tarayıcınızda üretilen, ücretsiz ve açık kaynaklı odaklanma seansları. Hesap yok, takip yok.',
-  'meta.contribute': 'Steady State için seans, kaynak veya çeviri ekleme rehberi.',
+    'Tarayıcınızda üretilen, ücretsiz ve açık kaynaklı odaklanma radyosu. Hesap yok, takip yok.',
+  'meta.contribute': 'Steady State için istasyon, kaynak veya çeviri ekleme rehberi.',
   'meta.engine': 'Ses motoru için gizli dinleme ve deneme sayfası.',
 
   'safety.lead':
-    'Bu sitedeki hiçbir şey tıbbi tavsiye değildir. Hiçbir seans bir rahatsızlığı gidermez; bir rahatsızlığı kontrol altında tutmak için de hazırlanmamıştır.',
+    'Bu sitedeki hiçbir şey tıbbi tavsiye değildir. Hiçbir istasyon bir rahatsızlığı gidermez; bir rahatsızlığı kontrol altında tutmak için de hazırlanmamıştır.',
   'safety.doctorTitle': 'Önce doktora sorun',
   'safety.doctorLead':
     'Aşağıdakilerden biri sizin için geçerliyse ritmik ses kullanmadan önce doktorunuzla konuşun:',
@@ -36,11 +36,11 @@ export const pages: Record<keyof typeof english, string> = {
     'Steady State, çalışırken dinlemeniz için tonlar ve gürültü çalar. Sesi tarayıcınız üretir; frekanslar ve gürültü türleri yayımlanmış çalışmalardan alınmıştır. Ücretsizdir.',
   'about.whyTitle': 'Neden var',
   'about.whyText':
-    'Ritmik ses hakkında büyük iddialar dolaşır. Kanıtlar ise sınırlı ve karışık. Bu yüzden her seans ne çaldığını, hangi çalışmalara dayandığını ve A ile D arasındaki notunu gösterir. Buradaki hiçbir seans A almadı.',
+    'Ritmik ses hakkında büyük iddialar dolaşır. Kanıtlar ise sınırlı ve karışık. Bu yüzden her istasyon ne çaldığını, hangi çalışmalara dayandığını ve A ile D arasındaki notunu gösterir. Buradaki hiçbir istasyon A almadı.',
   'about.whyYou':
-    'Bir seans işe koyulmanıza yardımcı olabilir. Hiçbir etkisi olmayabilir de. Etkisi kişiden kişiye değişir.',
+    'Bir istasyon işe koyulmanıza yardımcı olabilir. Hiçbir etkisi olmayabilir de. Etkisi kişiden kişiye değişir.',
   'about.howTitle': 'Nasıl çalışır',
-  'about.howBegin': 'Siz başlatmadan hiçbir ses çalmaz.',
+  'about.howBegin': 'Siz dinlemeye başlamadan hiçbir ses çalmaz.',
   'about.howSound': 'Sesi tarayıcınız hesaplar. Kaydedilmiş veya üretilmiş müzik yoktur.',
   'about.howBeat': 'Bir kulakta 250 Hz, diğerinde 260 Hz, 10 Hz’lik bir vuru oluşturur.',
   'about.howLevel': 'Ses en az iki saniyede yükselir ve sabit bir üst sınırı aşmaz.',
@@ -52,12 +52,12 @@ export const pages: Record<keyof typeof english, string> = {
     'Her web sitesinde olduğu gibi, barındırma hizmeti hangi dosyaların istendiğini görebilir.',
   'about.sourceTitle': 'Açık kaynak',
   'about.sourceText':
-    'Kod, metinler ve seans ayarları herkese açıktır. Aşağıdaki lisanslarla kopyalayabilir, değiştirebilir ve paylaşabilirsiniz.',
+    'Kod, metinler ve istasyon ayarları herkese açıktır. Aşağıdaki lisanslarla kopyalayabilir, değiştirebilir ve paylaşabilirsiniz.',
   'about.code': 'Kod',
   'about.codeLicense': 'MIT',
   'about.text': 'Metinler',
   'about.textLicense': 'CC BY-SA 4.0',
-  'about.presets': 'Seans ayarları',
+  'about.presets': 'İstasyon ayarları',
   'about.presetsLicense': 'CC0',
   'about.font': 'Yazı tipi',
   'about.fontLicense': 'IBM Plex Mono, SIL Open Font License 1.1',
@@ -66,14 +66,14 @@ export const pages: Record<keyof typeof english, string> = {
 
   'contribute.lead':
     'Steady State, GitHub’da herkese açık olarak geliştirilir. Değişiklikler pull request ile gelir. Kurallar ve önceden çalıştırılacak kontroller şu dosyada: {contributing}.',
-  'contribute.sessionTitle': 'Seans ekleyin',
+  'contribute.sessionTitle': 'İstasyon ekleyin',
   'contribute.sessionFind':
-    'Ne çaldığını açıkça yazan, yayımlanmış bir çalışma bulun: mod, tonlar veya gürültü türü ve süre. Çalışmada olmayan bir sayı seansa girmez.',
+    'Ne çaldığını açıkça yazan, yayımlanmış bir çalışma bulun: mod, tonlar veya gürültü türü ve süre. Çalışmada olmayan bir sayı istasyona girmez.',
   'contribute.sessionDescribe':
-    'Çalışmayı {protocols} dosyasında anlatın: ne çalındı, ne ölçüldü, ne bulundu ve seans hangi yönlerden farklı.',
-  'contribute.sessionAdd': 'Seansı {sessions} dosyasına, metnini {strings} dosyasına ekleyin.',
+    'Çalışmayı {protocols} dosyasında anlatın: ne çalındı, ne ölçüldü, ne bulundu ve istasyon hangi yönlerden farklı.',
+  'contribute.sessionAdd': 'İstasyonu {sessions} dosyasına, metnini {strings} dosyasına ekleyin.',
   'contribute.sessionCheck':
-    'Seansa {content} dosyasındaki ölçeğe göre not verin ve {validate} komutunu çalıştırın. Komut, kaynağı olmayan veya notu izin verilen üst sınırı aşan seansı reddeder.',
+    'İstasyona {content} dosyasındaki ölçeğe göre not verin ve {validate} komutunu çalıştırın. Komut, kaynağı olmayan veya notu izin verilen üst sınırı aşan istasyonu reddeder.',
   'contribute.referenceTitle': 'Kaynak ekleyin',
   'contribute.referenceOpen':
     'DOI sayfasını açın; başlığı, yazarları ve yılı kontrol edin. Asla ezberden kaynak göstermeyin.',
@@ -90,5 +90,42 @@ export const pages: Record<keyof typeof english, string> = {
   'contribute.mistakeTitle': 'Hata bildirin',
   'contribute.mistakeText':
     'Yanlış bir sayı, yanlış okuduğumuz bir çalışma, bozulan bir sayfa: bir issue açın. Kod yazmanız gerekmez.',
-  'contribute.mistakeLink': 'GitHub’da issue açın'
+  'contribute.mistakeLink': 'GitHub’da issue açın',
+
+  // The hidden engine page, and catalogue notes that no page prints.
+  'control.stop': '■ durdur',
+  'mode.binaural': 'binaural',
+  'mode.speakers': 'hoparlör',
+  'mode.isochronic': 'izokronik',
+  'mode.monaural': 'monaural',
+  'mode.masking': 'maskeleme',
+  'adaptation.alpha10': 'Çalışmada tonlar 5 dk sürdü.',
+  'adaptation.theta6': 'Çalışmada tonlar 30 dk sürdü.',
+  'adaptation.beta14': 'Çalışmada 5 dakikalık üç bölüm vardı.',
+  'adaptation.brownNoise': 'Bir çalışmanın kontrol koşuluna dayanır.',
+  'adaptation.whiteNoise': 'Çalışmalarda süreli görevler kullanıldı.',
+  'engine.mode': 'Mod',
+  'engine.carrier': 'Taşıyıcı (Hz)',
+  'engine.beat': 'Vuru (Hz)',
+  'engine.noise': 'Gürültü',
+  'engine.volume': 'Ses düzeyi',
+  'engine.off': 'kapalı',
+  'engine.white': 'beyaz',
+  'engine.pink': 'pembe',
+  'engine.brown': 'kahverengi',
+  'engine.idle': 'Durdu',
+  'engine.noiseOnly': 'Yalnızca gürültü',
+  'engine.left': 'Sol',
+  'engine.right': 'Sağ',
+  'engine.first': 'f₁',
+  'engine.second': 'f₂',
+  'engine.difference': 'Δ',
+  'engine.modulation': 'Vuru',
+  'engine.hz': ' Hz',
+  'engine.percent': '%',
+  'engine.timeSeparator': ':',
+  'engine.playing': 'Çalıyor: {mode}, vuru {beat} hertz.',
+  'engine.clamped': 'Bir ayar, motorun sınırları içinde kalması için değiştirildi.',
+  'engine.error':
+    '✕ Ses çalıştırılamadı. Tarayıcınızın ses ayarlarını kontrol edip yeniden deneyin.'
 };
