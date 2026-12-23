@@ -4,6 +4,7 @@
   import BeatMeter from './BeatMeter.svelte';
   import Button from './Button.svelte';
   import Controls from './Controls.svelte';
+  import Meta from './Meta.svelte';
   import Notice from './Notice.svelte';
   import Readout from './Readout.svelte';
   import Transport from './Transport.svelte';
@@ -33,9 +34,7 @@
   }
 </script>
 
-<svelte:head>
-  <title>{title}{t('separator')}{t('site.title')}</title>
-</svelte:head>
+<Meta {title} description={t(session.evidence.summaryKey)} />
 
 <section aria-labelledby="session-title">
   <div>

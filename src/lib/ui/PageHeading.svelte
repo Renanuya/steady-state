@@ -1,11 +1,13 @@
 <script lang="ts">
   import { t, type MessageKey } from '$lib/i18n';
+  import Meta from './Meta.svelte';
 
-  let { titleKey }: { titleKey: Extract<MessageKey, `page.${string}`> } = $props();
+  type PageKey = Extract<MessageKey, `page.${string}`>;
+  let { titleKey }: { titleKey: PageKey } = $props();
+  // Every page.* title has a meta.* description beside it.
+  let descriptionKey = $derived(titleKey.replace('page.', 'meta.') as MessageKey);
 </script>
 
-<svelte:head>
-  <title>{t(titleKey)}{t('separator')}{t('site.title')}</title>
-</svelte:head>
+<Meta title={t(titleKey)} description={t(descriptionKey)} />
 
 <h1>{t(titleKey)}</h1>

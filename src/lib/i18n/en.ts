@@ -1,6 +1,12 @@
 import { SITE } from '../config.ts';
+import { pages } from './en/pages.ts';
+import { science } from './en/science.ts';
+import { sessionText } from './en/sessions.ts';
 
 export const en = {
+  ...pages,
+  ...science,
+  ...sessionText,
   'site.name': SITE.name,
   'site.title': SITE.title,
   'site.cursor': '▮',
