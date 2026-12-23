@@ -64,10 +64,12 @@ function readTexts(page: Page) {
 }
 
 async function open(page: Page, route: string) {
-  await page.goto(route);
+  // Leaving mid-load cancels SvelteKit's background imports, which WebKit reports as errors.
+  await page.goto(route, { waitUntil: 'networkidle' });
   if ((await page.locator('html').getAttribute('lang')) !== 'tr')
     await page.getByRole('button', { name: en['locale.trName'] }).click();
   await expect(page.locator('html')).toHaveAttribute('lang', 'tr');
+  await expect(page.locator('html')).not.toHaveAttribute('data-locale-pending');
   await page.evaluate(() => document.fonts.ready);
 }
 
@@ -147,4 +149,24 @@ test('the headphone notice is fully visible at 1280x720', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 720 });
   await open(page, '/');
   await expect(page.getByText(tr['notice.headphones'])).toBeInViewport({ ratio: 1 });
+});
+
+test('a returning reader gets correctly labelled English if Turkish does not load', async ({
+  page
+}) => {
+  await page.addInitScript(() => localStorage.setItem('ss:locale', 'tr'));
+  await page.goto('/safety/');
+  await expect(page.locator('button[lang="tr"]')).toHaveAttribute('aria-pressed', 'true');
+  const chunk = await page.evaluate(async () => {
+    const urls = performance.getEntriesByType('resource').map(({ name }) => name);
+    for (const url of urls.filter((name) => name.endsWith('.js'))) {
+      if ((await (await fetch(url)).text()).includes('Ekranda çakan ışık yok')) return url;
+    }
+  });
+  expect(chunk).toBeDefined();
+  await page.route(chunk!, (route) => route.abort());
+  await page.reload();
+  await expect(page.locator('html')).not.toHaveAttribute('data-locale-pending');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Safety');
 });

@@ -12,7 +12,9 @@ class LocaleState {
   async restore() {
     const saved = LOCALES.find((locale) => locale === read('locale'));
     if (saved && saved !== this.current) await this.set(saved);
-    // app.html hides the English markup from returning Turkish readers.
+    // app.html announces Turkish and hides the English markup before this runs. If the text did not
+    // load, the page stays English and has to say so.
+    document.documentElement.lang = this.current;
     delete document.documentElement.dataset.localePending;
   }
 

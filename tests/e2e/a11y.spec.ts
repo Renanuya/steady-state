@@ -14,11 +14,14 @@ const routes = [
   '/404/'
 ];
 
-/** A saved language is applied on mount, so waiting for it also waits for the mounted controls. */
+/** A saved language is applied on mount, so waiting for it also waits for the mounted controls.
+    `lang` alone is no proof: app.html sets it before the first paint. */
 async function visit(page: Page, path: string, locale: Locale) {
   await page.addInitScript((value) => localStorage.setItem('ss:locale', value), locale);
   await page.goto(path);
   await expect(page.locator('html')).toHaveAttribute('lang', locale);
+  await expect(page.locator(`button[lang="${locale}"]`)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('html')).not.toHaveAttribute('data-locale-pending');
   await page.evaluate(() => document.fonts.ready);
 }
 
