@@ -5,7 +5,7 @@
   import Button from '$lib/ui/Button.svelte';
   import PageHeading from '$lib/ui/PageHeading.svelte';
   import NotFound from './404/+page.svelte';
-  import Prose from './about/Prose.svelte';
+  import Prose from '$lib/ui/Prose.svelte';
 </script>
 
 {#if page.status === 404}

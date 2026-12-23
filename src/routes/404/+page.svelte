@@ -3,7 +3,7 @@
   import { SITE } from '$lib/config';
   import { t } from '$lib/i18n';
   import PageHeading from '$lib/ui/PageHeading.svelte';
-  import Prose from '../about/Prose.svelte';
+  import Prose from '$lib/ui/Prose.svelte';
 </script>
 
 <svelte:head>

@@ -2,7 +2,7 @@
   import { SITE } from '$lib/config';
   import { t, type MessageKey } from '$lib/i18n';
   import PageHeading from '$lib/ui/PageHeading.svelte';
-  import Prose from '../about/Prose.svelte';
+  import Prose from '$lib/ui/Prose.svelte';
 
   // The strings name these in braces, so a translation can place them anywhere in a sentence.
   const files: Record<string, string> = {
