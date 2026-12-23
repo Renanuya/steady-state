@@ -17,7 +17,7 @@
       <a tabindex="0" href="https://doi.org/{doi}" target="_blank" rel="external noreferrer">
         {title}
       </a>.
-      <em>{venue}</em>. {t('refs.doi')}
+      <em>{venue.replace(/\.$/, '')}</em>. {t('refs.doi')}
       {doi}
     </li>
   {/each}
