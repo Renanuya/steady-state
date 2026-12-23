@@ -35,6 +35,10 @@ export interface Result {
 export interface Engine {
   readonly output: AudioNode;
   readonly now: Readout;
+  /**
+   * While playing, crossfades to the new layers and restarts the clock at offsetSec. During a stop()
+   * it also turns the fade-out around: that stop() resolves at once and no longer suspends the context.
+   */
   start(params: EngineParams, opts?: { fadeInSec?: number; offsetSec?: number }): Result;
   /** Omit a layer to keep it, pass undefined to fade it out. An empty update refills the look-ahead. */
   update(params: Partial<EngineParams>): Result;

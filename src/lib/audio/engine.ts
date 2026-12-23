@@ -16,7 +16,7 @@ export function createEngine(ctx: BaseAudioContext): Engine {
   let background: { type: string; layer: Layer } | undefined;
   let origin = 0;
   let playing = false;
-  let stopping: Promise<void> | undefined;
+  let stopping: { finished: Promise<void>; finish: () => void } | undefined;
   let disposed = false;
 
   function track(layer: Layer) {
@@ -27,10 +27,10 @@ export function createEngine(ctx: BaseAudioContext): Engine {
 
   function apply(input: EngineParams, start?: { fadeInSec?: number; offsetSec?: number }) {
     const { params, warnings } = clampParams(input);
-    if (disposed || (start && stopping) || (!playing && !start)) {
+    if (disposed || (!playing && !start)) {
       return { warnings: [...warnings, 'state'] };
     }
-    if (stopping) {
+    if (stopping && !start) {
       tone?.signal.schedule(ctx.currentTime);
       return { warnings };
     }
@@ -52,8 +52,12 @@ export function createEngine(ctx: BaseAudioContext): Engine {
         chain.fadeIn(at, fade);
         fadeSec = 0;
       } else {
+        if (stopping) chain.revive(at, fade);
         fadeSec = fade;
       }
+      // This start replaces a stop() in flight, which then must not suspend the context.
+      stopping?.finish();
+      stopping = undefined;
       playing = true;
     }
 
@@ -101,22 +105,29 @@ export function createEngine(ctx: BaseAudioContext): Engine {
       return { tSec, ...frequencies };
     },
     stop({ fadeOutSec = FADE_OUT } = {}) {
-      if (stopping) return stopping;
+      if (stopping) return stopping.finished;
       if (!playing) return Promise.resolve();
       const at = ctx.currentTime;
       const fade = Number.isFinite(fadeOutSec) ? Math.max(FADE_OUT, fadeOutSec) : FADE_OUT;
       chain.fadeOut(at, fade);
       tone?.layer.stop(at + fade);
       background?.layer.stop(at + fade);
+      let finish = () => {};
+      const finished = new Promise<void>((resolve) => (finish = resolve));
+      const current = (stopping = { finished, finish });
       // Source ended events follow the audio clock even in throttled tabs and offline renders.
-      stopping = Promise.all(Array.from(layers, (layer) => layer.done)).then(async () => {
+      void Promise.all(Array.from(layers, (layer) => layer.done)).then(async () => {
+        if (stopping !== current) return;
         playing = false;
         tone = undefined;
         background = undefined;
-        if (ctx instanceof AudioContext && ctx.state === 'running') await ctx.suspend();
-        stopping = undefined;
+        // A context closed in the meantime rejects. There is nothing left to suspend then.
+        if (ctx instanceof AudioContext && ctx.state === 'running')
+          await ctx.suspend().catch(() => {});
+        if (stopping === current) stopping = undefined;
+        finish();
       });
-      return stopping;
+      return finished;
     },
     dispose() {
       if (disposed) return;
