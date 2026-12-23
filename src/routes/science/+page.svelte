@@ -257,7 +257,7 @@
 
   .facts {
     display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-columns: fit-content(50%) minmax(0, 1fr);
     align-items: baseline;
     gap: var(--s-1) var(--x-2);
   }
