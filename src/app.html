@@ -5,11 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" media="(prefers-color-scheme: dark)" content="%theme-dark%" />
     <meta name="theme-color" media="(prefers-color-scheme: light)" content="%theme-light%" />
+    <link rel="icon" href="%sveltekit.assets%/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="%sveltekit.assets%/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="%sveltekit.assets%/apple-touch-icon.png" />
+    <link rel="manifest" href="%sveltekit.assets%/manifest.webmanifest" />
     <script>
       try {
+        const root = document.documentElement;
         const theme = localStorage.getItem('ss:theme');
-        if (theme === 'dark' || theme === 'light') {
-          document.documentElement.dataset.theme = theme;
+        if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+        // The markup is prerendered in English. base.css hides it until locale.svelte.ts has applied
+        // Turkish, or for two seconds if that never happens.
+        if (localStorage.getItem('ss:locale') === 'tr') {
+          root.lang = 'tr';
+          root.dataset.localePending = '';
+          setTimeout(() => delete root.dataset.localePending, 2000);
         }
       } catch {
         // Storage can be blocked. The stylesheet follows the OS by default.
@@ -18,6 +28,6 @@
     %sveltekit.head%
   </head>
   <body>
-    <div style="display: contents">%sveltekit.body%</div>
+    <div>%sveltekit.body%</div>
   </body>
 </html>

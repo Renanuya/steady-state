@@ -1,6 +1,6 @@
 {
   "name": "steady-state",
-  "version": "0.0.0",
+  "version": "1.0.0-rc.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -11,10 +11,13 @@
     "build": "npm run validate:content && svelte-kit sync && vite build && node scripts/static-files.js",
     "preview": "vite preview",
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
-    "lint": "eslint . && prettier --check .",
+    "lint": "eslint . && prettier --check . && npm run lint:copy",
+    "lint:copy": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/copy-lint.ts",
     "format": "prettier --write .",
     "test": "vitest run --reporter=verbose",
     "test:e2e": "playwright test",
+    "size": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/size-check.ts",
+    "lighthouse": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/lighthouse.ts",
     "validate:content": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/validate-content.ts",
     "verify:refs": "node --experimental-strip-types --disable-warning=ExperimentalWarning scripts/verify-refs.ts"
   },
@@ -32,6 +35,7 @@
     "@vitest/browser-playwright": "^4.1.12",
     "eslint": "~10.9.1",
     "eslint-plugin-svelte": "^3.24.1",
+    "lighthouse": "^13.9.1",
     "prettier": "^3.0.0",
     "prettier-plugin-svelte": "^4.2.0",
     "svelte": "~5.57.3",

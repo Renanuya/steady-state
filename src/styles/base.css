@@ -32,6 +32,11 @@ body {
   overflow-wrap: anywhere;
 }
 
+/* Set in app.html for returning Turkish readers, removed by locale.svelte.ts. */
+[data-locale-pending] body {
+  visibility: hidden;
+}
+
 button,
 kbd {
   color: inherit;
@@ -93,6 +98,34 @@ a:active {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* A quiet section that opens on demand. */
+summary {
+  display: flex;
+  align-items: center;
+  min-block-size: var(--target-size);
+  cursor: pointer;
+  list-style: none;
+}
+
+summary::-webkit-details-marker {
+  display: none;
+}
+
+summary::before {
+  content: '[ + ]' / '';
+  margin-inline-end: var(--x-1);
+  color: var(--c-accent);
+}
+
+[open] > summary::before {
+  content: '[ − ]' / '';
+}
+
+summary:is(:hover, :focus-visible) {
+  background: var(--c-accent-wash);
+  text-decoration: underline;
 }
 
 kbd {

@@ -7,6 +7,7 @@ coverage/
 playwright-report/
 test-results/
 .artifacts/
+.claude/
 
 # Lead-owned files and the append-only decision log
 src/styles/tokens.css

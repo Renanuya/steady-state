@@ -4,29 +4,68 @@
   import '../styles/base.css';
   import regular from '@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2?url';
   import { resolve } from '$app/paths';
+  import { afterNavigate } from '$app/navigation';
   import { page } from '$app/state';
   import { sessions } from '$content/sessions';
+  import { SITE } from '$lib/config';
   import { t } from '$lib/i18n';
+  import { player } from '$lib/player/controller.svelte';
+  import { locale } from '$lib/player/locale.svelte';
+  import { bindMediaSession, describeMedia } from '$lib/player/media-session';
+  import { onStage, shortcuts, step } from '$lib/player/shortcuts.svelte';
+  import { wakeLock } from '$lib/player/wake-lock.svelte';
   import IndexRow from '$lib/ui/IndexRow.svelte';
+  import LocaleToggle from '$lib/ui/LocaleToggle.svelte';
   import Rule from '$lib/ui/Rule.svelte';
   import Shortcuts from '$lib/ui/Shortcuts.svelte';
   import ThemeToggle from '$lib/ui/ThemeToggle.svelte';
+  import Transport from '$lib/ui/Transport.svelte';
+  import { onMount } from 'svelte';
   import type { LayoutProps } from './$types';
 
   let { children }: LayoutProps = $props();
-  let selected = $derived(
-    page.route.id === '/' || page.route.id === '/dev/ui'
-      ? sessions[0]
-      : sessions.find(({ slug }) => slug === page.params.slug)
+  let shown = $derived(
+    page.route.id === '/' ? player.session : sessions.find(({ slug }) => slug === page.params.slug)
   );
+  // Away from the stage, the index still points at what is playing.
+  let selected = $derived(shown ?? (player.used ? player.session : undefined));
+
+  let stage: HTMLElement;
+  // On wide screens the stage scrolls, not the window, so the router cannot reset it.
+  afterNavigate(({ from, to, type }) => {
+    if (type === 'enter' || to?.url.hash || from?.url.pathname === to?.url.pathname) return;
+    stage.scrollTop = 0;
+  });
+
+  onMount(() => {
+    // A shared session link beats the last session of an earlier visit.
+    player.restore(sessions.find(({ slug }) => slug === page.params.slug));
+    shortcuts.restore();
+    wakeLock.init();
+    void locale.restore();
+    bindMediaSession({
+      play: () => void player.begin(),
+      pause: () => void player.pause(),
+      previoustrack: () => step(-1),
+      nexttrack: () => step(1)
+    });
+  });
+
+  $effect(() => {
+    if (player.used) describeMedia(t(player.session.titleKey), t('site.title'), player.active);
+  });
+  $effect(() => void wakeLock.sync(player.active));
 
   const navigation = [
     ['/science/', 'nav.science'],
     ['/safety/', 'nav.safety'],
     ['/about/', 'nav.about'],
-    ['/contribute/', 'nav.source']
+    ['/contribute/', 'nav.contribute']
   ] as const;
 </script>
+
+<svelte:window onkeydown={shortcuts.handle} />
+<svelte:document onvisibilitychange={() => wakeLock.sync(player.active)} />
 
 <svelte:head>
   <link rel="preload" href={regular} as="font" type="font/woff2" crossorigin="anonymous" />
@@ -39,6 +78,7 @@
       {t('site.name')}<span aria-hidden="true">{t('site.cursor')}</span>
     </a>
     <div class="controls">
+      <LocaleToggle />
       <ThemeToggle />
       <Shortcuts />
     </div>
@@ -46,7 +86,7 @@
   <Rule />
 
   <div class="workspace">
-    <main id="main" tabindex="-1">
+    <main id="main" tabindex="-1" bind:this={stage}>
       {@render children()}
     </main>
 
@@ -55,27 +95,41 @@
         <h2 id="sessions">{t('nav.sessions')}</h2>
         <ol>
           {#each sessions as session (session.slug)}
-            <li><IndexRow {session} current={session === selected} /></li>
+            <li>
+              <IndexRow
+                {session}
+                current={session === selected ? (shown ? 'page' : 'true') : undefined}
+              />
+            </li>
           {/each}
         </ol>
       </nav>
 
       <footer>
         <nav aria-label={t('nav.site')}>
-          {#each navigation as [path, label], i (path)}
-            {#if i > 0}<span aria-hidden="true">{t('separator')}</span>{/if}
-            <a
-              tabindex="0"
-              href={resolve(path)}
-              aria-current={page.url.pathname === path ? 'page' : undefined}
-            >
-              {t(label)}
-            </a>
+          {#each navigation as [path, label] (path)}
+            <span>
+              <a
+                tabindex="0"
+                href={resolve(path)}
+                aria-current={page.url.pathname === path ? 'page' : undefined}
+              >
+                {t(label)}
+              </a><span aria-hidden="true">{t('separator')}</span>
+            </span>
           {/each}
+          <!-- eslint-disable-next-line svelte/no-navigation-without-resolve -->
+          <a tabindex="0" href={SITE.repoUrl} target="_blank" rel="external noreferrer">
+            {t('nav.source')}
+          </a>
         </nav>
       </footer>
     </div>
   </div>
+
+  {#if player.used}
+    <Transport away={!onStage()} />
+  {/if}
 </div>
 
 <style>
@@ -124,6 +178,12 @@
     }
   }
 
+  @media (width < 30rem) {
+    .brand {
+      font-size: inherit;
+    }
+  }
+
   .brand:hover,
   .brand:focus-visible {
     text-decoration: underline;
@@ -157,6 +217,14 @@
     border-block-start: var(--hairline) solid var(--c-faint);
   }
 
+  footer nav {
+    column-gap: 0;
+  }
+
+  footer nav > span {
+    white-space: pre;
+  }
+
   footer a[aria-current] {
     color: var(--c-accent);
     font-weight: var(--fw-medium);
@@ -184,7 +252,7 @@
   @media (min-width: 64rem) {
     .shell {
       display: grid;
-      grid-template-rows: auto auto minmax(0, 1fr);
+      grid-template-rows: auto auto minmax(0, 1fr) auto;
       block-size: 100dvh;
       padding-inline: var(--x-2);
     }

@@ -2,17 +2,19 @@
   import type { Snippet } from 'svelte';
   import { t } from '$lib/i18n';
 
-  let { children }: { children: Snippet } = $props();
+  let { children, action }: { children: Snippet; action?: Snippet } = $props();
 </script>
 
-<p>
+<div class="notice">
   <span aria-hidden="true">{t('notice.symbol')}</span>
   <span>{@render children()}</span>
-</p>
+  {@render action?.()}
+</div>
 
 <style>
-  p {
+  .notice {
     display: flex;
+    align-items: center;
     gap: var(--x-1);
     color: var(--c-fg);
     background: var(--c-raised);
@@ -20,7 +22,6 @@
     border-inline-start: var(--hairline) solid var(--c-dim);
     font-size: var(--fs-note);
     line-height: var(--lh-note);
-    max-inline-size: none;
   }
 
   span:first-child {
@@ -29,7 +30,8 @@
     line-height: var(--lh-tight);
   }
 
-  span:last-child {
+  span + span {
+    flex: 1;
     max-inline-size: var(--measure);
   }
 </style>

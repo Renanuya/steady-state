@@ -38,7 +38,7 @@ export function dbToGain(db: number): number;                                   
 - All frequency changes via `AudioParam` automation (`setValueAtTime` / `linearRampToValueAtTime`) on the **audio clock** (`ctx.currentTime`). Never drive audio timing from `setInterval`. Timeline segments are scheduled as ramps ahead of time (look-ahead ≤ 2 s, re-armed from a timer in the *player*, not the engine).
 - Carrier: 100–500 Hz (default 220). Binaural beat: 0.5–30 Hz. Isochronic/monaural beat: 0.5–45 Hz. Out-of-range input is clamped and reported, never silently accepted.
 
-**Noise layer** — seeded, generated into a looping `AudioBuffer` (≥ 20 s, loop point crossfaded, so no audible seam). White = flat; pink = −3 dB/oct (e.g. Voss–McCartney or filtered); brown = −6 dB/oct (integrated white, leaky, normalised). RMS-normalised so switching type does not change loudness by more than ±1 dB.
+**Noise layer** — seeded, generated into a looping `AudioBuffer` (≥ 20 s, loop point crossfaded, so no audible seam). White = flat; pink = −3 dB/oct (e.g. Voss–McCartney or filtered); brown = −6 dB/oct (integrated white, leaky below 20 Hz, normalised). Loops have an RMS of 1/2 before the layer gain. RMS-normalised so switching type does not change loudness by more than ±1 dB.
 
 **Music layer (Phase 2 — not in v1).** Recorded, license-verified audio (`CONTENT.md` §7) through a `MediaElementAudioSourceNode` into the mix bus, always labelled as *not part of the cited protocol*. Generative music was considered and rejected (`DECISIONS.md`, 2026-12-20).
 

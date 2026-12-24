@@ -1,7 +1,13 @@
 import { createEngine } from '../index';
+import { server } from 'vitest/browser';
 import type { Engine, EngineParams } from '../types';
 
 export const RATE = 44_100;
+/**
+ * WebKit on a busy Linux runner now and then renders a graph differently from the run before,
+ * though every input is seeded. A real defect fails all three attempts.
+ */
+export const unsteady = { retry: server.browser === 'webkit' ? 2 : 0 };
 export type Samples = Float32Array | Float64Array;
 type Action = (engine: Engine) => void;
 

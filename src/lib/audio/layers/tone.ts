@@ -19,7 +19,7 @@ export function toneLayer(ctx: BaseAudioContext, initial: Tone, origin: number, 
   const gated = initial.mode === 'isochronic';
   let tone = initial;
   let through = start;
-  let transition: { from: Pitch; start: number } | undefined;
+  let transition: { from: Pitch; start: number; end: number } | undefined;
 
   function target(at: number): Pitch {
     return { carrierHz: tone.carrierHz, beatHz: beatAt(tone.timeline, at - origin) };
@@ -28,10 +28,10 @@ export function toneLayer(ctx: BaseAudioContext, initial: Tone, origin: number, 
   function scheduled(at: number): Pitch {
     // If a background tab missed a refill, the oscillators hold the last endpoint.
     const time = Math.min(at, through);
-    if (!transition || time >= transition.start + RAMP) return target(time);
-    const { from, start } = transition;
-    const to = target(start + RAMP);
-    const fraction = (time - start) / RAMP;
+    if (!transition || time >= transition.end) return target(time);
+    const { from, start, end } = transition;
+    const to = target(end);
+    const fraction = (time - start) / (end - start);
     return {
       carrierHz: from.carrierHz + fraction * (to.carrierHz - from.carrierHz),
       beatHz: from.beatHz + fraction * (to.beatHz - from.beatHz)
@@ -49,14 +49,16 @@ export function toneLayer(ctx: BaseAudioContext, initial: Tone, origin: number, 
     }
   }
 
-  function schedule(at: number, next = tone) {
+  function schedule(at: number, next = tone, zero = origin, glideSec = RAMP) {
     const last = origin + tone.timeline[tone.timeline.length - 1].atSec;
-    if ((at > through && through < last) || (next !== tone && !samePitch(tone, next))) {
+    const moved = zero !== origin || (next !== tone && !samePitch(tone, next));
+    if (moved || (at > through && through < last)) {
       const from = scheduled(at);
       write(at, from, true);
       tone = next;
-      transition = { from, start: at };
-      through = at + RAMP;
+      origin = zero;
+      through = at + glideSec;
+      transition = { from, start: at, end: through };
       write(through, target(through));
     }
 
@@ -77,7 +79,12 @@ export function toneLayer(ctx: BaseAudioContext, initial: Tone, origin: number, 
     return { leftHz: carrierHz, rightHz: gated ? carrierHz : carrierHz + beatHz, beatHz };
   }
 
+  /** The same oscillators can play it: only the beat may differ. */
+  function matches({ mode, carrierHz }: Tone) {
+    return mode === tone.mode && carrierHz === tone.carrierHz;
+  }
+
   write(start, target(start), true);
   schedule(start);
-  return { ...signal, schedule, read };
+  return { ...signal, mode: initial.mode, matches, schedule, read };
 }

@@ -3,20 +3,20 @@
   import type { Session } from '$content/sessions';
   import { t } from '$lib/i18n';
 
-  let { session, current }: { session: Session; current: boolean } = $props();
+  let { session, current }: { session: Session; current?: 'page' | 'true' } = $props();
 </script>
 
 <a
   tabindex="0"
   href="{resolve('/s/[slug]', { slug: session.slug })}/"
   data-band={session.band}
-  aria-current={current ? 'page' : undefined}
+  aria-current={current}
 >
   <span class="marker" aria-hidden="true">{t('index.current')}</span>
   <span class="number">{String(session.number).padStart(3, '0')}</span>
   <span class="title">{t(session.titleKey)}</span>
   <span class="leader" aria-hidden="true">{t('index.leader').repeat(80)}</span>
-  <span class="mode">{t(session.modeKey)}</span>
+  <span class="mode">{t(session.needs.headphones ? 'output.headphones' : 'output.speakers')}</span>
 </a>
 
 <style>

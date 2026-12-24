@@ -6,13 +6,31 @@ const audio = 'src/lib/audio/**/*.test.ts';
 
 export default defineConfig({
   plugins: [sveltekit()],
+  build: {
+    rollupOptions: {
+      output: {
+        // Every page needs both groups, and one file compresses better than many.
+        manualChunks: (id) => {
+          if (/\/node_modules\/(?:svelte|@sveltejs|esm-env|clsx|devalue)\//.test(id)) {
+            return 'framework';
+          }
+          if (
+            /\/src\/(?:content\/sessions|lib\/i18n\/(?:index|en\/core)|lib\/ui\/Button)\./.test(id)
+          ) {
+            return 'shared';
+          }
+          return undefined;
+        }
+      }
+    }
+  },
   test: {
     projects: [
       {
         extends: true,
         test: {
           name: 'unit',
-          include: ['*.test.ts', 'src/**/*.test.ts'],
+          include: ['*.test.ts', 'scripts/*.test.ts', 'src/**/*.test.ts'],
           exclude: [audio]
         }
       },

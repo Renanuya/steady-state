@@ -1,3 +1,10 @@
+<script module lang="ts">
+  import { addMessages } from '$lib/i18n';
+  import { pages } from '$lib/i18n/en/pages';
+
+  addMessages(pages);
+</script>
+
 <script lang="ts">
   import { onDestroy } from 'svelte';
   import type { EngineParams, Noise, Tone } from '$lib/audio';
@@ -121,7 +128,12 @@
       {t('engine.volume')}
       <span class="volume">
         <span class="slider">
-          <span class="fill" style:inline-size={`${volume}%`}></span>
+          <span
+            class="fill"
+            {@attach (node) => {
+              node.style.setProperty('inline-size', `${volume}%`);
+            }}
+          ></span>
           <input
             type="range"
             min="0"

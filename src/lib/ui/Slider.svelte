@@ -1,33 +1,43 @@
 <script lang="ts">
   let {
     label,
+    name = label,
     value,
     display,
     min = 0,
-    max = 100
+    max = 100,
+    oninput
   }: {
     label: string;
+    /** Accessible name when the visible label is shortened. Must contain it. */
+    name?: string;
     value: number;
     display: string;
     min?: number;
     max?: number;
+    oninput: (value: number) => void;
   } = $props();
 
   let fill = $derived(((value - min) / (max - min)) * 100);
+
+  // Through the CSSOM: the CSP forbids inline style attributes in prerendered markup.
+  function showFill(track: HTMLElement) {
+    track.style.setProperty('--fill', `${fill}%`);
+  }
 </script>
 
 <label>
   <span>{label}</span>
-  <span class="track" style:--fill="{fill}%">
+  <span class="track" {@attach showFill}>
     <input
       type="range"
       {min}
       {max}
       {value}
-      aria-label={label}
+      aria-label={name}
       aria-valuetext={display}
-      data-wired="false"
-      disabled
+      tabindex="0"
+      oninput={(event) => oninput(event.currentTarget.valueAsNumber)}
     />
   </span>
   <span class="value" aria-hidden="true">{display}</span>
@@ -63,7 +73,7 @@
 
   .track::after {
     background: var(--c-accent);
-    inline-size: var(--fill);
+    inline-size: var(--fill, 0);
   }
 
   input {
@@ -75,7 +85,7 @@
     margin: 0;
     font: inherit;
     background: transparent;
-    opacity: 1;
+    cursor: pointer;
   }
 
   input::-webkit-slider-thumb {
@@ -106,6 +116,29 @@
 
     .track {
       grid-area: 2 / 1 / auto / -1;
+    }
+  }
+
+  /* Forced colours replace backgrounds, so the line and thumb name system colours. */
+  @media (forced-colors: active) {
+    .track::before,
+    .track::after,
+    input::-webkit-slider-thumb {
+      forced-color-adjust: none;
+    }
+
+    .track::before {
+      background: CanvasText;
+    }
+
+    .track::after,
+    input::-webkit-slider-thumb {
+      background: Highlight;
+    }
+
+    input::-moz-range-thumb {
+      forced-color-adjust: none;
+      background: Highlight;
     }
   }
 </style>
