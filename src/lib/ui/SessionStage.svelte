@@ -66,6 +66,11 @@
 />
 
 <section aria-labelledby="session-title">
+  <div class="promise">
+    <p>{t('promise.title')}</p>
+    <p>{t('promise.text')}</p>
+  </div>
+
   <div class="display">
     <p class="status">
       <span class="lamp" class:lit={player.status === 'playing'}>
@@ -160,6 +165,16 @@
     flex-direction: column;
     justify-content: space-between;
     gap: var(--s-1);
+  }
+
+  .promise p {
+    max-inline-size: none;
+  }
+
+  .promise p:first-child {
+    font-size: var(--fs-promise);
+    font-weight: var(--fw-medium);
+    line-height: var(--lh-tight);
   }
 
   .display {

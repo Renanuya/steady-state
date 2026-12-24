@@ -35,6 +35,7 @@
 **Say:** what the sound physically is; what research found, with hedges that match the grade; what we don't know.
 **Banned phrases (CI greps for these in `src/lib/i18n/**` and `src/content/**`):** `proven`, `clinically`, `scientifically proven`, `cure`, `heal`, `treat`, `therapy`, `therapeutic`, `diagnos`, `detox`, `supercharge`, `unlock`, `biohack`, `hack your brain`, `boost IQ`, `brainwave synchron` *(use "may influence")*, `guaranteed`, `ADHD treatment`, `anxiety treatment`, `432`/`528` *(allowed only inside `/science/myths`)*.
 **Required framing:** "may", "some studies", "results are mixed", "individual responses vary". Never imply a diagnosis or treatment. Never promise an effect.
+**Inviting without promising:** say when people might pick a sound (work, study, reading) and what it physically does (noise can cover nearby voices). Never say it improves focus, mood or memory. The invitation opens every station page; the evidence line closes it.
 **Tone:** plain, calm, specific, a little dry. Numbers over adjectives. Short sentences. See `DESIGN.md` §10.
 
 ## 4. Safety copy (verbatim intent; wording may be polished by the lead)

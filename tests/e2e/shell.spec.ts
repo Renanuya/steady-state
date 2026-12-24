@@ -121,6 +121,7 @@ test('an idle page stays silent and the session index navigates', async ({ page 
     await expect(page).toHaveURL(`/s/${session.slug}/`);
     await expect(page.locator('h1')).toHaveText(t(session.titleKey));
     await expect(row).toHaveAttribute('aria-current', 'page');
+    await expect(page.getByText(t('promise.title'))).toBeInViewport();
     await expect(page.getByText(t(session.soundKey))).toBeVisible();
     await expect(page.locator('.evidence')).toContainText(t(session.evidence.summaryKey));
     await expect(
