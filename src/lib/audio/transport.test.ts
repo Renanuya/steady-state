@@ -4,7 +4,7 @@ import { NEVER } from './layers/fader';
 import { peak, spectrum } from './testing/fft';
 import { sweep, tone } from './testing/fixtures';
 import { live, wait } from './testing/live';
-import { RATE, db, maximum, render, rms, slice, type Samples } from './testing/render';
+import { RATE, db, maximum, render, rms, slice, unsteady, type Samples } from './testing/render';
 import type { Engine, EngineParams, Result } from './types';
 
 const loud = { ...tone(), levelDb: -12 };
@@ -214,27 +214,31 @@ test('muting reaches digital silence and unmuting returns to the same level', as
   }
 });
 
-test('refilling every second changes nothing across switches, fades and a revived stop', async () => {
-  const actions: Record<number, (engine: Engine) => void> = {
-    2.5: (engine) => void engine.start(second),
-    4.5: (engine) => void engine.stop({ fadeOutSec: 20 }),
-    7.5: (engine) => void engine.start(first),
-    10.5: (engine) => void engine.stop()
-  };
-  const refills = Object.fromEntries(
-    Array.from({ length: 11 }, (_, i) => [
-      i + 1,
-      (engine: Engine) => expect(engine.update({}).warnings).toEqual([])
-    ])
-  );
-  const plain = await render(13, first, { events: actions });
-  const refilled = await render(13, first, { events: { ...actions, ...refills } });
-  for (const channel of ['left', 'right'] as const) {
-    // The mixer adds its inputs in no fixed order, which alone moves samples by about 1e-9.
-    const same = refilled[channel].every((x, i) => Math.abs(x - plain[channel][i]) < 1e-7);
-    expect(same).toBe(true);
+test(
+  'refilling every second changes nothing across switches, fades and a revived stop',
+  unsteady,
+  async () => {
+    const actions: Record<number, (engine: Engine) => void> = {
+      2.5: (engine) => void engine.start(second),
+      4.5: (engine) => void engine.stop({ fadeOutSec: 20 }),
+      7.5: (engine) => void engine.start(first),
+      10.5: (engine) => void engine.stop()
+    };
+    const refills = Object.fromEntries(
+      Array.from({ length: 11 }, (_, i) => [
+        i + 1,
+        (engine: Engine) => expect(engine.update({}).warnings).toEqual([])
+      ])
+    );
+    const plain = await render(13, first, { events: actions });
+    const refilled = await render(13, first, { events: { ...actions, ...refills } });
+    for (const channel of ['left', 'right'] as const) {
+      // The mixer adds its inputs in no fixed order, which alone moves samples by about 1e-9.
+      const same = refilled[channel].every((x, i) => Math.abs(x - plain[channel][i]) < 1e-7);
+      expect(same).toBe(true);
+    }
   }
-});
+);
 
 test('a stop cancelled in a live context never suspends it', async ({ skip }) => {
   const ctx = await live();

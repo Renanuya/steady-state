@@ -307,5 +307,13 @@
     .evidence a {
       min-block-size: 0;
     }
+
+    h1 {
+      font-size: var(--fs-readout);
+    }
+
+    .notices :global(.notice) {
+      padding-block: 0;
+    }
   }
 </style>

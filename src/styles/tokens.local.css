@@ -8,7 +8,7 @@
   --lh-solid: 1;
   --fs-note: min(var(--fs-base), 1rem);
   --fs-promise: clamp(1.375rem, 1.1rem + 0.9vw, 2rem); /* the invitation above the player */
-  --fs-meter: 1.3em; /* one row of the wave on tall screens */
+  --fs-meter: 1.1em; /* one row of the wave on tall screens */
   --control-column: calc(7 * (1ch + var(--tracking)));
   --thumb-size: 1em;
   --transport-height: max(var(--target-size), var(--s-3));

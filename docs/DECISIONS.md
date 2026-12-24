@@ -45,3 +45,4 @@ Format: `YYYY-MM-DD · who · decision · why`
 2026-12-24 · owner · Added `--fs-meter` · the wave has four rows and must still fill the display on tall screens
 2026-12-24 · owner · The shortcut list loads on request, evidence-only references left the station bundle, and modules that every page needs share one file · keeps station pages under 60 KB with the dial
 2026-12-24 · owner · Two lines above the player invite people to work, study or read, and each station says when to pick it (`--fs-promise`) · visitors could not tell what the site was for; no line claims an effect on focus
+2026-12-24 · owner · Two offline audio tests may run up to three times in WebKit, limits unchanged · the noise is seeded and measures 2.537σ in every run but one, where Linux WebKit gave 3.130σ
