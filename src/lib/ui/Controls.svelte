@@ -118,6 +118,15 @@
     .layers {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
+
+    /* The timer needs its full line; the slider can give way. */
+    .grid {
+      grid-template-columns: minmax(0, 1fr) max-content;
+    }
+
+    .timer {
+      flex-wrap: nowrap;
+    }
   }
 
   @container (width < 26ch) {
