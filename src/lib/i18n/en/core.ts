@@ -7,7 +7,7 @@ export const core = {
   'site.cursor': '▮',
   'home.title': 'Focus radio in your browser',
   'home.description':
-    'Steady sound to work, study or read to. Free tones and noise made live in your browser, taken from published studies. No ads, no account, no tracking.',
+    'Steady sound to work, study or read to. Free tones and noise made live in your browser, taken from published studies. No ads, account or tracking.',
   'nav.skip': 'Skip to content',
   'nav.sessions': 'Stations',
   'nav.site': 'Site',
@@ -87,8 +87,16 @@ export const core = {
   'title.whiteNoise': 'White noise',
   'summary.whiteNoise':
     'Some children with attention difficulties did slightly better on tasks. Other groups did worse.',
-  'promise.title': 'Press play. Get to work.',
-  'promise.text': 'Steady sound to work, study or read to. No ads, talk or sign-up.',
+  'pitch.alpha10': 'Get into your work.',
+  'when.alpha10': 'New here? Start with this. Pick one task, set the timer.',
+  'pitch.theta6': 'Pick up your book.',
+  'when.theta6': 'A slow sound for quiet reading. Stop if drowsy.',
+  'pitch.beta14': 'Clear the small tasks.',
+  'when.beta14': 'For email and forms, or if the slow ones bore you.',
+  'pitch.brownNoise': 'Noisy place?',
+  'when.brownNoise': 'Deep noise can cover traffic and machines.',
+  'pitch.whiteNoise': 'People talking nearby?',
+  'when.whiteNoise': 'Bright noise can cover voices in an office or café.',
   'air.on': 'on air',
   'air.off': 'off air',
   'air.starting': 'tuning in',
@@ -98,11 +106,11 @@ export const core = {
   'dial.brown': 'Brown',
   'dial.pink': 'Pink',
   'dial.white': 'White',
-  'sound.alpha10': 'A hum with a quick flutter. New here? Start here.',
-  'sound.theta6': 'A slow wobble for quiet reading. Stop if drowsy.',
-  'sound.beta14': 'A higher, faster hum, if the slow ones bore you.',
-  'sound.brownNoise': 'Deep, like a waterfall. Can cover chatter nearby.',
-  'sound.whiteNoise': 'Bright, like radio static. Can cover voices.',
+  'sound.alpha10': 'A steady hum with a quick flutter.',
+  'sound.theta6': 'A steady hum with a slow wobble.',
+  'sound.beta14': 'A higher hum with a fast flutter.',
+  'sound.brownNoise': 'Deep, like a waterfall.',
+  'sound.whiteNoise': 'Bright, like radio static.',
   'control.previous': '◂◂',
   'control.next': '▸▸',
   'control.previousName': 'Previous station',
@@ -124,23 +132,19 @@ export const core = {
   'meter.window': '1 s window',
   'meter.blocks': ' ▁▂▃▄▅▆▇█',
   'shortcuts.title': 'Keyboard shortcuts',
-  'error.unsupported':
-    '✕ This browser cannot generate sound. Try a current version of any major browser.',
-  'error.blocked':
-    '✕ The browser held back the sound. Check its sound settings for this site, then try again.',
-  'error.engine': '✕ The audio engine could not load. Check your connection, then try again.',
+  'error.unsupported': '✕ This browser cannot generate sound. Try a newer one.',
+  'error.blocked': '✕ The browser held back the sound. Allow sound for this site, then try again.',
+  'error.engine': '✕ The sound could not load. Check your connection.',
   'error.retry': 'try again',
   'key.help': '?',
 
   // The error pages. SvelteKit loads them on every page, so pages.ts would come along.
   'meta.notFound': 'This page does not exist.',
   'meta.error': 'This page could not be shown.',
-  'notFound.text':
-    'There is nothing at this address. The link may be old, or the address may have a typo.',
+  'notFound.text': 'The link may be old, or the address may have a typo.',
   'notFound.tone': '404 Hz, on the other hand, is a perfectly good tone.',
   'notFound.home': 'Go to the stations',
   'notFound.report': 'Report a broken link',
-  'loadError.text':
-    'This page did not load. The connection may have dropped, or the site may have changed since you opened it.',
+  'loadError.text': 'The connection may have dropped, or the site may have just been updated.',
   'loadError.reload': 'reload'
 } as const;

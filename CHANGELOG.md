@@ -11,7 +11,7 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 - The player looks and works like a radio: a dial to click or drag, an on-air lamp, previous and
   next, and one sentence about how each station sounds.
-- The page opens by saying what it is for, and each station says when to pick it.
+- Each station opens by saying what it is for and when to pick it.
 - Research, deviations and sources moved into a section that opens on request. The evidence grade
   and the warnings stay in view.
 - Secondary text has more contrast, and titles are smaller and heavier.

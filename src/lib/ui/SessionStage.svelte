@@ -67,8 +67,8 @@
 
 <section aria-labelledby="session-title">
   <div class="promise">
-    <p>{t('promise.title')}</p>
-    <p>{t('promise.text')}</p>
+    <p>{t(session.pitchKey)}</p>
+    <p>{t(session.whenKey)}</p>
   </div>
 
   <div class="display">

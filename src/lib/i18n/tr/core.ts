@@ -87,8 +87,16 @@ export const core: Record<keyof typeof english, string> = {
   'title.whiteNoise': 'Beyaz gürültü',
   'summary.whiteNoise':
     'Dikkat güçlüğü olan bazı çocuklar görevlerde biraz daha başarılı oldu. Başka gruplar daha kötü sonuç aldı.',
-  'promise.title': 'Açın, işinize dalın.',
-  'promise.text': 'İş, ders ve okuma için düz bir ses. Reklam ve üyelik yok.',
+  'pitch.alpha10': 'İşe buradan başlayın.',
+  'when.alpha10': 'İlk kez geldiyseniz bunu açın. Tek bir iş seçin, süreyi kurun.',
+  'pitch.theta6': 'Kitabınızı elinize alın.',
+  'when.theta6': 'Sessiz bir yerde okumak için yavaş bir ses. Uyku gelirse durdurun.',
+  'pitch.beta14': 'Ufak işleri bitirin.',
+  'when.beta14': 'E-posta ve formlar için. Yavaş olanlar sıkıcıysa bunu açın.',
+  'pitch.brownNoise': 'Ortam gürültülü mü?',
+  'when.brownNoise': 'Derin bir gürültü. Trafik ve makine uğultusunu örtebilir.',
+  'pitch.whiteNoise': 'Yanınızda konuşuyorlar mı?',
+  'when.whiteNoise': 'Tiz bir gürültü. Ofiste ve kafede konuşmaları örtebilir.',
   'air.on': 'yayında',
   'air.off': 'kapalı',
   'air.starting': 'açılıyor',
@@ -98,11 +106,11 @@ export const core: Record<keyof typeof english, string> = {
   'dial.brown': 'Kahve',
   'dial.pink': 'Pembe',
   'dial.white': 'Beyaz',
-  'sound.alpha10': 'Dalgalı bir uğultu. İlk kez mi? Buradan başlayın.',
-  'sound.theta6': 'Okurken yavaş bir dalga. Uyku gelirse durdurun.',
-  'sound.beta14': 'Daha tiz ve hızlı. Diğerleri sıkıcıysa bunu açın.',
-  'sound.brownNoise': 'Şelale gibi derin. Çevredeki sesleri örtebilir.',
-  'sound.whiteNoise': 'Radyo cızırtısı gibi. Çevredeki sesleri örtebilir.',
+  'sound.alpha10': 'Hızlı titreşen düz bir uğultu.',
+  'sound.theta6': 'Yavaş dalgalanan düz bir uğultu.',
+  'sound.beta14': 'Daha tiz, hızlı titreşen bir uğultu.',
+  'sound.brownNoise': 'Şelale gibi derin.',
+  'sound.whiteNoise': 'Radyo cızırtısı gibi tiz.',
   'control.previous': '◂◂',
   'control.next': '▸▸',
   'control.previousName': 'Önceki istasyon',
@@ -124,8 +132,7 @@ export const core: Record<keyof typeof english, string> = {
   'meter.window': '1 s’lik pencere',
   'meter.blocks': ' ▁▂▃▄▅▆▇█',
   'shortcuts.title': 'Klavye kısayolları',
-  'error.unsupported':
-    '✕ Bu tarayıcı ses üretemiyor. Yaygın tarayıcılardan birinin güncel sürümünü deneyin.',
+  'error.unsupported': '✕ Bu tarayıcı ses üretemiyor. Daha yeni bir tarayıcı deneyin.',
   'error.blocked':
     '✕ Tarayıcı sesi engelledi. Bu site için ses ayarlarını kontrol edip yeniden deneyin.',
   'error.engine': '✕ Ses motoru yüklenemedi. Bağlantınızı kontrol edip yeniden deneyin.',
@@ -134,12 +141,10 @@ export const core: Record<keyof typeof english, string> = {
 
   'meta.notFound': 'Böyle bir sayfa yok.',
   'meta.error': 'Bu sayfa gösterilemedi.',
-  'notFound.text':
-    'Bu adreste bir şey yok. Bağlantı eski olabilir veya adreste yazım hatası olabilir.',
+  'notFound.text': 'Bağlantı eski olabilir ya da adreste yazım hatası olabilir.',
   'notFound.tone': '404 Hz ise gayet güzel bir tondur.',
   'notFound.home': 'İstasyonlara gidin',
   'notFound.report': 'Bozuk bağlantıyı bildirin',
-  'loadError.text':
-    'Bu sayfa yüklenemedi. Bağlantı kopmuş veya siz açtıktan sonra site değişmiş olabilir.',
+  'loadError.text': 'Bağlantı kopmuş ya da site az önce güncellenmiş olabilir.',
   'loadError.reload': 'yeniden yükle'
 };

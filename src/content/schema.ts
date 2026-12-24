@@ -53,7 +53,10 @@ const session = z
     slug: id,
     band: z.enum(['theta', 'alpha', 'beta', 'gamma', 'noise']),
     titleKey: keys('title'),
-    /** One plain sentence about how it sounds. It may say when to pick it, never that it works. */
+    /** The invitation above the player: a moment to pick this station, never a promised effect. */
+    pitchKey: keys('pitch'),
+    whenKey: keys('when'),
+    /** One plain sentence about how it sounds. */
     soundKey: keys('sound'),
     modeKey: keys('mode'),
     tone: tone.optional(),
